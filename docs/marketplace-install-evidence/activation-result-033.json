@@ -1,0 +1,33 @@
+{
+ "vscodeVersion": "1.123.0",
+ "found": true,
+ "ok": true,
+ "id": "nagakaravadi.repoproof",
+ "version": "0.3.3",
+ "extensionPath": "<windows-profile>",
+ "isActiveBefore": false,
+ "isActiveAfter": true,
+ "repoproofCommands": [
+  "repoproof.checkConfiguration",
+  "repoproof.clearApiKey",
+  "repoproof.createPr",
+  "repoproof.migrate",
+  "repoproof.migrateSelection",
+  "repoproof.preflight",
+  "repoproof.preset.api-signature",
+  "repoproof.preset.config-cleanup",
+  "repoproof.preset.dead-code-flag-cleanup",
+  "repoproof.preset.deprecation-sweep",
+  "repoproof.preset.free-text",
+  "repoproof.preset.library-swap",
+  "repoproof.preset.license-sweep",
+  "repoproof.preset.module-move",
+  "repoproof.preset.rename-contract",
+  "repoproof.preset.security-sweep",
+  "repoproof.preset.sync-async-audit",
+  "repoproof.preset.type-strictness-audit",
+  "repoproof.setApiKey",
+  "repoproof.showEvidence"
+ ],
+ "commandCount": 20
+}

@@ -1,0 +1,86 @@
+#!/bin/sh
+# RepoProof pre-push hook — block a push when the run record does not check out.
+#
+# What it checks (when pushing a repoproof/* branch, or any branch whose
+# tree contains repoproof-evidence.json):
+#   1. repoproof-evidence.json exists in the repo root
+#   2. verified_sites == sites_found   (every place checked against the real line)
+#   3. rejected is empty               (nothing unverified slipped through)
+#   4. failed is empty                 (every verified edit applied)
+#   5. tests.exit_code == 0            (your tests passed)
+# Any check failing BLOCKS the push. Non-RepoProof pushes pass untouched.
+#
+# Modes (env REPOPROOF_HOOK):
+#   block  (default) fail the push on unverified migration evidence
+#   warn             print the same findings, allow the push
+#   off              skip entirely
+# One-off bypass: REPOPROOF_HOOK=off git push   (or git push --no-verify)
+#
+# Install: ./hooks/install.sh   (from a RepoProof clone, inside your repo)
+set -u
+
+mode="${REPOPROOF_HOOK:-block}"
+[ "$mode" = "off" ] && exit 0
+
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+evidence="$root/repoproof-evidence.json"
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '')"
+
+# Only gate RepoProof migrations: repoproof/* branches, or a tree that
+# carries evidence. Everything else pushes exactly as before.
+case "$branch" in
+  repoproof/*) ;;
+  *) [ -f "$evidence" ] || exit 0 ;;
+esac
+
+fail() {
+  echo "RepoProof hook: $1" >&2
+  if [ "$mode" = "warn" ]; then
+    echo "RepoProof hook: REPOPROOF_HOOK=warn — allowing push anyway." >&2
+    exit 0
+  fi
+  echo "RepoProof hook: push blocked. Re-run the migration to regenerate" >&2
+  echo "  verified evidence, or bypass once with: REPOPROOF_HOOK=off git push" >&2
+  exit 1
+}
+
+[ -f "$evidence" ] || fail "branch '$branch' looks like a RepoProof migration but repoproof-evidence.json is missing — the run record is not in the tree."
+
+command -v python3 >/dev/null 2>&1 || fail "python3 not found; cannot verify repoproof-evidence.json."
+
+python3 - "$evidence" <<'PYEOF'
+import json, sys
+try:
+    ev = json.load(open(sys.argv[1]))
+except Exception as e:
+    print(f"evidence is not valid JSON: {e}")
+    sys.exit(1)
+problems = []
+found, verified = ev.get("sites_found"), ev.get("verified_sites")
+if found is None or verified is None:
+    problems.append("evidence lacks sites_found/verified_sites")
+elif verified != found:
+    problems.append(f"only {verified}/{found} sites verified")
+if ev.get("rejected"):
+    problems.append(f"{len(ev['rejected'])} rejected (unverified) site(s) in evidence")
+if ev.get("failed"):
+    problems.append(f"{len(ev['failed'])} edit(s) failed to apply")
+tests = ev.get("tests")
+if tests is None:
+    problems.append("no test run recorded (tests: null) — run with --test-cmd")
+elif tests.get("exit_code") != 0:
+    problems.append(f"tests failed (exit {tests.get('exit_code')}: {tests.get('command')})")
+gates = ev.get("gates") or {}
+if not gates.get("can_pr"):
+    problems.append(f"acceptance gates do not allow PR/push ({gates.get('status', 'missing')}: {'; '.join(gates.get('reasons', []))})")
+if problems:
+    print("; ".join(problems))
+    sys.exit(1)
+print(f"RepoProof hook: record OK — {verified}/{found} sites verified, "
+      f"grep baseline {ev.get('baseline', {}).get('naive_call_grep_lines', '?')}, "
+      f"tests green ({tests.get('command')}).")
+PYEOF
+status=$?
+[ $status -eq 0 ] || fail "unverified migration evidence in repoproof-evidence.json (see above)."
+
+exit 0

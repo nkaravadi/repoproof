@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Above 4M — RepoProof</title><link rel="icon" href="favicon-32.png"><link rel="stylesheet" href="site.css"></head><body>
+<header class="site-header" data-site-header>
+<div class="site-header__inner">
+<a class="site-brand" href="index.html" aria-label="RepoProof overview"><img src="icon-192.png" alt=""><span>RepoProof</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Primary">
+<a href="index.html" data-nav-link="overview">Overview</a>
+<a href="index.html#watch" data-nav-link="demo">Demo</a>
+<div class="nav-group" data-nav-group="how"><a href="architecture.html" data-nav-link="how">How It Works</a><button class="nav-caret" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show How It Works pages"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu"><a href="architecture.html">Architecture</a><a href="safety.html">Safety &amp; checks</a></div></div>
+<div class="nav-group" data-nav-group="evidence"><a href="bench.html" data-nav-link="evidence" class="is-current" aria-current="location">Evidence</a><button class="nav-caret" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show Evidence pages"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu"><a href="bench.html">Bench (overview)</a><a href="django.html">Django case study</a><a href="evidence.html">Interactive replay</a><a href="oversized.html" class="is-current">Above 4M</a></div></div>
+<a class="primary-nav__install btn" href="install.html" data-nav-link="install">Install</a>
+</nav>
+</div>
+</header>
+<div class="wrap">
+<p class="crumb"><a href="bench.html">Evidence</a><span aria-hidden="true">/</span><span>Above 4M</span></p>
+<h1>Above 4M tokens</h1>
+<!-- repoproof:lead -->
+<p class="mut"><b>RepoProof — The refactor tool that reads the whole repo before touching a line.</b> Every occurrence decided. Every edit checked. Nothing changes until you approve. Powered by <a href="https://subq.ai">SubQ Savant</a>.</p>
+<!-- /repoproof:lead --><p class="lede">RepoProof shows the plan before it runs. Files are not cut off.</p>
+<table><tr><th>Mode</th><th>When</th><th>Coverage</th></tr>
+<tr><td><b>A</b> one pass</td><td>≤3.5M estimated tokens (<a href="https://subq.ai">SubQ Savant</a> window 4M)</td><td>All included files, one context</td></tr>
+<tr><td><b>B</b> affected code + a check of the rest</td><td>The change is local and the affected code is clear</td><td>Affected files read in full; the rest scanned for warning signs, not read</td></tr>
+<tr><td><b>C</b> split the affected code</td><td>The affected code is too large</td><td>Affected code covered across several parts</td></tr>
+<tr><td><b>D</b> split everything</td><td>The change is wide, or the affected code is unclear</td><td>Every included file covered once</td></tr>
+<tr><td><b>E</b> blocked</td><td>The job, or one file, is too large</td><td>No model call</td></tr></table>
+<h2>A forced split, tested</h2>
+<div class="strip"><div class="stat"><b class="blu">157</b><span>affected files</span></div><div class="stat"><b class="">2</b><span>parts</span></div><div class="stat"><b class="amb">722</b><span>warning-sign-scan-only files</span></div><div class="stat"><b class="grn">132/132</b><span>recorded locations found</span></div><div class="stat"><b class="grn">0</b><span>of those recorded, missed</span></div><div class="stat"><b class="">0</b><span>applied (verify-only)</span></div></div>
+<details><summary>Test detail</summary><p class="mut">We forced the size limit down to 300,000 tokens; the split found 132/132 recorded locations, 0 missed, checked only, nothing applied — its checking pass held the gate on a question that crossed the split, 2 places undecided;
+files scanned only for warning signs were not read for meaning. Full Django size check: 5,209,885 estimated tokens,
+2,788 files, mode C — <b>size check only. No live refactor above 4M tokens has been run.</b></p></details>
+
+<footer>Evidence you can check. Every number here comes from the saved records in
+<a href="numbers.json">numbers.json</a>. An independent <a href="https://subq.ai/contextmax">Contextmaxxing</a>
+project built around <a href="https://subq.ai">Subquadratic</a>; references to SubQ do not imply endorsement. <span class="footer-source">· <a href="https://github.com/nkaravadi/repoproof">Source on GitHub</a></span></footer>
+</div><script>
+(()=>{const header=document.querySelector('[data-site-header]');if(!header)return;const button=header.querySelector('.nav-toggle');const nav=header.querySelector('.primary-nav');const groups=[...header.querySelectorAll('[data-nav-group]')];const closeGroups=()=>{groups.forEach(group=>{group.classList.remove('is-open');const caret=group.querySelector('.nav-caret');if(caret)caret.setAttribute('aria-expanded','false')})};const close=()=>{nav.classList.remove('is-open');button.setAttribute('aria-expanded','false');closeGroups()};button.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));if(!open)closeGroups()});groups.forEach(group=>{const caret=group.querySelector('.nav-caret');if(caret){caret.addEventListener('click',()=>{group.removeAttribute('data-esc');const open=group.classList.toggle('is-open');caret.setAttribute('aria-expanded',String(open));groups.forEach(other=>{if(other!==group){other.classList.remove('is-open');const otherCaret=other.querySelector('.nav-caret');if(otherCaret)otherCaret.setAttribute('aria-expanded','false')}})})}group.addEventListener('mouseenter',()=>group.removeAttribute('data-esc'));group.addEventListener('focusin',()=>group.removeAttribute('data-esc'));group.addEventListener('focusout',event=>{if(!group.contains(event.relatedTarget)){group.classList.remove('is-open');if(caret)caret.setAttribute('aria-expanded','false')}})});document.addEventListener('click',event=>{if(!header.contains(event.target))closeGroups()});nav.addEventListener('click',event=>{if(event.target.closest('a'))close()});document.addEventListener('keydown',event=>{if(event.key==='Escape'){close();groups.forEach(group=>group.setAttribute('data-esc',''));const active=document.activeElement;if(active&&header.contains(active))active.blur()}});window.addEventListener('resize',()=>{if(window.innerWidth>860)close()});const links=[...nav.querySelectorAll('[data-nav-link]')];const setCurrent=key=>{links.forEach(link=>{const active=link.dataset.navLink===key;link.classList.toggle('is-current',active);if(active){link.setAttribute('aria-current',key==='demo'?'location':'page')}else{link.removeAttribute('aria-current')}})};const isOverviewPage=/index\.html$/.test(location.pathname)||location.pathname.endsWith('/site/');if(isOverviewPage){const demo=document.querySelector('#watch');if(location.hash==='#watch'){setCurrent('demo')}if(demo&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>setCurrent(entry.isIntersecting?'demo':'overview'))},{rootMargin:'-30% 0px -55% 0px'});observer.observe(demo)}}})();
+</script></body></html>

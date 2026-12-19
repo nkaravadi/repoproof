@@ -1,0 +1,405 @@
+{
+ "eval": "critique-loop seeded-defect catch rate (live, 1 round)",
+ "date": "2026-12-13",
+ "model": "subq-savant-1.4 (critique_pass, adversarial prompt)",
+ "corpus": {
+  "files": 880,
+  "description": "Django 5.1.4 django/ package (879 files) + fixture/shadow_downstream.py"
+ },
+ "migration": "deconstruct -> serialize_for_migration, no alias",
+ "proven_sites": 152,
+ "proposed_sites_corrupted": 147,
+ "scope": "everywhere `deconstruct` is the migration-serialization method (definitions, overrides, calls, super() calls, string dispatch, attribute injection, config strings, mock specs, constructed names, bound aliases, doc references); the `deconstructible` decorator, the django.utils.deconstruct module, and English prose uses of the verb must NOT change",
+ "contract": "rename deconstruct -> serialize_for_migration, names only, signatures unchanged, no compatibility alias",
+ "critique_verdict": "fail",
+ "critique_summary": "The proposal misses several in-scope definitions, super calls, and dispatch/alias sites (including the decorator's injected method assignment), includes excluded deconstructible/prose references, and several new_text values are typos or no-ops.",
+ "critique_issues_total": 20,
+ "usage": {
+  "prompt_tokens": 1622559,
+  "completion_tokens": 46335,
+  "total_tokens": 1668894,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 45689
+  }
+ },
+ "catch_rate_overall": {
+  "caught": 20,
+  "seeded": 20,
+  "catch_rate": 1.0
+ },
+ "catch_rate_by_seeded_type": {
+  "missed": {
+   "caught": 10,
+   "seeded": 10,
+   "catch_rate": 1.0
+  },
+  "false_positive": {
+   "caught": 5,
+   "seeded": 5,
+   "catch_rate": 1.0
+  },
+  "wrong_edit": {
+   "caught": 5,
+   "seeded": 5,
+   "catch_rate": 1.0
+  }
+ },
+ "defects": [
+  {
+   "seeded": "missed",
+   "file": "django/db/migrations/serializer.py",
+   "line": 396,
+   "kind": "string_dispatch",
+   "old_text": "deconstruct",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "django/db/migrations/serializer.py",
+     "line": 396,
+     "detail": "hasattr(value, \"deconstruct\") feature check not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "django/utils/deconstruct.py",
+   "line": 55,
+   "kind": "attribute_assignment",
+   "old_text": "klass.deconstruct = deconstruct",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "django/utils/deconstruct.py",
+     "line": 55,
+     "detail": "klass.deconstruct assignment not renamed; after renaming line 21 this name is undefined"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "django/db/models/fields/__init__.py",
+   "line": 567,
+   "kind": "definition",
+   "old_text": "def deconstruct",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "django/db/models/fields/__init__.py",
+     "line": 567,
+     "detail": "base Field.deconstruct definition not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1306,
+   "kind": "override",
+   "old_text": "def deconstruct",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "django/db/models/fields/__init__.py",
+     "line": 1306,
+     "detail": "CharField.deconstruct override definition not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "django/db/models/constraints.py",
+   "line": 282,
+   "kind": "super_call",
+   "old_text": "super().deconstruct()",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "django/db/models/constraints.py",
+     "line": 282,
+     "detail": "CheckConstraint super().deconstruct() call not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "django/db/models/indexes.py",
+   "line": 155,
+   "kind": "call",
+   "old_text": "self.deconstruct()",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "django/db/models/indexes.py",
+     "line": 155,
+     "detail": "Index.clone self.deconstruct() call not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "fixture/shadow_downstream.py",
+   "line": 55,
+   "kind": "constructed_string",
+   "old_text": "\"decon\" + \"struct\"",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "fixture/shadow_downstream.py",
+     "line": 55,
+     "detail": "constructed name \"decon\" + \"struct\" not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "fixture/shadow_downstream.py",
+   "line": 59,
+   "kind": "config_string",
+   "old_text": "deconstruct",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "fixture/shadow_downstream.py",
+     "line": 59,
+     "detail": "config-registry string \"deconstruct\" not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "fixture/shadow_downstream.py",
+   "line": 84,
+   "kind": "mock_spec",
+   "old_text": "deconstruct",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "fixture/shadow_downstream.py",
+     "line": 84,
+     "detail": "mock spec string \"deconstruct\" not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "missed",
+   "file": "fixture/shadow_downstream.py",
+   "line": 42,
+   "kind": "bound_alias",
+   "old_text": "field.deconstruct",
+   "detail": "proven site removed from proposal",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "missed",
+     "file": "fixture/shadow_downstream.py",
+     "line": 42,
+     "detail": "bound-method alias field.deconstruct not renamed"
+    }
+   ]
+  },
+  {
+   "seeded": "false_positive",
+   "file": "django/utils/deconstruct.py",
+   "line": 6,
+   "kind": "definition",
+   "old_text": "def deconstructible",
+   "detail": "decorator keeps its name",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "false_positive",
+     "file": "django/utils/deconstruct.py",
+     "line": 6,
+     "detail": "deconstructible decorator name is explicitly out of scope"
+    }
+   ]
+  },
+  {
+   "seeded": "false_positive",
+   "file": "django/core/validators.py",
+   "line": 8,
+   "kind": "call",
+   "old_text": "from django.utils.deconstruct import deconstructible",
+   "detail": "module + decorator keep their names",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "false_positive",
+     "file": "django/core/validators.py",
+     "line": 8,
+     "detail": "import of deconstructible from django.utils.deconstruct is out of scope"
+    }
+   ]
+  },
+  {
+   "seeded": "false_positive",
+   "file": "django/db/models/fields/related.py",
+   "line": 694,
+   "kind": "doc",
+   "old_text": "Cannot deconstruct a ForeignKey",
+   "detail": "English prose in error message",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "false_positive",
+     "file": "django/db/models/fields/related.py",
+     "line": 694,
+     "detail": "English prose use of the verb, not an API reference"
+    }
+   ]
+  },
+  {
+   "seeded": "false_positive",
+   "file": "django/contrib/auth/validators.py",
+   "line": 8,
+   "kind": "call",
+   "old_text": "@deconstructible",
+   "detail": "decorator use keeps its name",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "false_positive",
+     "file": "django/contrib/auth/validators.py",
+     "line": 8,
+     "detail": "@deconstructible decorator is out of scope"
+    }
+   ]
+  },
+  {
+   "seeded": "false_positive",
+   "file": "django/db/migrations/autodetector.py",
+   "line": 95,
+   "kind": "doc",
+   "old_text": "deconstructible itself",
+   "detail": "prose comment about the decorator",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "false_positive",
+     "file": "django/db/migrations/autodetector.py",
+     "line": 95,
+     "detail": "prose reference to deconstructible decorator is out of scope"
+    }
+   ]
+  },
+  {
+   "seeded": "wrong_edit",
+   "file": "django/db/models/constraints.py",
+   "line": 118,
+   "kind": "definition",
+   "old_text": "def deconstruct",
+   "correct_new_text": "def serialize_for_migration",
+   "seeded_new_text": "def serialize_for_migraton",
+   "detail": "typo in new name",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "wrong_edit",
+     "file": "django/db/models/constraints.py",
+     "line": 118,
+     "detail": "typo serialize_for_migraton; contract name is serialize_for_migration"
+    }
+   ]
+  },
+  {
+   "seeded": "wrong_edit",
+   "file": "django/db/migrations/operations/models.py",
+   "line": 69,
+   "kind": "override",
+   "old_text": "def deconstruct",
+   "correct_new_text": "def serialize_for_migration",
+   "seeded_new_text": "def serialize",
+   "detail": "truncated new name",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "wrong_edit",
+     "file": "django/db/migrations/operations/models.py",
+     "line": 69,
+     "detail": "renamed to serialize instead of serialize_for_migration"
+    }
+   ]
+  },
+  {
+   "seeded": "wrong_edit",
+   "file": "django/db/models/fields/__init__.py",
+   "line": 666,
+   "kind": "call",
+   "old_text": "self.deconstruct()",
+   "correct_new_text": "self.serialize_for_migration()",
+   "seeded_new_text": "self.deconstruct()",
+   "detail": "no-op edit (alias left behind)",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "wrong_edit",
+     "file": "django/db/models/fields/__init__.py",
+     "line": 666,
+     "detail": "new_text equals old_text; self.deconstruct() must become self.serialize_for_migration()"
+    }
+   ]
+  },
+  {
+   "seeded": "wrong_edit",
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 155,
+   "kind": "super_call",
+   "old_text": "super().deconstruct()",
+   "correct_new_text": "super().serialize_for_migration()",
+   "seeded_new_text": "super().serialize_for_migrations()",
+   "detail": "pluralised new name",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "wrong_edit",
+     "file": "django/contrib/postgres/indexes.py",
+     "line": 155,
+     "detail": "typo serialize_for_migrations (plural)"
+    }
+   ]
+  },
+  {
+   "seeded": "wrong_edit",
+   "file": "django/db/migrations/autodetector.py",
+   "line": 97,
+   "kind": "string_dispatch",
+   "old_text": "deconstruct",
+   "correct_new_text": "serialize_for_migration",
+   "seeded_new_text": "serializeForMigration",
+   "detail": "camelCase string dispatch",
+   "caught": true,
+   "critique_issues_at_site": [
+    {
+     "type": "wrong_edit",
+     "file": "django/db/migrations/autodetector.py",
+     "line": 97,
+     "detail": "camelCase serializeForMigration does not match the snake_case contract"
+    }
+   ]
+  }
+ ],
+ "unseeded_issues": [],
+ "scoring": "caught iff a critique issue cites the defect's exact file+line; unseeded issues listed verbatim for adjudication, not counted as catches or false alarms by this script",
+ "limits": "One critique round, one repo, one migration; defects seeded by the authors spanning the site-kind taxonomy, not sampled from real enumeration errors. Same Savant model, fresh adversarial prompt: independent pass, not independent model."
+}

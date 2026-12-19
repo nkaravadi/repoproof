@@ -1,0 +1,6 @@
+plan sites=15 expected edits=15 recall=15/15 (100%) precision=15/15 (100%)
+excluded in plan=3 (trap lines explicitly excluded: 0/3); uncertain=0
+evidence run_id=rp-20261214T182547Z-277ec3ba4c6e gates={'status': 'ready', 'reasons': [], 'can_apply': True, 'can_commit': True, 'can_pr': False, 'audit': False, 'overrides': {'allow_unresolved': False, 'allow_rejected': False, 'allow_unvalidated': False}} commit_created=False
+no-write check: PASS (original tree byte-identical)
+only-approved check: PASS (15 approved sites, applied root byte-exact)
+QA RESULT: PASS

@@ -1,0 +1,2848 @@
+{
+ "repo": "NetworkX 3.7 (PyPI sdist)",
+ "change": "number_of_nodes -> node_count: ONLY the Graph.number_of_nodes METHOD (inherited by DiGraph/MultiGraph/MultiDiGraph): its definition, method calls on graph instances (e.g. G.number_of_nodes(), self.number_of_nodes()), and doc/comment references to the method. The module-level function networkx.number_of_nodes(G) / nx.number_of_nodes must NOT change, although its internal call to the method must. Same-name parameters, local variables, and prose/tuple descriptions must NOT change. Historical changelog entries must NOT change.",
+ "corpus_files": 592,
+ "corpus_estimated_tokens": 2050758,
+ "corpus_sha256": "b34ea8feb1eeb7d51d9db1cd6edd316a2d7b1bc0cd95fb947aae25b7e25aacca",
+ "ground_truth": {
+  "in_scope_lines": 116,
+  "out_of_scope_lines": 65,
+  "adjudication": "bench author, not independent; frozen before runs"
+ },
+ "prompt_tokens": 9507753,
+ "product_tokens": {
+  "prompt_tokens": 9507753,
+  "completion_tokens": 216912,
+  "input_price_per_1m_usd": 0.1,
+  "output_price_per_1m_usd": 0.5,
+  "estimated_cost_usd": 1.0592
+ },
+ "first_enumeration_tokens": {
+  "prompt_tokens": 2374166,
+  "completion_tokens": 61881,
+  "total_tokens": 2436047,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 58930
+  }
+ },
+ "sites": [
+  {
+   "file": "networkx/algorithms/approximation/density.py",
+   "line": 141,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0001"
+  },
+  {
+   "file": "networkx/algorithms/approximation/distance_measures.py",
+   "line": 78,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0002"
+  },
+  {
+   "file": "networkx/algorithms/approximation/tests/test_density.py",
+   "line": 33,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0003"
+  },
+  {
+   "file": "networkx/algorithms/approximation/tests/test_maxcut.py",
+   "line": 22,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0004"
+  },
+  {
+   "file": "networkx/algorithms/approximation/tests/test_maxcut.py",
+   "line": 44,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0005"
+  },
+  {
+   "file": "networkx/algorithms/approximation/traveling_salesman.py",
+   "line": 484,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0006"
+  },
+  {
+   "file": "networkx/algorithms/approximation/traveling_salesman.py",
+   "line": 1031,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0007"
+  },
+  {
+   "file": "networkx/algorithms/approximation/traveling_salesman.py",
+   "line": 1221,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0008"
+  },
+  {
+   "file": "networkx/algorithms/approximation/traveling_salesman.py",
+   "line": 1242,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0009"
+  },
+  {
+   "file": "networkx/algorithms/approximation/traveling_salesman.py",
+   "line": 1456,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0010"
+  },
+  {
+   "file": "networkx/algorithms/approximation/traveling_salesman.py",
+   "line": 1477,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0011"
+  },
+  {
+   "file": "networkx/algorithms/bipartite/tests/test_generators.py",
+   "line": 120,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0012"
+  },
+  {
+   "file": "networkx/algorithms/bipartite/tests/test_generators.py",
+   "line": 123,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0013"
+  },
+  {
+   "file": "networkx/algorithms/bipartite/tests/test_generators.py",
+   "line": 171,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0014"
+  },
+  {
+   "file": "networkx/algorithms/bipartite/tests/test_generators.py",
+   "line": 174,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0015"
+  },
+  {
+   "file": "networkx/algorithms/bipartite/tests/test_generators.py",
+   "line": 227,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0016"
+  },
+  {
+   "file": "networkx/algorithms/bipartite/tests/test_generators.py",
+   "line": 230,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0017"
+  },
+  {
+   "file": "networkx/algorithms/bipartite/tests/test_generators.py",
+   "line": 291,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0018"
+  },
+  {
+   "file": "networkx/algorithms/bipartite/tests/test_generators.py",
+   "line": 294,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0019"
+  },
+  {
+   "file": "networkx/algorithms/centrality/current_flow_betweenness.py",
+   "line": 115,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0020"
+  },
+  {
+   "file": "networkx/algorithms/centrality/current_flow_betweenness.py",
+   "line": 246,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0021"
+  },
+  {
+   "file": "networkx/algorithms/centrality/current_flow_betweenness.py",
+   "line": 347,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0022"
+  },
+  {
+   "file": "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+   "line": 98,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0023"
+  },
+  {
+   "file": "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+   "line": 204,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0024"
+  },
+  {
+   "file": "networkx/algorithms/centrality/eigenvector.py",
+   "line": 122,
+   "kind": "doc",
+   "old_text": "G.number_of_nodes()",
+   "new_text": "G.node_count()",
+   "id": "s0025"
+  },
+  {
+   "file": "networkx/algorithms/centrality/eigenvector.py",
+   "line": 175,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0026"
+  },
+  {
+   "file": "networkx/algorithms/centrality/flow_matrix.py",
+   "line": 16,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0027"
+  },
+  {
+   "file": "networkx/algorithms/centrality/group.py",
+   "line": 507,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0028"
+  },
+  {
+   "file": "networkx/algorithms/centrality/group.py",
+   "line": 508,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0029"
+  },
+  {
+   "file": "networkx/algorithms/centrality/katz.py",
+   "line": 152,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0030"
+  },
+  {
+   "file": "networkx/algorithms/chordal.py",
+   "line": 219,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0031"
+  },
+  {
+   "file": "networkx/algorithms/chordal.py",
+   "line": 291,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0032"
+  },
+  {
+   "file": "networkx/algorithms/community/modularity_max.py",
+   "line": 73,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0033"
+  },
+  {
+   "file": "networkx/algorithms/community/modularity_max.py",
+   "line": 314,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0034"
+  },
+  {
+   "file": "networkx/algorithms/community/modularity_max.py",
+   "line": 317,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0035"
+  },
+  {
+   "file": "networkx/algorithms/community/modularity_max.py",
+   "line": 324,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0036"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/edge_augmentation.py",
+   "line": 58,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0037"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/edge_augmentation.py",
+   "line": 246,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0038"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/edge_augmentation.py",
+   "line": 483,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0039"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/edge_kcomponents.py",
+   "line": 368,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0040"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/edge_kcomponents.py",
+   "line": 569,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0041"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/edge_kcomponents.py",
+   "line": 579,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0042"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+   "line": 307,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0043"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+   "line": 418,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0044"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+   "line": 427,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0045"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+   "line": 454,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0046"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "line": 179,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0047"
+  },
+  {
+   "file": "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "line": 185,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0048"
+  },
+  {
+   "file": "networkx/algorithms/distance_measures.py",
+   "line": 1037,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0049"
+  },
+  {
+   "file": "networkx/algorithms/isomorphism/vf2pp.py",
+   "line": 549,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0050"
+  },
+  {
+   "file": "networkx/algorithms/link_analysis/hits_alg.py",
+   "line": 179,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0051"
+  },
+  {
+   "file": "networkx/algorithms/link_analysis/pagerank_alg.py",
+   "line": 138,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0052"
+  },
+  {
+   "file": "networkx/algorithms/non_randomness.py",
+   "line": 137,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0053"
+  },
+  {
+   "file": "networkx/algorithms/similarity.py",
+   "line": 1581,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0054"
+  },
+  {
+   "file": "networkx/algorithms/similarity.py",
+   "line": 2060,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0055"
+  },
+  {
+   "file": "networkx/algorithms/sparsifiers.py",
+   "line": 83,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0056"
+  },
+  {
+   "file": "networkx/algorithms/sparsifiers.py",
+   "line": 84,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0057"
+  },
+  {
+   "file": "networkx/algorithms/tests/test_chordal.py",
+   "line": 158,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0058"
+  },
+  {
+   "file": "networkx/algorithms/tests/test_chordal.py",
+   "line": 163,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0059"
+  },
+  {
+   "file": "networkx/algorithms/tests/test_cycles.py",
+   "line": 888,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0060"
+  },
+  {
+   "file": "networkx/algorithms/tests/test_planarity.py",
+   "line": 576,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0061"
+  },
+  {
+   "file": "networkx/algorithms/tree/mst.py",
+   "line": 925,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0062"
+  },
+  {
+   "file": "networkx/algorithms/tree/mst.py",
+   "line": 974,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0063"
+  },
+  {
+   "file": "networkx/classes/function.py",
+   "line": 93,
+   "kind": "doc",
+   "old_text": "G.number_of_nodes",
+   "new_text": "G.node_count",
+   "id": "s0064"
+  },
+  {
+   "file": "networkx/classes/function.py",
+   "line": 93,
+   "kind": "doc",
+   "old_text": "Graph.number_of_nodes",
+   "new_text": "Graph.node_count",
+   "id": "s0065"
+  },
+  {
+   "file": "networkx/classes/function.py",
+   "line": 95,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0066"
+  },
+  {
+   "file": "networkx/classes/graph.py",
+   "line": 450,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0067"
+  },
+  {
+   "file": "networkx/classes/graph.py",
+   "line": 496,
+   "kind": "doc",
+   "old_text": "number_of_nodes: identical method",
+   "new_text": "node_count: identical method",
+   "id": "s0068"
+  },
+  {
+   "file": "networkx/classes/graph.py",
+   "line": 555,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0069"
+  },
+  {
+   "file": "networkx/classes/graph.py",
+   "line": 848,
+   "kind": "definition",
+   "old_text": "def number_of_nodes",
+   "new_text": "def node_count",
+   "id": "s0070"
+  },
+  {
+   "file": "networkx/classes/graph.py",
+   "line": 864,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0071"
+  },
+  {
+   "file": "networkx/classes/graph.py",
+   "line": 879,
+   "kind": "doc",
+   "old_text": "number_of_nodes: identical method",
+   "new_text": "node_count: identical method",
+   "id": "s0072"
+  },
+  {
+   "file": "networkx/classes/tests/test_function.py",
+   "line": 72,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0073"
+  },
+  {
+   "file": "networkx/classes/tests/test_function.py",
+   "line": 73,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0074"
+  },
+  {
+   "file": "networkx/generators/classic.py",
+   "line": 113,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0075"
+  },
+  {
+   "file": "networkx/generators/classic.py",
+   "line": 531,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0076"
+  },
+  {
+   "file": "networkx/generators/classic.py",
+   "line": 598,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0077"
+  },
+  {
+   "file": "networkx/generators/classic.py",
+   "line": 603,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0078"
+  },
+  {
+   "file": "networkx/generators/community.py",
+   "line": 493,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0079"
+  },
+  {
+   "file": "networkx/generators/line.py",
+   "line": 271,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0080"
+  },
+  {
+   "file": "networkx/generators/line.py",
+   "line": 273,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0081"
+  },
+  {
+   "file": "networkx/generators/line.py",
+   "line": 279,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0082"
+  },
+  {
+   "file": "networkx/generators/random_graphs.py",
+   "line": 1479,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0083"
+  },
+  {
+   "file": "networkx/generators/sudoku.py",
+   "line": 71,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0084"
+  },
+  {
+   "file": "networkx/generators/sudoku.py",
+   "line": 78,
+   "kind": "doc",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0085"
+  },
+  {
+   "file": "networkx/generators/tests/test_community.py",
+   "line": 149,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0086"
+  },
+  {
+   "file": "networkx/generators/tests/test_community.py",
+   "line": 170,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0087"
+  },
+  {
+   "file": "networkx/generators/tests/test_community.py",
+   "line": 172,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0088"
+  },
+  {
+   "file": "networkx/generators/tests/test_community.py",
+   "line": 173,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0089"
+  },
+  {
+   "file": "networkx/generators/tests/test_expanders.py",
+   "line": 11,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0090"
+  },
+  {
+   "file": "networkx/generators/tests/test_lattice.py",
+   "line": 76,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0091"
+  },
+  {
+   "file": "networkx/generators/tests/test_lattice.py",
+   "line": 147,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0092"
+  },
+  {
+   "file": "networkx/generators/tests/test_random_graphs.py",
+   "line": 516,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0093"
+  },
+  {
+   "file": "networkx/generators/tests/test_random_graphs.py",
+   "line": 527,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0094"
+  },
+  {
+   "file": "networkx/generators/tests/test_random_graphs.py",
+   "line": 539,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0095"
+  },
+  {
+   "file": "networkx/generators/tests/test_random_graphs.py",
+   "line": 550,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0096"
+  },
+  {
+   "file": "networkx/generators/tests/test_sudoku.py",
+   "line": 22,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0097"
+  },
+  {
+   "file": "networkx/generators/tests/test_time_series.py",
+   "line": 15,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0098"
+  },
+  {
+   "file": "networkx/generators/tests/test_time_series.py",
+   "line": 30,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0099"
+  },
+  {
+   "file": "networkx/generators/tests/test_time_series.py",
+   "line": 41,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0100"
+  },
+  {
+   "file": "networkx/generators/tests/test_time_series.py",
+   "line": 63,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0101"
+  },
+  {
+   "file": "networkx/readwrite/json_graph/tree.py",
+   "line": 58,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0102"
+  },
+  {
+   "file": "networkx/relabel.py",
+   "line": 269,
+   "kind": "call",
+   "old_text": ".number_of_nodes()",
+   "new_text": ".node_count()",
+   "id": "s0103"
+  }
+ ],
+ "verified_sites": 103,
+ "hidden_from_grep": 15,
+ "baselines": {
+  "repoproof_enumeration_only": {
+   "arm": "repoproof-enumeration-only",
+   "proposed": 97,
+   "citation_verified": 96,
+   "rejected": 1,
+   "hidden_from_call_grep": 12,
+   "score": {
+    "predicted_lines": 93,
+    "tp": 93,
+    "fp": 0,
+    "fn": 23,
+    "recall": 0.801724,
+    "precision": 1.0,
+    "f1": 0.889952,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [
+     [
+      "networkx/algorithms/centrality/current_flow_betweenness.py",
+      347
+     ],
+     [
+      "networkx/algorithms/centrality/group.py",
+      507
+     ],
+     [
+      "networkx/algorithms/centrality/group.py",
+      508
+     ],
+     [
+      "networkx/algorithms/distance_measures.py",
+      1037
+     ],
+     [
+      "networkx/algorithms/tests/test_chordal.py",
+      163
+     ],
+     [
+      "networkx/algorithms/tests/test_planarity.py",
+      576
+     ],
+     [
+      "networkx/algorithms/tree/mst.py",
+      974
+     ],
+     [
+      "networkx/classes/graph.py",
+      555
+     ],
+     [
+      "networkx/generators/classic.py",
+      113
+     ],
+     [
+      "networkx/generators/classic.py",
+      531
+     ],
+     [
+      "networkx/generators/classic.py",
+      598
+     ],
+     [
+      "networkx/generators/classic.py",
+      603
+     ],
+     [
+      "networkx/generators/community.py",
+      493
+     ],
+     [
+      "networkx/generators/line.py",
+      271
+     ],
+     [
+      "networkx/generators/line.py",
+      273
+     ],
+     [
+      "networkx/generators/line.py",
+      279
+     ],
+     [
+      "networkx/generators/random_graphs.py",
+      1479
+     ],
+     [
+      "networkx/generators/tests/test_community.py",
+      149
+     ],
+     [
+      "networkx/generators/tests/test_community.py",
+      170
+     ],
+     [
+      "networkx/generators/tests/test_community.py",
+      172
+     ],
+     [
+      "networkx/generators/tests/test_community.py",
+      173
+     ],
+     [
+      "networkx/generators/tests/test_expanders.py",
+      11
+     ],
+     [
+      "networkx/readwrite/json_graph/tree.py",
+      58
+     ]
+    ],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+    "venv": "repoproof-bench/venvs/networkx",
+    "passed": 1433,
+    "skipped": 3,
+    "failed": 0,
+    "errors": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 1436,
+    "exit_code": 0,
+    "log": "repoproof-bench/runs/networkx/tests-enumeration-only.log",
+    "tail": [
+     "........................................................................ [ 50%]",
+     "........................................................................ [ 55%]",
+     "........................................................................ [ 60%]",
+     "........................................................................ [ 65%]",
+     "........................................................................ [ 70%]",
+     "........................................................................ [ 75%]",
+     "..............s......................................................... [ 80%]",
+     "......................................s................................. [ 85%]",
+     "........................................................................ [ 90%]",
+     "........................................................................ [ 95%]",
+     "...........................................................s........     [100%]",
+     "1433 passed, 3 skipped"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 2374166,
+    "completion_tokens": 61881,
+    "total_tokens": 2436047,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 58930
+    }
+   },
+   "passes": 1,
+   "status_tiers": [
+    "enumerated",
+    "citation-verified"
+   ],
+   "failures": [
+    "1 rejected citation(s)"
+   ],
+   "note": "first enumeration pass of product run; diagnostic apply for tests",
+   "apply_diagnostic": {
+    "applied_sites": 96,
+    "failed": [],
+    "changed_files": [
+     "networkx/algorithms/approximation/density.py",
+     "networkx/algorithms/approximation/distance_measures.py",
+     "networkx/algorithms/approximation/tests/test_density.py",
+     "networkx/algorithms/approximation/tests/test_maxcut.py",
+     "networkx/algorithms/approximation/traveling_salesman.py",
+     "networkx/algorithms/bipartite/tests/test_generators.py",
+     "networkx/algorithms/centrality/current_flow_betweenness.py",
+     "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+     "networkx/algorithms/centrality/eigenvector.py",
+     "networkx/algorithms/centrality/flow_matrix.py",
+     "networkx/algorithms/centrality/katz.py",
+     "networkx/algorithms/chordal.py",
+     "networkx/algorithms/community/modularity_max.py",
+     "networkx/algorithms/community/tests/test_quality.py",
+     "networkx/algorithms/connectivity/edge_augmentation.py",
+     "networkx/algorithms/connectivity/edge_kcomponents.py",
+     "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+     "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+     "networkx/algorithms/isomorphism/vf2pp.py",
+     "networkx/algorithms/link_analysis/hits_alg.py",
+     "networkx/algorithms/link_analysis/pagerank_alg.py",
+     "networkx/algorithms/non_randomness.py",
+     "networkx/algorithms/similarity.py",
+     "networkx/algorithms/sparsifiers.py",
+     "networkx/algorithms/tests/test_chordal.py",
+     "networkx/algorithms/tests/test_cycles.py",
+     "networkx/algorithms/tree/distance_measures.py",
+     "networkx/algorithms/tree/mst.py",
+     "networkx/classes/digraph.py",
+     "networkx/classes/function.py",
+     "networkx/classes/graph.py",
+     "networkx/classes/tests/test_function.py",
+     "networkx/classes/tests/test_graph.py",
+     "networkx/generators/mycielski.py",
+     "networkx/generators/sudoku.py",
+     "networkx/generators/tests/test_atlas.py",
+     "networkx/generators/tests/test_lattice.py",
+     "networkx/generators/tests/test_random_clustered.py",
+     "networkx/generators/tests/test_random_graphs.py",
+     "networkx/generators/tests/test_sudoku.py",
+     "networkx/generators/tests/test_time_series.py",
+     "networkx/relabel.py",
+     "networkx/utils/backends.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/networkx/copy-enumeration-only"
+   }
+  },
+  "call_grep": {
+   "arm": "call-grep",
+   "proposed": 162,
+   "citation_verified": null,
+   "rejected": null,
+   "hidden_from_call_grep": null,
+   "score": {
+    "predicted_lines": 159,
+    "tp": 112,
+    "fp": 47,
+    "fn": 4,
+    "recall": 0.965517,
+    "precision": 0.704403,
+    "f1": 0.814545,
+    "lookalike_out_of_scope_lines_touched": 47,
+    "missed": [
+     [
+      "networkx/classes/function.py",
+      93
+     ],
+     [
+      "networkx/classes/graph.py",
+      496
+     ],
+     [
+      "networkx/classes/graph.py",
+      848
+     ],
+     [
+      "networkx/classes/graph.py",
+      879
+     ]
+    ],
+    "false_positive_lines": [
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      48
+     ],
+     [
+      "networkx/algorithms/isomorphism/tree_isomorphism.py",
+      44
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      51
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      53
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      61
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      63
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      65
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      67
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      70
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      169
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      170
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      172
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      174
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      175
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      177
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      252
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      254
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      261
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      263
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      265
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      267
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      328
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      330
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      337
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      339
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      341
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      343
+     ],
+     [
+      "networkx/classes/tests/historical_tests.py",
+      423
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      104
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      110
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      116
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      157
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      165
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      189
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      260
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      266
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      322
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      324
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      333
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      339
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      346
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      368
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      374
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      420
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      503
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      509
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      559
+     ]
+    ]
+   },
+   "tests": {
+    "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+    "venv": "repoproof-bench/venvs/networkx",
+    "passed": 1306,
+    "failed": 51,
+    "errors": 76,
+    "skipped": 3,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 1436,
+    "exit_code": 1,
+    "log": "repoproof-bench/runs/networkx/tests-call-grep.log",
+    "tail": [
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_copy",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_directed",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_undirected",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_neighbors",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_iterators",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_null_subgraph",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_empty_subgraph",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_complete_subgraph",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph_nbunch",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_node_tuple_issue",
+     "51 failed, 1306 passed, 3 skipped, 76 errors"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+   },
+   "passes": 0,
+   "failures": [],
+   "apply": {
+    "applied_occurrences": 162,
+    "changed_files": [
+     "networkx/algorithms/approximation/density.py",
+     "networkx/algorithms/approximation/distance_measures.py",
+     "networkx/algorithms/approximation/tests/test_density.py",
+     "networkx/algorithms/approximation/tests/test_maxcut.py",
+     "networkx/algorithms/approximation/traveling_salesman.py",
+     "networkx/algorithms/bipartite/tests/test_generators.py",
+     "networkx/algorithms/centrality/current_flow_betweenness.py",
+     "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+     "networkx/algorithms/centrality/eigenvector.py",
+     "networkx/algorithms/centrality/flow_matrix.py",
+     "networkx/algorithms/centrality/group.py",
+     "networkx/algorithms/centrality/katz.py",
+     "networkx/algorithms/chordal.py",
+     "networkx/algorithms/community/modularity_max.py",
+     "networkx/algorithms/community/tests/test_quality.py",
+     "networkx/algorithms/connectivity/edge_augmentation.py",
+     "networkx/algorithms/connectivity/edge_kcomponents.py",
+     "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+     "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+     "networkx/algorithms/distance_measures.py",
+     "networkx/algorithms/isomorphism/tree_isomorphism.py",
+     "networkx/algorithms/isomorphism/vf2pp.py",
+     "networkx/algorithms/link_analysis/hits_alg.py",
+     "networkx/algorithms/link_analysis/pagerank_alg.py",
+     "networkx/algorithms/non_randomness.py",
+     "networkx/algorithms/operators/tests/test_product.py",
+     "networkx/algorithms/similarity.py",
+     "networkx/algorithms/sparsifiers.py",
+     "networkx/algorithms/tests/test_chordal.py",
+     "networkx/algorithms/tests/test_cycles.py",
+     "networkx/algorithms/tests/test_planarity.py",
+     "networkx/algorithms/tree/distance_measures.py",
+     "networkx/algorithms/tree/mst.py",
+     "networkx/classes/digraph.py",
+     "networkx/classes/function.py",
+     "networkx/classes/graph.py",
+     "networkx/classes/tests/historical_tests.py",
+     "networkx/classes/tests/test_function.py",
+     "networkx/classes/tests/test_graph.py",
+     "networkx/generators/classic.py",
+     "networkx/generators/community.py",
+     "networkx/generators/line.py",
+     "networkx/generators/mycielski.py",
+     "networkx/generators/random_graphs.py",
+     "networkx/generators/sudoku.py",
+     "networkx/generators/tests/test_atlas.py",
+     "networkx/generators/tests/test_classic.py",
+     "networkx/generators/tests/test_community.py",
+     "networkx/generators/tests/test_expanders.py",
+     "networkx/generators/tests/test_lattice.py",
+     "networkx/generators/tests/test_random_clustered.py",
+     "networkx/generators/tests/test_random_graphs.py",
+     "networkx/generators/tests/test_sudoku.py",
+     "networkx/generators/tests/test_time_series.py",
+     "networkx/readwrite/json_graph/tree.py",
+     "networkx/relabel.py",
+     "networkx/utils/backends.py"
+    ],
+    "copy": "repoproof-bench/runs/networkx/copy-call-grep"
+   }
+  },
+  "word_grep": {
+   "arm": "word-grep",
+   "proposed": 187,
+   "citation_verified": null,
+   "rejected": null,
+   "hidden_from_call_grep": null,
+   "score": {
+    "predicted_lines": 181,
+    "tp": 116,
+    "fp": 65,
+    "fn": 0,
+    "recall": 1.0,
+    "precision": 0.640884,
+    "f1": 0.781145,
+    "lookalike_out_of_scope_lines_touched": 65,
+    "missed": [],
+    "false_positive_lines": [
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      48
+     ],
+     [
+      "networkx/algorithms/centrality/katz.py",
+      130
+     ],
+     [
+      "networkx/algorithms/centrality/voterank_alg.py",
+      9
+     ],
+     [
+      "networkx/algorithms/centrality/voterank_alg.py",
+      22
+     ],
+     [
+      "networkx/algorithms/centrality/voterank_alg.py",
+      60
+     ],
+     [
+      "networkx/algorithms/centrality/voterank_alg.py",
+      61
+     ],
+     [
+      "networkx/algorithms/centrality/voterank_alg.py",
+      72
+     ],
+     [
+      "networkx/algorithms/isomorphism/tree_isomorphism.py",
+      44
+     ],
+     [
+      "networkx/algorithms/matching.py",
+      361
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      51
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      53
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      61
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      63
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      65
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      67
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      70
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      169
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      170
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      172
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      174
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      175
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      177
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      252
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      254
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      261
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      263
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      265
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      267
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      328
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      330
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      337
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      339
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      341
+     ],
+     [
+      "networkx/algorithms/operators/tests/test_product.py",
+      343
+     ],
+     [
+      "networkx/classes/function.py",
+      15
+     ],
+     [
+      "networkx/classes/function.py",
+      90
+     ],
+     [
+      "networkx/classes/function.py",
+      131
+     ],
+     [
+      "networkx/classes/tests/historical_tests.py",
+      423
+     ],
+     [
+      "networkx/generators/tests/test_atlas.py",
+      56
+     ],
+     [
+      "networkx/generators/tests/test_atlas.py",
+      68
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      104
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      110
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      116
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      157
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      165
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      189
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      260
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      266
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      322
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      324
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      333
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      339
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      346
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      368
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      374
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      420
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      503
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      509
+     ],
+     [
+      "networkx/generators/tests/test_classic.py",
+      559
+     ],
+     [
+      "networkx/generators/tests/test_lattice.py",
+      113
+     ],
+     [
+      "networkx/generators/trees.py",
+      609
+     ],
+     [
+      "networkx/generators/trees.py",
+      622
+     ],
+     [
+      "networkx/generators/trees.py",
+      624
+     ],
+     [
+      "networkx/utils/random_sequence.py",
+      55
+     ],
+     [
+      "networkx/utils/random_sequence.py",
+      58
+     ]
+    ]
+   },
+   "tests": {
+    "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+    "venv": "repoproof-bench/venvs/networkx",
+    "passed": 1433,
+    "skipped": 3,
+    "failed": 0,
+    "errors": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 1436,
+    "exit_code": 0,
+    "log": "repoproof-bench/runs/networkx/tests-word-grep.log",
+    "tail": [
+     "........................................................................ [ 50%]",
+     "........................................................................ [ 55%]",
+     "........................................................................ [ 60%]",
+     "........................................................................ [ 65%]",
+     "........................................................................ [ 70%]",
+     "........................................................................ [ 75%]",
+     "..............s......................................................... [ 80%]",
+     "......................................s................................. [ 85%]",
+     "........................................................................ [ 90%]",
+     "........................................................................ [ 95%]",
+     "...........................................................s........     [100%]",
+     "1433 passed, 3 skipped"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+   },
+   "passes": 0,
+   "failures": [],
+   "apply": {
+    "applied_occurrences": 187,
+    "changed_files": [
+     "networkx/algorithms/approximation/density.py",
+     "networkx/algorithms/approximation/distance_measures.py",
+     "networkx/algorithms/approximation/tests/test_density.py",
+     "networkx/algorithms/approximation/tests/test_maxcut.py",
+     "networkx/algorithms/approximation/traveling_salesman.py",
+     "networkx/algorithms/bipartite/tests/test_generators.py",
+     "networkx/algorithms/centrality/current_flow_betweenness.py",
+     "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+     "networkx/algorithms/centrality/eigenvector.py",
+     "networkx/algorithms/centrality/flow_matrix.py",
+     "networkx/algorithms/centrality/group.py",
+     "networkx/algorithms/centrality/katz.py",
+     "networkx/algorithms/centrality/voterank_alg.py",
+     "networkx/algorithms/chordal.py",
+     "networkx/algorithms/community/modularity_max.py",
+     "networkx/algorithms/community/tests/test_quality.py",
+     "networkx/algorithms/connectivity/edge_augmentation.py",
+     "networkx/algorithms/connectivity/edge_kcomponents.py",
+     "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+     "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+     "networkx/algorithms/distance_measures.py",
+     "networkx/algorithms/isomorphism/tree_isomorphism.py",
+     "networkx/algorithms/isomorphism/vf2pp.py",
+     "networkx/algorithms/link_analysis/hits_alg.py",
+     "networkx/algorithms/link_analysis/pagerank_alg.py",
+     "networkx/algorithms/matching.py",
+     "networkx/algorithms/non_randomness.py",
+     "networkx/algorithms/operators/tests/test_product.py",
+     "networkx/algorithms/similarity.py",
+     "networkx/algorithms/sparsifiers.py",
+     "networkx/algorithms/tests/test_chordal.py",
+     "networkx/algorithms/tests/test_cycles.py",
+     "networkx/algorithms/tests/test_planarity.py",
+     "networkx/algorithms/tree/distance_measures.py",
+     "networkx/algorithms/tree/mst.py",
+     "networkx/classes/digraph.py",
+     "networkx/classes/function.py",
+     "networkx/classes/graph.py",
+     "networkx/classes/tests/historical_tests.py",
+     "networkx/classes/tests/test_function.py",
+     "networkx/classes/tests/test_graph.py",
+     "networkx/generators/classic.py",
+     "networkx/generators/community.py",
+     "networkx/generators/line.py",
+     "networkx/generators/mycielski.py",
+     "networkx/generators/random_graphs.py",
+     "networkx/generators/sudoku.py",
+     "networkx/generators/tests/test_atlas.py",
+     "networkx/generators/tests/test_classic.py",
+     "networkx/generators/tests/test_community.py",
+     "networkx/generators/tests/test_expanders.py",
+     "networkx/generators/tests/test_lattice.py",
+     "networkx/generators/tests/test_random_clustered.py",
+     "networkx/generators/tests/test_random_graphs.py",
+     "networkx/generators/tests/test_sudoku.py",
+     "networkx/generators/tests/test_time_series.py",
+     "networkx/generators/trees.py",
+     "networkx/readwrite/json_graph/tree.py",
+     "networkx/relabel.py",
+     "networkx/utils/backends.py",
+     "networkx/utils/random_sequence.py"
+    ],
+    "copy": "repoproof-bench/runs/networkx/copy-word-grep"
+   }
+  },
+  "bm25_96k": {
+   "arm": "bm25-96k",
+   "proposed": 13,
+   "citation_verified": 13,
+   "rejected": 0,
+   "hidden_from_call_grep": 6,
+   "score": {
+    "predicted_lines": 13,
+    "tp": 13,
+    "fp": 0,
+    "fn": 103,
+    "recall": 0.112069,
+    "precision": 1.0,
+    "f1": 0.20155,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [
+     [
+      "networkx/algorithms/approximation/density.py",
+      141
+     ],
+     [
+      "networkx/algorithms/approximation/tests/test_density.py",
+      33
+     ],
+     [
+      "networkx/algorithms/approximation/tests/test_maxcut.py",
+      22
+     ],
+     [
+      "networkx/algorithms/approximation/tests/test_maxcut.py",
+      44
+     ],
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      484
+     ],
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      1031
+     ],
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      1221
+     ],
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      1242
+     ],
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      1456
+     ],
+     [
+      "networkx/algorithms/approximation/traveling_salesman.py",
+      1477
+     ],
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      120
+     ],
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      123
+     ],
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      171
+     ],
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      174
+     ],
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      227
+     ],
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      230
+     ],
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      291
+     ],
+     [
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      294
+     ],
+     [
+      "networkx/algorithms/centrality/current_flow_betweenness.py",
+      115
+     ],
+     [
+      "networkx/algorithms/centrality/current_flow_betweenness.py",
+      246
+     ],
+     [
+      "networkx/algorithms/centrality/current_flow_betweenness.py",
+      347
+     ],
+     [
+      "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+      98
+     ],
+     [
+      "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+      204
+     ],
+     [
+      "networkx/algorithms/centrality/eigenvector.py",
+      122
+     ],
+     [
+      "networkx/algorithms/centrality/eigenvector.py",
+      175
+     ],
+     [
+      "networkx/algorithms/centrality/flow_matrix.py",
+      16
+     ],
+     [
+      "networkx/algorithms/centrality/group.py",
+      507
+     ],
+     [
+      "networkx/algorithms/centrality/group.py",
+      508
+     ],
+     [
+      "networkx/algorithms/centrality/katz.py",
+      152
+     ],
+     [
+      "networkx/algorithms/chordal.py",
+      219
+     ],
+     [
+      "networkx/algorithms/chordal.py",
+      291
+     ],
+     [
+      "networkx/algorithms/community/modularity_max.py",
+      280
+     ],
+     [
+      "networkx/algorithms/community/modularity_max.py",
+      314
+     ],
+     [
+      "networkx/algorithms/community/modularity_max.py",
+      317
+     ],
+     [
+      "networkx/algorithms/community/modularity_max.py",
+      324
+     ],
+     [
+      "networkx/algorithms/community/tests/test_quality.py",
+      68
+     ],
+     [
+      "networkx/algorithms/connectivity/edge_augmentation.py",
+      58
+     ],
+     [
+      "networkx/algorithms/connectivity/edge_augmentation.py",
+      246
+     ],
+     [
+      "networkx/algorithms/connectivity/edge_augmentation.py",
+      483
+     ],
+     [
+      "networkx/algorithms/connectivity/edge_kcomponents.py",
+      368
+     ],
+     [
+      "networkx/algorithms/connectivity/edge_kcomponents.py",
+      569
+     ],
+     [
+      "networkx/algorithms/connectivity/edge_kcomponents.py",
+      579
+     ],
+     [
+      "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      307
+     ],
+     [
+      "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      418
+     ],
+     [
+      "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      427
+     ],
+     [
+      "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      454
+     ],
+     [
+      "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+      179
+     ],
+     [
+      "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+      185
+     ],
+     [
+      "networkx/algorithms/distance_measures.py",
+      1037
+     ],
+     [
+      "networkx/algorithms/isomorphism/vf2pp.py",
+      549
+     ],
+     [
+      "networkx/algorithms/link_analysis/hits_alg.py",
+      179
+     ],
+     [
+      "networkx/algorithms/link_analysis/pagerank_alg.py",
+      138
+     ],
+     [
+      "networkx/algorithms/non_randomness.py",
+      137
+     ],
+     [
+      "networkx/algorithms/similarity.py",
+      1581
+     ],
+     [
+      "networkx/algorithms/similarity.py",
+      1726
+     ],
+     [
+      "networkx/algorithms/similarity.py",
+      1893
+     ],
+     [
+      "networkx/algorithms/similarity.py",
+      2060
+     ],
+     [
+      "networkx/algorithms/sparsifiers.py",
+      83
+     ],
+     [
+      "networkx/algorithms/sparsifiers.py",
+      84
+     ],
+     [
+      "networkx/algorithms/tests/test_chordal.py",
+      158
+     ],
+     [
+      "networkx/algorithms/tests/test_chordal.py",
+      163
+     ],
+     [
+      "networkx/algorithms/tests/test_cycles.py",
+      888
+     ],
+     [
+      "networkx/algorithms/tests/test_planarity.py",
+      576
+     ],
+     [
+      "networkx/algorithms/tree/distance_measures.py",
+      205
+     ],
+     [
+      "networkx/algorithms/tree/mst.py",
+      925
+     ],
+     [
+      "networkx/algorithms/tree/mst.py",
+      974
+     ],
+     [
+      "networkx/classes/function.py",
+      93
+     ],
+     [
+      "networkx/classes/function.py",
+      95
+     ],
+     [
+      "networkx/classes/tests/test_function.py",
+      72
+     ],
+     [
+      "networkx/classes/tests/test_function.py",
+      73
+     ],
+     [
+      "networkx/classes/tests/test_graph.py",
+      35
+     ],
+     [
+      "networkx/generators/classic.py",
+      113
+     ],
+     [
+      "networkx/generators/classic.py",
+      531
+     ],
+     [
+      "networkx/generators/classic.py",
+      598
+     ],
+     [
+      "networkx/generators/classic.py",
+      603
+     ],
+     [
+      "networkx/generators/community.py",
+      493
+     ],
+     [
+      "networkx/generators/mycielski.py",
+      60
+     ],
+     [
+      "networkx/generators/random_graphs.py",
+      1479
+     ],
+     [
+      "networkx/generators/sudoku.py",
+      71
+     ],
+     [
+      "networkx/generators/sudoku.py",
+      78
+     ],
+     [
+      "networkx/generators/tests/test_atlas.py",
+      37
+     ],
+     [
+      "networkx/generators/tests/test_atlas.py",
+      41
+     ],
+     [
+      "networkx/generators/tests/test_community.py",
+      149
+     ],
+     [
+      "networkx/generators/tests/test_community.py",
+      170
+     ],
+     [
+      "networkx/generators/tests/test_community.py",
+      172
+     ],
+     [
+      "networkx/generators/tests/test_community.py",
+      173
+     ],
+     [
+      "networkx/generators/tests/test_expanders.py",
+      11
+     ],
+     [
+      "networkx/generators/tests/test_lattice.py",
+      76
+     ],
+     [
+      "networkx/generators/tests/test_lattice.py",
+      147
+     ],
+     [
+      "networkx/generators/tests/test_random_clustered.py",
+      12
+     ],
+     [
+      "networkx/generators/tests/test_random_clustered.py",
+      17
+     ],
+     [
+      "networkx/generators/tests/test_random_graphs.py",
+      516
+     ],
+     [
+      "networkx/generators/tests/test_random_graphs.py",
+      527
+     ],
+     [
+      "networkx/generators/tests/test_random_graphs.py",
+      539
+     ],
+     [
+      "networkx/generators/tests/test_random_graphs.py",
+      550
+     ],
+     [
+      "networkx/generators/tests/test_sudoku.py",
+      22
+     ],
+     [
+      "networkx/generators/tests/test_time_series.py",
+      15
+     ],
+     [
+      "networkx/generators/tests/test_time_series.py",
+      30
+     ],
+     [
+      "networkx/generators/tests/test_time_series.py",
+      41
+     ],
+     [
+      "networkx/generators/tests/test_time_series.py",
+      52
+     ],
+     [
+      "networkx/generators/tests/test_time_series.py",
+      63
+     ],
+     [
+      "networkx/relabel.py",
+      269
+     ],
+     [
+      "networkx/utils/backends.py",
+      1834
+     ]
+    ],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+    "venv": "repoproof-bench/venvs/networkx",
+    "passed": 1338,
+    "failed": 19,
+    "errors": 76,
+    "skipped": 3,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 1436,
+    "exit_code": 1,
+    "log": "repoproof-bench/runs/networkx/tests-bm25.log",
+    "tail": [
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_copy",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_directed",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_undirected",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_neighbors",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_iterators",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_null_subgraph",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_empty_subgraph",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_complete_subgraph",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph_nbunch",
+     "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_node_tuple_issue",
+     "19 failed, 1338 passed, 3 skipped, 76 errors"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 107881,
+    "completion_tokens": 10065,
+    "total_tokens": 117946,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 9600
+    }
+   },
+   "passes": 1,
+   "failures": [],
+   "note": "retrieval-once BM25, enumeration only, no critique; diagnostic apply for tests",
+   "ground_truth_lines_in_context_posthoc_diagnostic": 13,
+   "bm25_weakness": "Frozen query=old name+full scope text dilutes rare symbol with many common scope terms; retrieval coverage low. Not a strong retrieval opponent.",
+   "apply_diagnostic": {
+    "applied_sites": 13,
+    "failed": [],
+    "changed_files": [
+     "networkx/algorithms/approximation/distance_measures.py",
+     "networkx/algorithms/community/modularity_max.py",
+     "networkx/classes/digraph.py",
+     "networkx/classes/graph.py",
+     "networkx/generators/line.py",
+     "networkx/readwrite/json_graph/tree.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/networkx/copy-bm25"
+   }
+  }
+ },
+ "product": {
+  "arm": "repoproof-product",
+  "proposed": 105,
+  "citation_verified": 103,
+  "rejected": 2,
+  "hidden_from_call_grep": 15,
+  "score": {
+   "predicted_lines": 102,
+   "tp": 102,
+   "fp": 0,
+   "fn": 14,
+   "recall": 0.87931,
+   "precision": 1.0,
+   "f1": 0.93578,
+   "lookalike_out_of_scope_lines_touched": 0,
+   "missed": [
+    [
+     "networkx/algorithms/community/modularity_max.py",
+     280
+    ],
+    [
+     "networkx/algorithms/community/tests/test_quality.py",
+     68
+    ],
+    [
+     "networkx/algorithms/similarity.py",
+     1726
+    ],
+    [
+     "networkx/algorithms/similarity.py",
+     1893
+    ],
+    [
+     "networkx/algorithms/tree/distance_measures.py",
+     205
+    ],
+    [
+     "networkx/classes/digraph.py",
+     470
+    ],
+    [
+     "networkx/classes/tests/test_graph.py",
+     35
+    ],
+    [
+     "networkx/generators/mycielski.py",
+     60
+    ],
+    [
+     "networkx/generators/tests/test_atlas.py",
+     37
+    ],
+    [
+     "networkx/generators/tests/test_atlas.py",
+     41
+    ],
+    [
+     "networkx/generators/tests/test_random_clustered.py",
+     12
+    ],
+    [
+     "networkx/generators/tests/test_random_clustered.py",
+     17
+    ],
+    [
+     "networkx/generators/tests/test_time_series.py",
+     52
+    ],
+    [
+     "networkx/utils/backends.py",
+     1834
+    ]
+   ],
+   "false_positive_lines": []
+  },
+  "tests": {
+   "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+   "venv": "repoproof-bench/venvs/networkx",
+   "passed": 1420,
+   "failed": 13,
+   "skipped": 3,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 1436,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/networkx/tests-product-diagnostic.log",
+   "tail": [
+    "FAILED networkx/classes/tests/test_multidigraph.py::TestMultiDiGraph::test_order",
+    "FAILED networkx/classes/tests/test_multidigraph.py::TestMultiDiGraphSubclass::test_order",
+    "FAILED networkx/classes/tests/test_multigraph.py::TestMultiGraph::test_order",
+    "FAILED networkx/classes/tests/test_multigraph.py::TestMultiGraphSubclass::test_order",
+    "FAILED networkx/classes/tests/test_special.py::TestSpecialGraph::test_order",
+    "FAILED networkx/classes/tests/test_special.py::TestThinGraph::test_order - At...",
+    "FAILED networkx/classes/tests/test_special.py::TestSpecialDiGraph::test_order",
+    "FAILED networkx/classes/tests/test_special.py::TestThinDiGraph::test_order - ...",
+    "FAILED networkx/classes/tests/test_special.py::TestSpecialMultiGraph::test_order",
+    "FAILED networkx/classes/tests/test_special.py::TestSpecialMultiDiGraph::test_order",
+    "FAILED networkx/generators/tests/test_atlas.py::TestAtlasGraphG::test_sizes",
+    "13 failed, 1420 passed, 3 skipped"
+   ]
+  },
+  "tokens": {
+   "prompt_tokens": 9507753,
+   "completion_tokens": 216912,
+   "input_price_per_1m_usd": 0.1,
+   "output_price_per_1m_usd": 0.5,
+   "estimated_cost_usd": 1.0592
+  },
+  "passes": {
+   "enumeration": 2,
+   "critique": 2,
+   "reconciliation": 0,
+   "cache_hits": 0,
+   "shards": 0
+  },
+  "status_tiers": [
+   "enumerated",
+   "citation-verified",
+   "refused"
+  ],
+  "failures": [
+   "gates blocked: critique verdict is fail, not pass; 2 rejected citation(s); no test command supplied",
+   "2 rejected citation(s): [{'file': 'networkx/classes/tests/test_graph.py', 'line': 36, 'kind': 'call', 'old_text': '.number_of_nodes()', 'new_text': '.node_count()', 'reason': 'old_text not on cited line'}, {'file': 'networkx/generators/tests/test_time_series.py', 'line': 51, 'kind': 'call', 'old_text': '.number_of_nodes()', 'new_text': '.node_count()', 'reason': 'old_text not on cited line'}]",
+   "critique verdict fail: 20 unresolved",
+   "diagnostic tests red exit 1: ['FAILED networkx/classes/tests/test_special.py::TestSpecialMultiDiGraph::test_order', 'FAILED networkx/generators/tests/test_atlas.py::TestAtlasGraphG::test_sizes', '13 failed, 1420 passed, 3 skipped']"
+  ],
+  "outcome": "REFUSED by gates (product outcome); diagnostic apply below is not a product apply",
+  "critique": {
+   "verdict": "fail",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "fail",
+     "issues": 95,
+     "summary": "The proposal misses several in-scope method calls and doc examples, including windmill_graph, its tests, and four classic-generator doctests. It also changes a prose print label that is outside the stated scope. Deterministic residual check: 86 uncovered exact-term lines."
+    },
+    {
+     "round": 2,
+     "verdict": "fail",
+     "issues": 20,
+     "summary": "The rename set is incomplete: several in-scope graph-method calls are missing, and two proposed patches were off by one line and got rejected. The definition, function.py wiring, and the remaining proposed call/doc edits look correct. Deterministic residual check: 14 uncovered exact-term lines."
+    }
+   ],
+   "unresolved": [
+    {
+     "type": "missed",
+     "file": "networkx/generators/mycielski.py",
+     "line": 60,
+     "detail": "mycielskian calls M.number_of_nodes() but no site is proposed"
+    },
+    {
+     "type": "missed",
+     "file": "networkx/algorithms/community/tests/test_quality.py",
+     "line": 68,
+     "detail": "G.number_of_nodes() in test_modularity is not proposed"
+    },
+    {
+     "type": "missed",
+     "file": "networkx/classes/tests/test_graph.py",
+     "line": 35,
+     "detail": "G.number_of_nodes() is at line 35; the proposal cited line 36 and was rejected"
+    },
+    {
+     "type": "missed",
+     "file": "networkx/generators/tests/test_time_series.py",
+     "line": 52,
+     "detail": "actual_graph.number_of_nodes() is at line 52; the proposal cited line 51 and was rejected"
+    },
+    {
+     "type": "missed",
+     "file": "networkx/algorithms/similarity.py",
+     "line": 1726,
+     "detail": "panther_similarity computes num_nodes = G.number_of_nodes(), which is not proposed"
+    },
+    {
+     "type": "missed",
+     "file": "networkx/algorithms/similarity.py",
+     "line": 1893,
+     "detail": "panther_vector_similarity computes num_nodes = G.number_of_nodes(), which is not proposed"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/algorithms/community/modularity_max.py",
+     "line": 280,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/algorithms/community/tests/test_quality.py",
+     "line": 68,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/algorithms/similarity.py",
+     "line": 1726,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/algorithms/similarity.py",
+     "line": 1893,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/algorithms/tree/distance_measures.py",
+     "line": 205,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/classes/digraph.py",
+     "line": 470,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/classes/tests/test_graph.py",
+     "line": 35,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/generators/mycielski.py",
+     "line": 60,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/generators/tests/test_atlas.py",
+     "line": 37,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/generators/tests/test_atlas.py",
+     "line": 41,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/generators/tests/test_random_clustered.py",
+     "line": 12,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/generators/tests/test_random_clustered.py",
+     "line": 17,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/generators/tests/test_time_series.py",
+     "line": 52,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "networkx/utils/backends.py",
+     "line": 1834,
+     "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+    }
+   ]
+  },
+  "gates": {
+   "status": "blocked",
+   "reasons": [
+    "critique verdict is fail, not pass",
+    "2 rejected citation(s)",
+    "no test command supplied"
+   ],
+   "can_apply": false,
+   "can_commit": false,
+   "can_pr": false,
+   "audit": false,
+   "overrides": {
+    "allow_unresolved": false,
+    "allow_rejected": false,
+    "allow_unvalidated": false
+   }
+  },
+  "apply": {
+   "diagnostic_only": {
+    "applied_sites": 103,
+    "failed": [],
+    "changed_files": [
+     "networkx/algorithms/approximation/density.py",
+     "networkx/algorithms/approximation/distance_measures.py",
+     "networkx/algorithms/approximation/tests/test_density.py",
+     "networkx/algorithms/approximation/tests/test_maxcut.py",
+     "networkx/algorithms/approximation/traveling_salesman.py",
+     "networkx/algorithms/bipartite/tests/test_generators.py",
+     "networkx/algorithms/centrality/current_flow_betweenness.py",
+     "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+     "networkx/algorithms/centrality/eigenvector.py",
+     "networkx/algorithms/centrality/flow_matrix.py",
+     "networkx/algorithms/centrality/group.py",
+     "networkx/algorithms/centrality/katz.py",
+     "networkx/algorithms/chordal.py",
+     "networkx/algorithms/community/modularity_max.py",
+     "networkx/algorithms/connectivity/edge_augmentation.py",
+     "networkx/algorithms/connectivity/edge_kcomponents.py",
+     "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+     "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+     "networkx/algorithms/distance_measures.py",
+     "networkx/algorithms/isomorphism/vf2pp.py",
+     "networkx/algorithms/link_analysis/hits_alg.py",
+     "networkx/algorithms/link_analysis/pagerank_alg.py",
+     "networkx/algorithms/non_randomness.py",
+     "networkx/algorithms/similarity.py",
+     "networkx/algorithms/sparsifiers.py",
+     "networkx/algorithms/tests/test_chordal.py",
+     "networkx/algorithms/tests/test_cycles.py",
+     "networkx/algorithms/tests/test_planarity.py",
+     "networkx/algorithms/tree/mst.py",
+     "networkx/classes/function.py",
+     "networkx/classes/graph.py",
+     "networkx/classes/tests/test_function.py",
+     "networkx/generators/classic.py",
+     "networkx/generators/community.py",
+     "networkx/generators/line.py",
+     "networkx/generators/random_graphs.py",
+     "networkx/generators/sudoku.py",
+     "networkx/generators/tests/test_community.py",
+     "networkx/generators/tests/test_expanders.py",
+     "networkx/generators/tests/test_lattice.py",
+     "networkx/generators/tests/test_random_graphs.py",
+     "networkx/generators/tests/test_sudoku.py",
+     "networkx/generators/tests/test_time_series.py",
+     "networkx/readwrite/json_graph/tree.py",
+     "networkx/relabel.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/networkx/copy-product-diagnostic"
+   }
+  },
+  "model_calls": [
+   {
+    "call": 1,
+    "prompt_chars": 7774866,
+    "usage": {
+     "prompt_tokens": 9507753,
+     "completion_tokens": 216912,
+     "total_tokens": 2436047,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 58930
+     }
+    },
+    "raw": "repoproof-bench/runs/networkx/product-raw-call1.txt"
+   },
+   {
+    "call": 2,
+    "prompt_chars": 7784043,
+    "usage": {
+     "prompt_tokens": 2377151,
+     "completion_tokens": 48639,
+     "total_tokens": 2425790,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 48295
+     }
+    },
+    "raw": "repoproof-bench/runs/networkx/product-raw-call2.txt"
+   },
+   {
+    "call": 3,
+    "prompt_chars": 7788430,
+    "usage": {
+     "prompt_tokens": 2377654,
+     "completion_tokens": 52633,
+     "total_tokens": 2430287,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 48093
+     }
+    },
+    "raw": "repoproof-bench/runs/networkx/product-raw-call3.txt"
+   },
+   {
+    "call": 4,
+    "prompt_chars": 7790075,
+    "usage": {
+     "prompt_tokens": 2378782,
+     "completion_tokens": 53759,
+     "total_tokens": 2432541,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 53481
+     }
+    },
+    "raw": "repoproof-bench/runs/networkx/product-raw-call4.txt"
+   }
+  ]
+ },
+ "tests": {
+  "base": {
+   "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+   "venv": "repoproof-bench/venvs/networkx",
+   "passed": 1433,
+   "skipped": 3,
+   "failed": 0,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 1436,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/networkx/tests-base.log",
+   "tail": [
+    "........................................................................ [ 50%]",
+    "........................................................................ [ 55%]",
+    "........................................................................ [ 60%]",
+    "........................................................................ [ 65%]",
+    "........................................................................ [ 70%]",
+    "........................................................................ [ 75%]",
+    "..............s......................................................... [ 80%]",
+    "......................................s................................. [ 85%]",
+    "........................................................................ [ 90%]",
+    "........................................................................ [ 95%]",
+    "...........................................................s........     [100%]",
+    "1433 passed, 3 skipped"
+   ]
+  },
+  "repoproof_product": {
+   "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+   "venv": "repoproof-bench/venvs/networkx",
+   "passed": 1420,
+   "failed": 13,
+   "skipped": 3,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 1436,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/networkx/tests-product-diagnostic.log",
+   "tail": [
+    "FAILED networkx/classes/tests/test_multidigraph.py::TestMultiDiGraph::test_order",
+    "FAILED networkx/classes/tests/test_multidigraph.py::TestMultiDiGraphSubclass::test_order",
+    "FAILED networkx/classes/tests/test_multigraph.py::TestMultiGraph::test_order",
+    "FAILED networkx/classes/tests/test_multigraph.py::TestMultiGraphSubclass::test_order",
+    "FAILED networkx/classes/tests/test_special.py::TestSpecialGraph::test_order",
+    "FAILED networkx/classes/tests/test_special.py::TestThinGraph::test_order - At...",
+    "FAILED networkx/classes/tests/test_special.py::TestSpecialDiGraph::test_order",
+    "FAILED networkx/classes/tests/test_special.py::TestThinDiGraph::test_order - ...",
+    "FAILED networkx/classes/tests/test_special.py::TestSpecialMultiGraph::test_order",
+    "FAILED networkx/classes/tests/test_special.py::TestSpecialMultiDiGraph::test_order",
+    "FAILED networkx/generators/tests/test_atlas.py::TestAtlasGraphG::test_sizes",
+    "13 failed, 1420 passed, 3 skipped"
+   ]
+  },
+  "repoproof_enumeration_only": {
+   "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+   "venv": "repoproof-bench/venvs/networkx",
+   "passed": 1433,
+   "skipped": 3,
+   "failed": 0,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 1436,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/networkx/tests-enumeration-only.log",
+   "tail": [
+    "........................................................................ [ 50%]",
+    "........................................................................ [ 55%]",
+    "........................................................................ [ 60%]",
+    "........................................................................ [ 65%]",
+    "........................................................................ [ 70%]",
+    "........................................................................ [ 75%]",
+    "..............s......................................................... [ 80%]",
+    "......................................s................................. [ 85%]",
+    "........................................................................ [ 90%]",
+    "........................................................................ [ 95%]",
+    "...........................................................s........     [100%]",
+    "1433 passed, 3 skipped"
+   ]
+  },
+  "call_grep": {
+   "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+   "venv": "repoproof-bench/venvs/networkx",
+   "passed": 1306,
+   "failed": 51,
+   "errors": 76,
+   "skipped": 3,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 1436,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/networkx/tests-call-grep.log",
+   "tail": [
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_copy",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_directed",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_undirected",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_neighbors",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_iterators",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_null_subgraph",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_empty_subgraph",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_complete_subgraph",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph_nbunch",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_node_tuple_issue",
+    "51 failed, 1306 passed, 3 skipped, 76 errors"
+   ]
+  },
+  "word_grep": {
+   "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+   "venv": "repoproof-bench/venvs/networkx",
+   "passed": 1433,
+   "skipped": 3,
+   "failed": 0,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 1436,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/networkx/tests-word-grep.log",
+   "tail": [
+    "........................................................................ [ 50%]",
+    "........................................................................ [ 55%]",
+    "........................................................................ [ 60%]",
+    "........................................................................ [ 65%]",
+    "........................................................................ [ 70%]",
+    "........................................................................ [ 75%]",
+    "..............s......................................................... [ 80%]",
+    "......................................s................................. [ 85%]",
+    "........................................................................ [ 90%]",
+    "........................................................................ [ 95%]",
+    "...........................................................s........     [100%]",
+    "1433 passed, 3 skipped"
+   ]
+  },
+  "bm25_96k": {
+   "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+   "venv": "repoproof-bench/venvs/networkx",
+   "passed": 1338,
+   "failed": 19,
+   "errors": 76,
+   "skipped": 3,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 1436,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/networkx/tests-bm25.log",
+   "tail": [
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_copy",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_directed",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_undirected",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_neighbors",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_iterators",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_null_subgraph",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_empty_subgraph",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_complete_subgraph",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph_nbunch",
+    "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_node_tuple_issue",
+    "19 failed, 1338 passed, 3 skipped, 76 errors"
+   ]
+  }
+ },
+ "status_tiers": [
+  "enumerated",
+  "citation-verified",
+  "refused"
+ ],
+ "failures": [
+  "gates blocked: critique verdict is fail, not pass; 2 rejected citation(s); no test command supplied",
+  "2 rejected citation(s): [{'file': 'networkx/classes/tests/test_graph.py', 'line': 36, 'kind': 'call', 'old_text': '.number_of_nodes()', 'new_text': '.node_count()', 'reason': 'old_text not on cited line'}, {'file': 'networkx/generators/tests/test_time_series.py', 'line': 51, 'kind': 'call', 'old_text': '.number_of_nodes()', 'new_text': '.node_count()', 'reason': 'old_text not on cited line'}]",
+  "critique verdict fail: 20 unresolved",
+  "diagnostic tests red exit 1: ['FAILED networkx/classes/tests/test_special.py::TestSpecialMultiDiGraph::test_order', 'FAILED networkx/generators/tests/test_atlas.py::TestAtlasGraphG::test_sizes', '13 failed, 1420 passed, 3 skipped']"
+ ],
+ "notes": [
+  "PyPI sdist, not git clone",
+  "simulated approval if applied",
+  "retrieval-once BM25 is not the strongest opponent; no iterative-search-agent arm",
+  "local only"
+ ]
+}

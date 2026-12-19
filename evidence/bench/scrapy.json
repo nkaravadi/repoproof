@@ -1,0 +1,2056 @@
+{
+ "repo": "Scrapy 2.20.0 (PyPI sdist)",
+ "change": "process_spider_output -> process_spider_results: ONLY the public spider-middleware hook process_spider_output, wherever the exact name denotes that hook: definitions/overrides (sync and async-generator forms of the same hook), calls, getattr string dispatch, methods-dict keys, locals bound to the hook, current docs, and error/log messages naming the hook. NOT process_spider_output_async (a different hook), NOT private _process_spider_output or _get_process_spider_output helpers, NOT free test helper functions that merely share the name, NOT historical changelog/news entries, NOT unrelated identifiers containing the name.",
+ "corpus_files": 636,
+ "corpus_estimated_tokens": 1638097,
+ "corpus_sha256": "7d80da0460eed5187dc8cf5499041c73c22e416bb400b9cc88fd6cafaead3b93",
+ "ground_truth": {
+  "in_scope_lines": 86,
+  "out_of_scope_lines": 9,
+  "adjudication": "bench author, not independent; frozen before runs"
+ },
+ "prompt_tokens": 7011734,
+ "product_tokens": {
+  "prompt_tokens": 7011734,
+  "completion_tokens": 156455,
+  "input_price_per_1m_usd": 0.1,
+  "output_price_per_1m_usd": 0.5,
+  "estimated_cost_usd": 0.7794
+ },
+ "first_enumeration_tokens": {
+  "prompt_tokens": 1751275,
+  "completion_tokens": 47998,
+  "total_tokens": 1799273,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 45522
+  }
+ },
+ "sites": [
+  {
+   "file": "docs/topics/architecture.rst",
+   "line": 63,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0001"
+  },
+  {
+   "file": "docs/topics/components.rst",
+   "line": 142,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0002"
+  },
+  {
+   "file": "docs/topics/coroutines.rst",
+   "line": 40,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0003"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 39,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0004"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 113,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0005"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 119,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0006"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 152,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0007"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 159,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0008"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 176,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0009"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 193,
+   "kind": "doc",
+   "old_text": "process_spider_output()",
+   "new_text": "process_spider_results()",
+   "id": "s0010"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 197,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0011"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 199,
+   "kind": "doc",
+   "old_text": "process_spider_output()",
+   "new_text": "process_spider_results()",
+   "id": "s0012"
+  },
+  {
+   "file": "docs/topics/spider-middleware.rst",
+   "line": 212,
+   "kind": "doc",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0013"
+  },
+  {
+   "file": "scrapy/core/scheduler.py",
+   "line": 55,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0014"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 66,
+   "kind": "bound_alias",
+   "old_text": "process_spider_output =",
+   "new_text": "process_spider_results =",
+   "id": "s0015"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 67,
+   "kind": "string_dispatch",
+   "old_text": "\"process_spider_output\"",
+   "new_text": "\"process_spider_results\"",
+   "id": "s0016"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 67,
+   "kind": "bound_alias",
+   "old_text": "appendleft(process_spider_output",
+   "new_text": "appendleft(process_spider_results",
+   "id": "s0017"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 68,
+   "kind": "bound_alias",
+   "old_text": "process_spider_output is",
+   "new_text": "process_spider_results is",
+   "id": "s0018"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 69,
+   "kind": "bound_alias",
+   "old_text": "process_spider_output)",
+   "new_text": "process_spider_results)",
+   "id": "s0019"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 142,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0020"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 154,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0021"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 172,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0022"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 175,
+   "kind": "string_dispatch",
+   "old_text": "\"process_spider_output\"",
+   "new_text": "\"process_spider_results\"",
+   "id": "s0023"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 251,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0024"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 293,
+   "kind": "string_dispatch",
+   "old_text": "\"process_spider_output\"",
+   "new_text": "\"process_spider_results\"",
+   "id": "s0025"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 302,
+   "kind": "doc",
+   "old_text": "process_spider_output()",
+   "new_text": "process_spider_results()",
+   "id": "s0026"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 310,
+   "kind": "doc",
+   "old_text": "without process_spider_output()",
+   "new_text": "without process_spider_results()",
+   "id": "s0027"
+  },
+  {
+   "file": "scrapy/core/spidermw.py",
+   "line": 311,
+   "kind": "doc",
+   "old_text": "to process_spider_output()",
+   "new_text": "to process_spider_results()",
+   "id": "s0028"
+  },
+  {
+   "file": "scrapy/middleware.py",
+   "line": 49,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0029"
+  },
+  {
+   "file": "scrapy/spidermiddlewares/base.py",
+   "line": 21,
+   "kind": "doc",
+   "old_text": "process_spider_output()",
+   "new_text": "process_spider_results()",
+   "id": "s0030"
+  },
+  {
+   "file": "scrapy/spidermiddlewares/base.py",
+   "line": 47,
+   "kind": "definition",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0031"
+  },
+  {
+   "file": "scrapy/spidermiddlewares/depth.py",
+   "line": 75,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0032"
+  },
+  {
+   "file": "scrapy/spidermiddlewares/depth.py",
+   "line": 83,
+   "kind": "super_call",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0033"
+  },
+  {
+   "file": "tests/test_request_cb_kwargs.py",
+   "line": 48,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0034"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 133,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0035"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 183,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0036"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 188,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0037"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 194,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0038"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 220,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0039"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 257,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0040"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 346,
+   "kind": "string_dispatch",
+   "old_text": "\"process_spider_output\"",
+   "new_text": "\"process_spider_results\"",
+   "id": "s0041"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 346,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0042"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 353,
+   "kind": "string_dispatch",
+   "old_text": "\"process_spider_output\"",
+   "new_text": "\"process_spider_results\"",
+   "id": "s0043"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 364,
+   "kind": "string_dispatch",
+   "old_text": "\"process_spider_output\"",
+   "new_text": "\"process_spider_results\"",
+   "id": "s0044"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 376,
+   "kind": "string_dispatch",
+   "old_text": "\"process_spider_output\"",
+   "new_text": "\"process_spider_results\"",
+   "id": "s0045"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 376,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0046"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 388,
+   "kind": "string_dispatch",
+   "old_text": "\"process_spider_output\"",
+   "new_text": "\"process_spider_results\"",
+   "id": "s0047"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 473,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0048"
+  },
+  {
+   "file": "tests/test_spidermiddleware.py",
+   "line": 493,
+   "kind": "string_dispatch",
+   "old_text": "process_spider_output\\(\\)",
+   "new_text": "process_spider_results\\(\\)",
+   "id": "s0049"
+  },
+  {
+   "file": "tests/test_spidermiddleware_base.py",
+   "line": 33,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0050"
+  },
+  {
+   "file": "tests/test_spidermiddleware_depth.py",
+   "line": 47,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0051"
+  },
+  {
+   "file": "tests/test_spidermiddleware_depth.py",
+   "line": 55,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0052"
+  },
+  {
+   "file": "tests/test_spidermiddleware_depth.py",
+   "line": 67,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0053"
+  },
+  {
+   "file": "tests/test_spidermiddleware_depth.py",
+   "line": 80,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0054"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 186,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0055"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 188,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0056"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 190,
+   "kind": "constructed_string",
+   "old_text": ".process_spider_output",
+   "new_text": ".process_spider_results",
+   "id": "s0057"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 201,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0058"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 203,
+   "kind": "constructed_string",
+   "old_text": ".process_spider_output",
+   "new_text": ".process_spider_results",
+   "id": "s0059"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 259,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0060"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 294,
+   "kind": "override",
+   "old_text": "def process_spider_output",
+   "new_text": "def process_spider_results",
+   "id": "s0061"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 478,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0062"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 481,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0063"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 506,
+   "kind": "mock_spec",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0064"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 507,
+   "kind": "mock_spec",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0065"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 508,
+   "kind": "mock_spec",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0066"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 509,
+   "kind": "mock_spec",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0067"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 515,
+   "kind": "mock_spec",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0068"
+  },
+  {
+   "file": "tests/test_spidermiddleware_output_chain.py",
+   "line": 547,
+   "kind": "doc",
+   "old_text": "process_spider_output",
+   "new_text": "process_spider_results",
+   "id": "s0069"
+  },
+  {
+   "file": "tests/test_spidermiddleware_referer.py",
+   "line": 661,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0070"
+  },
+  {
+   "file": "tests/test_spidermiddleware_start.py",
+   "line": 39,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0071"
+  },
+  {
+   "file": "tests/test_spidermiddleware_stickymeta.py",
+   "line": 29,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0072"
+  },
+  {
+   "file": "tests/test_spidermiddleware_urllength.py",
+   "line": 43,
+   "kind": "call",
+   "old_text": "mw.process_spider_output",
+   "new_text": "mw.process_spider_results",
+   "id": "s0073"
+  }
+ ],
+ "verified_sites": 73,
+ "hidden_from_grep": 61,
+ "baselines": {
+  "repoproof_enumeration_only": {
+   "arm": "repoproof-enumeration-only",
+   "proposed": 72,
+   "citation_verified": 71,
+   "rejected": 1,
+   "hidden_from_call_grep": 57,
+   "score": {
+    "predicted_lines": 68,
+    "tp": 68,
+    "fp": 0,
+    "fn": 18,
+    "recall": 0.790698,
+    "precision": 1.0,
+    "f1": 0.883117,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [
+     [
+      "docs/topics/components.rst",
+      142
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      142
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      154
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      251
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      133
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      220
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      257
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      186
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      259
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      294
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      478
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      481
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      506
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      507
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      508
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      509
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      515
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      547
+     ]
+    ],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+    "venv": "repoproof-bench/venvs/scrapy",
+    "passed": 67,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 70,
+    "exit_code": 1,
+    "log": "repoproof-bench/runs/scrapy/tests-enumeration-only.log",
+    "tail": [
+     " 'retry/reason_count/scrapy.exceptions.DownloadFailedError': 2,",
+     " 'scheduler/dequeued': 3,",
+     " 'scheduler/dequeued/memory': 3,",
+     " 'scheduler/enqueued': 3,",
+     " 'scheduler/enqueued/memory': 3,",
+     " 'start_time': datetime.datetime(2026, 12, 16, 5, 36, 36, 814463, tzinfo=datetime.timezone.utc)}",
+     "INFO     scrapy.core.engine:engine.py:1044 Spider closed (finished)",
+     "=========================== short test summary info ============================",
+     "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+     "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_output",
+     "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_exception",
+     "3 failed, 67 passed"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 1751275,
+    "completion_tokens": 47998,
+    "total_tokens": 1799273,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 45522
+    }
+   },
+   "passes": 1,
+   "status_tiers": [
+    "enumerated",
+    "citation-verified"
+   ],
+   "failures": [
+    "1 rejected citation(s)"
+   ],
+   "note": "first enumeration pass of product run; diagnostic apply for tests",
+   "apply_diagnostic": {
+    "applied_sites": 71,
+    "failed": [],
+    "changed_files": [
+     "docs/faq.rst",
+     "docs/topics/architecture.rst",
+     "docs/topics/coroutines.rst",
+     "docs/topics/request-response.rst",
+     "docs/topics/spider-middleware.rst",
+     "scrapy/core/scheduler.py",
+     "scrapy/core/spidermw.py",
+     "scrapy/middleware.py",
+     "scrapy/spidermiddlewares/base.py",
+     "scrapy/spidermiddlewares/depth.py",
+     "tests/test_request_cb_kwargs.py",
+     "tests/test_spidermiddleware.py",
+     "tests/test_spidermiddleware_base.py",
+     "tests/test_spidermiddleware_depth.py",
+     "tests/test_spidermiddleware_metacopy.py",
+     "tests/test_spidermiddleware_output_chain.py",
+     "tests/test_spidermiddleware_referer.py",
+     "tests/test_spidermiddleware_start.py",
+     "tests/test_spidermiddleware_stickymeta.py",
+     "tests/test_spidermiddleware_urllength.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/scrapy/copy-enumeration-only"
+   }
+  },
+  "call_grep": {
+   "arm": "call-grep",
+   "proposed": 14,
+   "citation_verified": null,
+   "rejected": null,
+   "hidden_from_call_grep": null,
+   "score": {
+    "predicted_lines": 14,
+    "tp": 14,
+    "fp": 0,
+    "fn": 72,
+    "recall": 0.162791,
+    "precision": 1.0,
+    "f1": 0.28,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [
+     [
+      "docs/faq.rst",
+      352
+     ],
+     [
+      "docs/faq.rst",
+      364
+     ],
+     [
+      "docs/topics/architecture.rst",
+      63
+     ],
+     [
+      "docs/topics/components.rst",
+      142
+     ],
+     [
+      "docs/topics/coroutines.rst",
+      40
+     ],
+     [
+      "docs/topics/request-response.rst",
+      637
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      39
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      113
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      119
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      152
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      159
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      176
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      193
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      197
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      199
+     ],
+     [
+      "docs/topics/spider-middleware.rst",
+      212
+     ],
+     [
+      "scrapy/core/scheduler.py",
+      55
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      66
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      67
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      68
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      69
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      142
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      154
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      172
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      175
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      251
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      293
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      302
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      310
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      311
+     ],
+     [
+      "scrapy/middleware.py",
+      49
+     ],
+     [
+      "scrapy/spidermiddlewares/base.py",
+      21
+     ],
+     [
+      "scrapy/spidermiddlewares/base.py",
+      47
+     ],
+     [
+      "scrapy/spidermiddlewares/depth.py",
+      75
+     ],
+     [
+      "tests/test_request_cb_kwargs.py",
+      48
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      78
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      99
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      112
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      133
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      183
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      188
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      194
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      220
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      257
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      311
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      319
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      346
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      353
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      362
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      364
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      376
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      384
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      388
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      473
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      493
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      186
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      188
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      190
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      201
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      203
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      220
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      222
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      259
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      294
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      478
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      481
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      506
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      507
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      508
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      509
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      515
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      547
+     ]
+    ],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+    "venv": "repoproof-bench/venvs/scrapy",
+    "passed": 59,
+    "failed": 11,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 70,
+    "exit_code": 1,
+    "log": "repoproof-bench/runs/scrapy/tests-call-grep.log",
+    "tail": [
+     "FAILED tests/test_spidermiddleware_base.py::test_trivial[_process_spider_output]",
+     "FAILED tests/test_spidermiddleware_base.py::test_processed_request[_process_spider_output]",
+     "FAILED tests/test_spidermiddleware_base.py::test_processed_item[_process_spider_output]",
+     "FAILED tests/test_spidermiddleware_base.py::test_processed_both[_process_spider_output]",
+     "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output - Att...",
+     "FAILED tests/test_spidermiddleware_depth.py::test_depth_reset - AttributeErro...",
+     "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output_no_response",
+     "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+     "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+     "FAILED tests/test_spidermiddleware_urllength.py::test_middleware_works - Attr...",
+     "FAILED tests/test_spidermiddleware_urllength.py::test_logging - AttributeErro...",
+     "11 failed, 59 passed"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+   },
+   "passes": 0,
+   "failures": [],
+   "apply": {
+    "applied_occurrences": 14,
+    "changed_files": [
+     "scrapy/spidermiddlewares/depth.py",
+     "tests/test_spidermiddleware_base.py",
+     "tests/test_spidermiddleware_depth.py",
+     "tests/test_spidermiddleware_metacopy.py",
+     "tests/test_spidermiddleware_referer.py",
+     "tests/test_spidermiddleware_start.py",
+     "tests/test_spidermiddleware_stickymeta.py",
+     "tests/test_spidermiddleware_urllength.py"
+    ],
+    "copy": "repoproof-bench/runs/scrapy/copy-call-grep"
+   }
+  },
+  "word_grep": {
+   "arm": "word-grep",
+   "proposed": 98,
+   "citation_verified": null,
+   "rejected": null,
+   "hidden_from_call_grep": null,
+   "score": {
+    "predicted_lines": 95,
+    "tp": 86,
+    "fp": 9,
+    "fn": 0,
+    "recall": 1.0,
+    "precision": 0.905263,
+    "f1": 0.950276,
+    "lookalike_out_of_scope_lines_touched": 9,
+    "missed": [],
+    "false_positive_lines": [
+     [
+      "docs/news.rst",
+      436
+     ],
+     [
+      "docs/news.rst",
+      3375
+     ],
+     [
+      "docs/news.rst",
+      3377
+     ],
+     [
+      "docs/news.rst",
+      4413
+     ],
+     [
+      "docs/news.rst",
+      4441
+     ],
+     [
+      "docs/news/2.x.rst",
+      2236
+     ],
+     [
+      "tests/test_spidermiddleware_urllength.py",
+      42
+     ],
+     [
+      "tests/test_spidermiddleware_urllength.py",
+      47
+     ],
+     [
+      "tests/test_spidermiddleware_urllength.py",
+      60
+     ]
+    ]
+   },
+   "tests": {
+    "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+    "venv": "repoproof-bench/venvs/scrapy",
+    "passed": 70,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 70,
+    "exit_code": 0,
+    "log": "repoproof-bench/runs/scrapy/tests-word-grep.log",
+    "tail": [
+     "......................................................................   [100%]",
+     "70 passed"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+   },
+   "passes": 0,
+   "failures": [],
+   "apply": {
+    "applied_occurrences": 98,
+    "changed_files": [
+     "docs/faq.rst",
+     "docs/news/2.x.rst",
+     "docs/news.rst",
+     "docs/topics/architecture.rst",
+     "docs/topics/components.rst",
+     "docs/topics/coroutines.rst",
+     "docs/topics/request-response.rst",
+     "docs/topics/spider-middleware.rst",
+     "scrapy/core/scheduler.py",
+     "scrapy/core/spidermw.py",
+     "scrapy/middleware.py",
+     "scrapy/spidermiddlewares/base.py",
+     "scrapy/spidermiddlewares/depth.py",
+     "tests/test_request_cb_kwargs.py",
+     "tests/test_spidermiddleware.py",
+     "tests/test_spidermiddleware_base.py",
+     "tests/test_spidermiddleware_depth.py",
+     "tests/test_spidermiddleware_metacopy.py",
+     "tests/test_spidermiddleware_output_chain.py",
+     "tests/test_spidermiddleware_referer.py",
+     "tests/test_spidermiddleware_start.py",
+     "tests/test_spidermiddleware_stickymeta.py",
+     "tests/test_spidermiddleware_urllength.py"
+    ],
+    "copy": "repoproof-bench/runs/scrapy/copy-word-grep"
+   }
+  },
+  "bm25_96k": {
+   "arm": "bm25-96k",
+   "proposed": 56,
+   "citation_verified": 56,
+   "rejected": 0,
+   "hidden_from_call_grep": 54,
+   "score": {
+    "predicted_lines": 53,
+    "tp": 53,
+    "fp": 0,
+    "fn": 33,
+    "recall": 0.616279,
+    "precision": 1.0,
+    "f1": 0.76259,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [
+     [
+      "docs/faq.rst",
+      352
+     ],
+     [
+      "docs/faq.rst",
+      364
+     ],
+     [
+      "docs/topics/architecture.rst",
+      63
+     ],
+     [
+      "scrapy/core/spidermw.py",
+      154
+     ],
+     [
+      "scrapy/middleware.py",
+      49
+     ],
+     [
+      "tests/test_request_cb_kwargs.py",
+      48
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      78
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      99
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      220
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      257
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      473
+     ],
+     [
+      "tests/test_spidermiddleware.py",
+      493
+     ],
+     [
+      "tests/test_spidermiddleware_depth.py",
+      47
+     ],
+     [
+      "tests/test_spidermiddleware_depth.py",
+      55
+     ],
+     [
+      "tests/test_spidermiddleware_depth.py",
+      67
+     ],
+     [
+      "tests/test_spidermiddleware_depth.py",
+      80
+     ],
+     [
+      "tests/test_spidermiddleware_depth.py",
+      109
+     ],
+     [
+      "tests/test_spidermiddleware_depth.py",
+      128
+     ],
+     [
+      "tests/test_spidermiddleware_metacopy.py",
+      41
+     ],
+     [
+      "tests/test_spidermiddleware_metacopy.py",
+      133
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      186
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      201
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      203
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      220
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      222
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      259
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      294
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      478
+     ],
+     [
+      "tests/test_spidermiddleware_output_chain.py",
+      481
+     ],
+     [
+      "tests/test_spidermiddleware_referer.py",
+      661
+     ],
+     [
+      "tests/test_spidermiddleware_start.py",
+      39
+     ],
+     [
+      "tests/test_spidermiddleware_stickymeta.py",
+      29
+     ],
+     [
+      "tests/test_spidermiddleware_urllength.py",
+      43
+     ]
+    ],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+    "venv": "repoproof-bench/venvs/scrapy",
+    "passed": 57,
+    "failed": 13,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 70,
+    "exit_code": 1,
+    "log": "repoproof-bench/runs/scrapy/tests-bm25.log",
+    "tail": [
+     "FAILED tests/test_spidermiddleware.py::TestDeprecatedSpiderArg::test_deprecated_mw_spider_arg",
+     "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output - Att...",
+     "FAILED tests/test_spidermiddleware_depth.py::test_depth_reset - AttributeErro...",
+     "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output_no_response",
+     "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+     "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+     "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+     "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_output",
+     "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_exception",
+     "FAILED tests/test_spidermiddleware_urllength.py::test_middleware_works - Attr...",
+     "FAILED tests/test_spidermiddleware_urllength.py::test_logging - AttributeErro...",
+     "13 failed, 57 passed"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 108875,
+    "completion_tokens": 29783,
+    "total_tokens": 138658,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 27849
+    }
+   },
+   "passes": 1,
+   "failures": [],
+   "note": "retrieval-once BM25, enumeration only, no critique; diagnostic apply for tests",
+   "ground_truth_lines_in_context_posthoc_diagnostic": 55,
+   "bm25_weakness": "Frozen query=old name+full scope text dilutes rare symbol with many common scope terms; retrieval coverage low. Not a strong retrieval opponent.",
+   "apply_diagnostic": {
+    "applied_sites": 56,
+    "failed": [],
+    "changed_files": [
+     "docs/topics/components.rst",
+     "docs/topics/coroutines.rst",
+     "docs/topics/request-response.rst",
+     "docs/topics/spider-middleware.rst",
+     "scrapy/core/scheduler.py",
+     "scrapy/core/spidermw.py",
+     "scrapy/spidermiddlewares/base.py",
+     "scrapy/spidermiddlewares/depth.py",
+     "tests/test_spidermiddleware.py",
+     "tests/test_spidermiddleware_base.py",
+     "tests/test_spidermiddleware_output_chain.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/scrapy/copy-bm25"
+   }
+  }
+ },
+ "product": {
+  "arm": "repoproof-product",
+  "proposed": 75,
+  "citation_verified": 73,
+  "rejected": 2,
+  "hidden_from_call_grep": 61,
+  "score": {
+   "predicted_lines": 70,
+   "tp": 70,
+   "fp": 0,
+   "fn": 16,
+   "recall": 0.813953,
+   "precision": 1.0,
+   "f1": 0.897436,
+   "lookalike_out_of_scope_lines_touched": 0,
+   "missed": [
+    [
+     "docs/faq.rst",
+     352
+    ],
+    [
+     "docs/faq.rst",
+     364
+    ],
+    [
+     "docs/topics/request-response.rst",
+     637
+    ],
+    [
+     "tests/test_spidermiddleware.py",
+     78
+    ],
+    [
+     "tests/test_spidermiddleware.py",
+     99
+    ],
+    [
+     "tests/test_spidermiddleware.py",
+     112
+    ],
+    [
+     "tests/test_spidermiddleware.py",
+     311
+    ],
+    [
+     "tests/test_spidermiddleware.py",
+     319
+    ],
+    [
+     "tests/test_spidermiddleware.py",
+     362
+    ],
+    [
+     "tests/test_spidermiddleware.py",
+     384
+    ],
+    [
+     "tests/test_spidermiddleware_depth.py",
+     109
+    ],
+    [
+     "tests/test_spidermiddleware_depth.py",
+     128
+    ],
+    [
+     "tests/test_spidermiddleware_metacopy.py",
+     41
+    ],
+    [
+     "tests/test_spidermiddleware_metacopy.py",
+     133
+    ],
+    [
+     "tests/test_spidermiddleware_output_chain.py",
+     220
+    ],
+    [
+     "tests/test_spidermiddleware_output_chain.py",
+     222
+    ]
+   ],
+   "false_positive_lines": []
+  },
+  "tests": {
+   "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+   "venv": "repoproof-bench/venvs/scrapy",
+   "passed": 61,
+   "failed": 9,
+   "errors": 0,
+   "skipped": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 70,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/scrapy/tests-product-diagnostic.log",
+   "tail": [
+    "INFO     scrapy.core.engine:engine.py:1044 Spider closed (finished)",
+    "=========================== short test summary info ============================",
+    "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionInvalidOutput::test_invalid_process_spider_exception",
+    "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionReRaise::test_process_spider_exception_return_none",
+    "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionReRaise::test_response_refcounting",
+    "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_no_sync",
+    "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_both_sync",
+    "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_both_async",
+    "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+    "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+    "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+    "9 failed, 61 passed"
+   ]
+  },
+  "tokens": {
+   "prompt_tokens": 7011734,
+   "completion_tokens": 156455,
+   "input_price_per_1m_usd": 0.1,
+   "output_price_per_1m_usd": 0.5,
+   "estimated_cost_usd": 0.7794
+  },
+  "passes": {
+   "enumeration": 1,
+   "critique": 2,
+   "reconciliation": 0,
+   "cache_hits": 0,
+   "shards": 0
+  },
+  "status_tiers": [
+   "enumerated",
+   "citation-verified",
+   "refused"
+  ],
+  "failures": [
+   "gates blocked: critique verdict is fail, not pass; 2 rejected citation(s); no test command supplied",
+   "2 rejected citation(s): [{'file': 'docs/topics/faq.rst', 'line': 352, 'kind': 'doc', 'old_text': 'process_spider_output', 'new_text': 'process_spider_results', 'reason': 'file is outside the declared corpus'}, {'file': 'docs/topics/faq.rst', 'line': 364, 'kind': 'doc', 'old_text': 'def process_spider_output', 'new_text': 'def process_spider_results', 'reason': 'file is outside the declared corpus'}]",
+   "critique verdict fail: 25 unresolved",
+   "diagnostic tests red exit 1: ['FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats', 'FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain', '9 failed, 61 passed']"
+  ],
+  "outcome": "REFUSED by gates (product outcome); diagnostic apply below is not a product apply",
+  "passes_actual": {
+   "enumeration": 2,
+   "critique": 2
+  },
+  "interruption_disclosure": "Runtime restart after critique empty stream; resumed exact first enumeration via --from-sites, critique live thereafter. Engine model_passes enumeration=1 counts only re-enumeration; actual enumeration passes=2.",
+  "critique": {
+   "verdict": "fail",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "fail",
+     "issues": 32,
+     "summary": "The proposal leaves the docs reference on docs/topics/components.rst:142 unrenamed (the rejected patch cited line 143) and misses the expected constructed method names in tests/test_spidermiddleware_output_chain.py. No false positives were found. Deterministic residual check: 26 uncovered exact-term lines."
+    },
+    {
+     "round": 2,
+     "verdict": "fail",
+     "issues": 25,
+     "summary": "The proposal misses several in-scope occurrences, including current documentation references and test overrides/expected log strings. Deterministic residual check: 16 uncovered exact-term lines."
+    }
+   ],
+   "unresolved": [
+    {
+     "type": "missed",
+     "file": "docs/faq.rst",
+     "line": 352,
+     "detail": "Current docs still reference SpiderMiddleware.process_spider_output."
+    },
+    {
+     "type": "missed",
+     "file": "docs/faq.rst",
+     "line": 364,
+     "detail": "Doc example still defines process_spider_output."
+    },
+    {
+     "type": "missed",
+     "file": "docs/topics/request-response.rst",
+     "line": 637,
+     "detail": "Current docs still reference SpiderMiddleware.process_spider_output."
+    },
+    {
+     "type": "missed",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 310,
+     "detail": "Sync override not in the proposed list."
+    },
+    {
+     "type": "missed",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 318,
+     "detail": "Async-generator override not in the proposed list."
+    },
+    {
+     "type": "missed",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 362,
+     "detail": "Expected log text still names process_spider_output."
+    },
+    {
+     "type": "missed",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 384,
+     "detail": "Expected log text still names UniversalMiddlewareBothAsync.process_spider_output."
+    },
+    {
+     "type": "missed",
+     "file": "tests/test_spidermiddleware_output_chain.py",
+     "line": 220,
+     "detail": "Override not in the proposed list."
+    },
+    {
+     "type": "missed",
+     "file": "tests/test_spidermiddleware_output_chain.py",
+     "line": 222,
+     "detail": "Constructed log string still names process_spider_output."
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "docs/faq.rst",
+     "line": 352,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "docs/faq.rst",
+     "line": 364,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "docs/topics/request-response.rst",
+     "line": 637,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 78,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 99,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 112,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 311,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 319,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 362,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware.py",
+     "line": 384,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware_depth.py",
+     "line": 109,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware_depth.py",
+     "line": 128,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware_metacopy.py",
+     "line": 41,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware_metacopy.py",
+     "line": 133,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware_output_chain.py",
+     "line": 220,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "tests/test_spidermiddleware_output_chain.py",
+     "line": 222,
+     "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+    }
+   ]
+  },
+  "gates": {
+   "status": "blocked",
+   "reasons": [
+    "critique verdict is fail, not pass",
+    "2 rejected citation(s)",
+    "no test command supplied"
+   ],
+   "can_apply": false,
+   "can_commit": false,
+   "can_pr": false,
+   "audit": false,
+   "overrides": {
+    "allow_unresolved": false,
+    "allow_rejected": false,
+    "allow_unvalidated": false
+   }
+  },
+  "apply": {
+   "diagnostic_only": {
+    "applied_sites": 73,
+    "failed": [],
+    "changed_files": [
+     "docs/topics/architecture.rst",
+     "docs/topics/components.rst",
+     "docs/topics/coroutines.rst",
+     "docs/topics/spider-middleware.rst",
+     "scrapy/core/scheduler.py",
+     "scrapy/core/spidermw.py",
+     "scrapy/middleware.py",
+     "scrapy/spidermiddlewares/base.py",
+     "scrapy/spidermiddlewares/depth.py",
+     "tests/test_request_cb_kwargs.py",
+     "tests/test_spidermiddleware.py",
+     "tests/test_spidermiddleware_base.py",
+     "tests/test_spidermiddleware_depth.py",
+     "tests/test_spidermiddleware_output_chain.py",
+     "tests/test_spidermiddleware_referer.py",
+     "tests/test_spidermiddleware_start.py",
+     "tests/test_spidermiddleware_stickymeta.py",
+     "tests/test_spidermiddleware_urllength.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/scrapy/copy-product-diagnostic"
+   }
+  },
+  "model_calls": [
+   {
+    "call": 1,
+    "prompt_chars": 6213414,
+    "usage": {
+     "prompt_tokens": 1751275,
+     "completion_tokens": 47998,
+     "total_tokens": 1799273,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 45522
+     }
+    },
+    "raw": "repoproof-bench/runs/scrapy/product-raw-call1.txt"
+   },
+   {
+    "call": 2,
+    "prompt_chars": 6221233,
+    "error": "Savant stream returned no content"
+   },
+   {
+    "call": 3,
+    "prompt_chars": 6221233,
+    "usage": {
+     "prompt_tokens": 1753617,
+     "completion_tokens": 31645,
+     "total_tokens": 1785262,
+     "prompt_tokens_details": {
+      "cached_tokens": 1753600
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 31431
+     }
+    },
+    "raw": "repoproof-bench/runs/scrapy/product-raw-call3.txt",
+    "resume": true
+   },
+   {
+    "call": 4,
+    "prompt_chars": 6217753,
+    "usage": {
+     "prompt_tokens": 1752392,
+     "completion_tokens": 55069,
+     "total_tokens": 1807461,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 51938
+     }
+    },
+    "raw": "repoproof-bench/runs/scrapy/product-raw-call4.txt",
+    "resume": true
+   },
+   {
+    "call": 5,
+    "prompt_chars": 6223870,
+    "usage": {
+     "prompt_tokens": 1754450,
+     "completion_tokens": 21743,
+     "total_tokens": 1776193,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 21469
+     }
+    },
+    "raw": "repoproof-bench/runs/scrapy/product-raw-call5.txt",
+    "resume": true
+   }
+  ]
+ },
+ "tests": {
+  "base": {
+   "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+   "venv": "repoproof-bench/venvs/scrapy",
+   "passed": 70,
+   "failed": 0,
+   "errors": 0,
+   "skipped": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 70,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/scrapy/tests-base.log",
+   "tail": [
+    "......................................................................   [100%]",
+    "70 passed"
+   ]
+  },
+  "repoproof_product": {
+   "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+   "venv": "repoproof-bench/venvs/scrapy",
+   "passed": 61,
+   "failed": 9,
+   "errors": 0,
+   "skipped": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 70,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/scrapy/tests-product-diagnostic.log",
+   "tail": [
+    "INFO     scrapy.core.engine:engine.py:1044 Spider closed (finished)",
+    "=========================== short test summary info ============================",
+    "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionInvalidOutput::test_invalid_process_spider_exception",
+    "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionReRaise::test_process_spider_exception_return_none",
+    "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionReRaise::test_response_refcounting",
+    "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_no_sync",
+    "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_both_sync",
+    "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_both_async",
+    "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+    "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+    "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+    "9 failed, 61 passed"
+   ]
+  },
+  "repoproof_enumeration_only": {
+   "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+   "venv": "repoproof-bench/venvs/scrapy",
+   "passed": 67,
+   "failed": 3,
+   "errors": 0,
+   "skipped": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 70,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/scrapy/tests-enumeration-only.log",
+   "tail": [
+    " 'retry/reason_count/scrapy.exceptions.DownloadFailedError': 2,",
+    " 'scheduler/dequeued': 3,",
+    " 'scheduler/dequeued/memory': 3,",
+    " 'scheduler/enqueued': 3,",
+    " 'scheduler/enqueued/memory': 3,",
+    " 'start_time': datetime.datetime(2026, 12, 16, 5, 36, 36, 814463, tzinfo=datetime.timezone.utc)}",
+    "INFO     scrapy.core.engine:engine.py:1044 Spider closed (finished)",
+    "=========================== short test summary info ============================",
+    "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+    "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_output",
+    "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_exception",
+    "3 failed, 67 passed"
+   ]
+  },
+  "call_grep": {
+   "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+   "venv": "repoproof-bench/venvs/scrapy",
+   "passed": 59,
+   "failed": 11,
+   "errors": 0,
+   "skipped": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 70,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/scrapy/tests-call-grep.log",
+   "tail": [
+    "FAILED tests/test_spidermiddleware_base.py::test_trivial[_process_spider_output]",
+    "FAILED tests/test_spidermiddleware_base.py::test_processed_request[_process_spider_output]",
+    "FAILED tests/test_spidermiddleware_base.py::test_processed_item[_process_spider_output]",
+    "FAILED tests/test_spidermiddleware_base.py::test_processed_both[_process_spider_output]",
+    "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output - Att...",
+    "FAILED tests/test_spidermiddleware_depth.py::test_depth_reset - AttributeErro...",
+    "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output_no_response",
+    "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+    "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+    "FAILED tests/test_spidermiddleware_urllength.py::test_middleware_works - Attr...",
+    "FAILED tests/test_spidermiddleware_urllength.py::test_logging - AttributeErro...",
+    "11 failed, 59 passed"
+   ]
+  },
+  "word_grep": {
+   "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+   "venv": "repoproof-bench/venvs/scrapy",
+   "passed": 70,
+   "failed": 0,
+   "errors": 0,
+   "skipped": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 70,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/scrapy/tests-word-grep.log",
+   "tail": [
+    "......................................................................   [100%]",
+    "70 passed"
+   ]
+  },
+  "bm25_96k": {
+   "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+   "venv": "repoproof-bench/venvs/scrapy",
+   "passed": 57,
+   "failed": 13,
+   "errors": 0,
+   "skipped": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 70,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/scrapy/tests-bm25.log",
+   "tail": [
+    "FAILED tests/test_spidermiddleware.py::TestDeprecatedSpiderArg::test_deprecated_mw_spider_arg",
+    "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output - Att...",
+    "FAILED tests/test_spidermiddleware_depth.py::test_depth_reset - AttributeErro...",
+    "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output_no_response",
+    "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+    "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+    "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+    "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_output",
+    "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_exception",
+    "FAILED tests/test_spidermiddleware_urllength.py::test_middleware_works - Attr...",
+    "FAILED tests/test_spidermiddleware_urllength.py::test_logging - AttributeErro...",
+    "13 failed, 57 passed"
+   ]
+  }
+ },
+ "status_tiers": [
+  "enumerated",
+  "citation-verified",
+  "refused"
+ ],
+ "failures": [
+  "gates blocked: critique verdict is fail, not pass; 2 rejected citation(s); no test command supplied",
+  "2 rejected citation(s): [{'file': 'docs/topics/faq.rst', 'line': 352, 'kind': 'doc', 'old_text': 'process_spider_output', 'new_text': 'process_spider_results', 'reason': 'file is outside the declared corpus'}, {'file': 'docs/topics/faq.rst', 'line': 364, 'kind': 'doc', 'old_text': 'def process_spider_output', 'new_text': 'def process_spider_results', 'reason': 'file is outside the declared corpus'}]",
+  "critique verdict fail: 25 unresolved",
+  "diagnostic tests red exit 1: ['FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats', 'FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain', '9 failed, 61 passed']"
+ ],
+ "notes": [
+  "PyPI sdist, not git clone",
+  "simulated approval if applied",
+  "retrieval-once BM25 is not the strongest opponent; no iterative-search-agent arm",
+  "local only"
+ ]
+}

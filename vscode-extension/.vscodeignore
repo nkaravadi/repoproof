@@ -1,0 +1,8 @@
+.gitignore
+*.vsix
+icon.png
+INSTALL.md
+test/**
+__pycache__/**
+**/__pycache__/**
+*.pyc

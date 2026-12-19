@@ -1,0 +1,30 @@
+execution mode C (affected code split into parts): the affected code is too large for one pass, or splitting it was requested
+included files: 879 files, 155,128 lines, ~1,667,986 estimated tokens, sha256 dd48417c758a
+baseline: {'naive_call_grep_lines': 56, 'word_lines': 142, 'per_symbol': {'deconstruct': {'naive_call_grep_lines': 56, 'word_lines': 142}}}
+shard-1/2: 44 files in this part, ~285,698 tokens
+included files: 44 files, 1095514 characters, ~290671 prompt tokens (chars/4)
+savant done usage={'prompt_tokens': 287241, 'completion_tokens': 25699, 'total_tokens': 312940, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 21360}, 'finish_reason': 'stop'} sites=104 excluded=4
+shard-1 second pass 1: looking for faults, over the included files re-read...
+shard-1 second pass 1: fail (1 critique issues, 0 residual, 0 ledger, 0 rejected, 0 patch; 1 unresolved)
+shard-1 recovery 1: delta {'added': 0, 'removed': 0, 'corrected': 0, 'refutations': 0, 'classifications_changed': 0, 'exclusions_added': 0, 'uncertain': 1, 'delta_rejected': 0, 'noncompliance': 0, 'terminal_uncertain': 0}; unresolved 1 -> 2
+shard-1 recovery made no progress (unresolved set did not shrink); refusing with 2 unresolved
+shard-2/2: 113 files in this part, ~275,391 tokens
+included files: 113 files, 1044248 characters, ~275922 prompt tokens (chars/4)
+savant done usage={'prompt_tokens': 287514, 'completion_tokens': 28856, 'total_tokens': 316370, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 27312}, 'finish_reason': 'stop'} sites=31 excluded=6
+shard-2 second pass 1: looking for faults, over the included files re-read...
+shard-2 second pass 1: pass (0 critique issues, 0 residual, 0 ledger, 0 rejected, 0 patch; 0 unresolved)
+
+RepoProof stopped — here is why:
+  - A second check found problems that automatic recovery could not settle.
+  - django/db/models/expressions.py:504 — @deconstructible (also at 868, 1023, 1128, 1415, 1503, 1583, 1766) injects a method literally named `deconstruct` onto the class at creation time. If that injection isn't renamed with the API, these classes keep a `deconstruct` alias and the renamed hasattr() dispatch at serializer.py:396 no longer matches them, so F()/Func()/Value()/When()/Case()/OrderBy()/ExpressionWrapper() would stop serializing into migrations. The decorator's source (django/utils/deconstruct.py) is not in this shard, so it; also: @deconstructible (also at 868, 1023, 1128, 1415, 1503, 1583, 1766) injects an attribute lite
+  No repository files were changed. No branch, worktree, commit, push or pull request was created by this run; only this receipt was written.
+  What you can do:
+  - Name the dynamic dispatch: For example: "names are built in registry.py as 'on_' + event, and handlers live in handlers/".
+  - Decide the places listed: The recovery prompt below already names each one. Add a short decision where you know the answer; leave the rest and RepoProof will check again and stop if still unsure.
+  - Edit the recovery prompt: It is written for you from this run — change anything, add the rule only you know, then retry.
+  Retry with guidance: repoproof retry --from-evidence <this receipt> --guidance "..." (explicit decisions resume the saved run; see retry --help)
+verified 135/135 (0 rejected, 0 patch failures)
+evidence: /tmp/regen/pp-evidence-raw.json
+PR description: /tmp/regen/pp-pr-raw.md
+mode: verify-only
+safety checks: blocked

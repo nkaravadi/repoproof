@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoProof — The refactor tool that reads the whole repo before touching a line.</title>
+<meta name="description" content="The refactor tool that reads the whole repo before touching a line. Every occurrence decided. Every edit checked. Nothing changes until you approve. Scope: the files you include, together when they fit.">
+<meta property="og:title" content="RepoProof — The refactor tool that reads the whole repo before touching a line.">
+<meta property="og:description" content="Every occurrence decided. Every edit checked. Nothing changes until you approve. Scope: the files you include, together when they fit.">
+<meta property="og:image" content="https://getrepoproof.dev/og.png">
+<meta property="og:url" content="https://getrepoproof.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="story.css"></head><body>
+<header class="site-header" data-site-header>
+<div class="site-header__inner">
+<a class="site-brand" href="index.html" aria-label="RepoProof overview"><img src="icon-192.png" alt=""><span>RepoProof</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Primary">
+<a href="index.html" data-nav-link="overview" class="is-current" aria-current="page">Overview</a>
+<a href="index.html#watch" data-nav-link="demo">Demo</a>
+<div class="nav-group" data-nav-group="how"><a href="architecture.html" data-nav-link="how">How It Works</a><button class="nav-caret" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show How It Works pages"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu"><a href="architecture.html">Architecture</a><a href="safety.html">Safety &amp; checks</a></div></div>
+<div class="nav-group" data-nav-group="evidence"><a href="bench.html" data-nav-link="evidence">Evidence</a><button class="nav-caret" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show Evidence pages"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu"><a href="bench.html">Bench (overview)</a><a href="django.html">Django case study</a><a href="evidence.html">Interactive replay</a><a href="oversized.html">Above 4M</a></div></div>
+<a class="primary-nav__install btn" href="install.html" data-nav-link="install">Install</a>
+</nav>
+</div>
+</header>
+<main class="wrap" id="top">
+
+<header class="hero story-hero">
+<div class="hero-grid"><div class="hero-copy">
+<div class="hero-top"><img class="logo" src="icon-512.png" alt="RepoProof logo">
+<div class="eyebrow">Powered by <a href="https://subq.ai">SubQ Savant</a></div></div>
+<h1>RepoProof</h1>
+<p class="tagline">The refactor tool that reads the whole repo before touching a line.</p>
+<p class="subline">Every occurrence decided. Every edit checked. Nothing changes until you approve.</p>
+<p class="scope-note">Whole repo means the files you include, together when they fit; larger jobs are split or stopped. Every occurrence means every listed exact occurrence on the ledger; every edit is checked against the real line. Dynamic or excluded-file sites sit outside that scope — your review and tests decide whether the change is right.</p>
+<div class="cta"><a class="btn" href="#watch">Watch the demo</a>
+<a class="ghost" href="https://marketplace.visualstudio.com/items?itemName=nagakaravadi.repoproof">Install for VS Code</a><a class="ghost" href="#evidence">Explore verified results</a></div>
+<div class="proof-strip" aria-label="Recorded Django result">
+<div><b class="red">62</b><span>lines, direct-call grep</span></div>
+<div class="proof-arrow" aria-hidden="true">→</div>
+<div><b>135</b><span>verified places changed in Django</span></div>
+<div><b class="grn">1,844</b><span>Django tests passed</span></div></div>
+<ul class="scope-strip">
+<li><b>Django</b> one recorded job, files we included; word search does well on this rare name</li>
+<li><b>Fresh Sphinx exam</b> 50/50, 0 false — one task, 1,385 included files, not the whole sdist (5 source files out), plan-only, no tests, no dynamic sites in the answer key, recovery steps not needed</li></ul>
+<p class="proof-note"><a href="#evidence">See the full results</a></p>
+</div>
+<figure class="hero-shot"><a href="gui-native-diff.png"><img class="shot" src="gui-native-diff-hero-crop.png" alt="VS Code diff prepared by RepoProof, with the old and new method names"></a>
+<figcaption>VS Code diff review in a small example repo. Nothing is written until you approve. Click to enlarge.</figcaption></figure>
+</div>
+</header>
+
+<section id="what"><div class="eyebrow">What it does</div>
+<h2>Search finds the word. It can’t tell which places belong.</h2>
+<p class="story">So code does the finding and the model does the judging. Plain code lists every exact occurrence in the files you include — that list is the ledger. <a href="https://subq.ai">SubQ Savant</a> reads the included files together and decides each listed place: change it, leave it, or say unsure. Plain code checks every proposed edit against the real line. Then you approve the diff.</p>
+<div class="steps">
+<div class="card"><span class="num">1</span><h3>Code lists</h3><p>Every exact occurrence in the files you include, before any model call.</p></div>
+<div class="card"><span class="num">2</span><h3>Savant decides</h3><p>Each listed place, with the included files together. Anything unaccounted for, and RepoProof stops and asks you.</p></div>
+<div class="card"><span class="num">3</span><h3>Code checks</h3><p>Every edit against the real line. In VS Code, nothing is written yet.</p></div>
+<div class="card"><span class="num">4</span><h3>You approve</h3><p>Approved edits go into a separate worktree. Your tests have the final say.</p></div></div>
+<details><summary>How a run starts</summary>
+<p>Right-click a method in VS Code and choose the job. <a href="https://subq.ai">SubQ Snap</a> drafts what you asked for and which files to include; you confirm both, and its accuracy is unmeasured. A size check runs on your own computer before anything is sent. If the included files fit, <a href="https://subq.ai">SubQ Savant</a> reads them together in one context, so it can see definitions, overrides, strings, and names built while the program runs. RepoProof shows what was included, what was left out, and where it is unsure, and saves a record of the whole job.</p></details>
+</section>
+
+<section id="jobs"><div class="eyebrow">Jobs</div>
+<h2>Jobs for changing, cleaning, and checking code.</h2>
+<div class="collage"><div class="job-group"><h3>Change</h3><div class="jobs"><div class="job"><h4>Rename / contract</h4><p>Rename a method or contract across the files you include.</p></div><div class="job"><h4>Deprecation</h4><p>Move callers off a deprecated name.</p></div><div class="job"><h4>API signature</h4><p>Change a signature and review every proposed caller edit.</p></div><div class="job"><h4>Library swap</h4><p>Draft the edits for replacing one library with another.</p></div><div class="job"><h4>Module move</h4><p>Draft import and reference edits for a moved module.</p></div></div></div><div class="job-group"><h3>Clean</h3><div class="jobs"><div class="job"><h4>Config / flags</h4><p>Remove stale configuration and flags.</p></div><div class="job"><h4>Dead code / flags</h4><p>A read-only report of candidates; it never deletes code.</p></div></div></div><div class="job-group"><h3>Check</h3><div class="jobs"><div class="job"><h4>Security</h4><p>A read-only report to review, not CVE assurance.</p></div><div class="job"><h4>License</h4><p>A read-only report to review, not legal advice or assurance.</p></div><div class="job"><h4>Types</h4><p>A read-only look at type gaps; no end-to-end proof yet.</p></div><div class="job"><h4>Sync to async</h4><p>A read-only map of what would have to change; no end-to-end proof yet.</p></div></div></div></div>
+<p class="mut">Some jobs have no end-to-end proof yet — review their diffs like a draft. Audit jobs never apply anything. Describing a change in your own words is a way to start a job, not a proven job of its own.</p>
+<figure id="watch"><video controls preload="none" aria-label="RepoProof video" poster="video-thumbnail.png" src="repoproof-v22.mp4"></video>
+<figcaption>A run in VS Code, plus the Django and Sphinx results.</figcaption></figure>
+</section>
+
+<section id="example"><div class="eyebrow">An example</div>
+<h2>Let’s take an example from Django.</h2>
+<p class="story">In the Django job, we renamed <code>deconstruct()</code>, a method Django’s migration system depends on. We left no compatibility alias. The job included 879 Django files and one test file we added. Together they used 1,629,353 tokens in one <a href="https://subq.ai">SubQ Savant</a> context. So the model could see the method, its overrides, the strings that name it, and the classes that receive it while Django runs.</p>
+<p class="story">RepoProof changed 135 verified places in Django. Plain code, not the model, checked each place against the exact line in the source. Then we applied the change and ran the tests. 1,844 Django tests ran — OK (18 skipped, 1 expected failure).</p>
+<figure><img class="shot" src="gui-native-diff.png" alt="A native VS Code diff prepared by RepoProof">
+<figcaption>VS Code diff review in a small example repo. All 15 edits were approved, and 7 tests passed.</figcaption></figure>
+<details><summary>What happened inside the recorded Django run?</summary>
+<p>The ledger enumerated every exact occurrence in the 880 included files; Savant decided each one; critique rounds checked the plan; the gate held until every place was decided. 156 rename sites decided — 155 verified and applied, one fixture line withheld by a recorded operator decision (keep). A comment at <code>django/db/migrations/serializer.py:395</code> ("Anything that knows how to deconstruct itself") is an English prose verb and was kept. So 135 is verified places changed, not a completeness total. That added test file — not Django's — held 20 extra cases. They cover tricky patterns: names built from strings, <code>getattr</code> and <code>hasattr</code>, mocks, config, and aliases. They are separate from the 135 verified Django places changed. Our prompt and the file’s labels pointed toward them, so they test the editing path, not unprompted discovery.</p>
+<p><a href="django.html">Read the full Django proof →</a> · <a href="evidence.html">Inspect every recorded place without a key →</a></p></details>
+</section>
+
+<section id="grep"><div class="eyebrow">The comparison</div>
+<h2>Now consider what grep would have done.</h2>
+<p class="story">Searching only for direct calls found 62 lines. RepoProof changed 135 verified places in Django. Of those 135 places, 78 were not direct calls. When we tried the grep-only version, Django broke with an <code>AttributeError</code>.</p>
+<div class="bars">
+<div class="bar"><span>Call-site grep</span><div class="track"><div class="fill" style="width:47%;background:var(--red)"></div></div><b>62 lines</b></div>
+<div class="bar"><span>RepoProof, verified places changed</span><div class="track"><div class="fill" style="width:100%;background:var(--grn)"></div></div><b>135 verified places changed</b></div>
+<p class="mut">Grep counts lines. RepoProof counts verified places it changed. A plain word search also does well here, because <code>deconstruct</code> is a rare name.</p></div>
+</section>
+
+<section id="misses"><div class="eyebrow">Why places hide</div>
+<h2>Refactoring tools can miss behavior that does not look like a call.</h2>
+<p class="story">A method name can hide in a string. It can sit in a config file or a mock. The program may even build the name while it runs, or attach the method to a class later. A normal “find references” index may have nothing to follow. The code can still break if you miss those places.</p>
+<div class="grid">
+<div class="card"><h3>Strings</h3><p>Django checks <code>hasattr(value, "deconstruct")</code>, so the old name matters even when nobody calls it directly.</p></div>
+<div class="card"><h3>Runtime wiring</h3><p>The <code>@deconstructible</code> decorator assigns the method to classes that never define it themselves.</p></div>
+<div class="card"><h3>Tests and configuration</h3><p>Mocks, config, and names built at runtime can keep the old behavior alive after the obvious code has changed.</p></div></div>
+<details><summary>IDE tools</summary><p>We have not run a named IDE tool on this Django task. The bench below, with rules set in advance, did measure word and call search on three other repos.</p></details>
+</section>
+
+<section id="evidence"><div class="eyebrow">Metrics and evidence</div>
+<h2>Numbers you can inspect.</h2>
+<p class="story">The Django job changed 135 verified places. 1,844 tests ran — OK. That is one recorded job, on the files we included. It is not a promise to find every place in every repo. The line check proves an edit points at real code. Your review and your tests decide whether the change is right.</p>
+<div class="strip">
+<div class="stat"><b class="red">62</b><span>call-site grep lines</span></div>
+<div class="stat"><b>135</b><span>verified places changed in Django</span></div>
+<div class="stat"><b class="amb">78</b><span>of those 135 were not direct calls</span></div>
+<div class="stat"><b class="grn">1,844</b><span>Django tests ran — OK</span></div>
+<div class="stat"><b class="blu">1,629,353</b><span>tokens read in one context</span></div></div>
+<div class="slot receipted" data-bench-slot><div class="eyebrow">Migration Bench · recorded results</div>
+<h3>The bench that rebuilt the engine</h3>
+<p class="story">Before RepoProof 0.5.0, we set three breaking renames on repos the tool had never seen — rules, answer keys, and test commands written first. The safety gate held on all three: the checking pass surfaced the places still needing a decision, and nothing was applied while any place was unaccounted for. On mypy, that stop kept a rename off code whose test copy then failed 36 tests. The lesson rebuilt the engine: search lists every exact occurrence, SubQ Savant judges each one, plain code checks. The rebuilt engine then took a fresh unseen exam on Sphinx and scored 50/50 with 0 false — all 83 listed occurrences decided (one task, 1,385 included files, plan-only, no tests). The record on this engine's examples: 100% of the listed exact occurrences in the included files decided. And where a run surfaces ambiguity, the conversation closes it: on Scrapy, every listed occurrence was decided — 98 in all: 86 renamed, 12 left, each with its reason — and the run applied 83 edits in 21 files, with 70 tests passed; on NetworkX, the rebuilt engine ran clean first try, all 116 in-scope lines covered.</p>
+<p><a href="bench.html">Read the full bench — every method, every number →</a></p></div>
+<details><summary>See the other recorded proofs</summary>
+<div class="grid">
+
+<div class="card"><h3>Safety checks held on Pygments</h3><p>RepoProof proposed 183 edits in Pygments — and its safety checks held: none were applied, because the checks were not satisfied.</p><p><a href="safety.html">See the Pygments run →</a></p></div>
+<div class="card"><h3>The approval path</h3><p>In the small example repo, nothing was written before approval. All 15 edits were approved, and 7 tests passed.</p><p><a href="install.html">See how it installs →</a></p></div></div></details>
+</section>
+
+<section id="install"><div class="eyebrow">Availability</div>
+<h2>RepoProof is available where developers already work.</h2>
+<p class="story">Use the VS Code plugin for the right-click flow and diff review in your editor, or the command line in a terminal. The size check runs locally and needs no key. A live refactor uses your own <a href="https://subq.ai">SubQ</a> key.</p>
+<div class="grid two">
+<div class="card"><h3>VS Code plugin</h3><p>Right-click a method, confirm the refactor, and approve each edit before anything is written.</p><p><a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nagakaravadi.repoproof">Install for VS Code</a></p></div>
+<div class="card"><h3>Command line</h3><p>Check the size locally first. Then make a plan that writes nothing.</p><pre>python3 repoproof.py preflight --repo . --old old_name
+python3 repoproof.py migrate --repo . --old old_name \
+  --new new_name --plan-only</pre><p>In VS Code and the plan flow, nothing changes until you approve. Direct CLI migrate without --dry-run/--plan-only is the applying path: it can apply and commit on a local branch.</p><p><code>--dry-run</code> is a no-repository-write preview, the same as <code>--plan-only</code>: it requires <code>--plan &lt;path&gt;</code> and refuses <code>--create-pr</code>. <code>--dry-run</code> never applies anything. Plan and evidence files can land where you point them; no repository code is written.</p></div></div>
+<p><a href="install.html">Read the complete installation guide →</a></p>
+</section>
+
+<section id="details" class="details"><div class="eyebrow">Go deeper</div>
+<h2>The details are here when you want them.</h2>
+<p class="story">How RepoProof works, what happens with a very large repo, and the test results.</p>
+<div class="grid">
+<div class="card"><h3>How It Works</h3><p>See what the models do, what plain code checks, and what stays with you.</p><p><a href="architecture.html">Open How It Works →</a></p></div>
+<div class="card"><h3>Repositories above one context</h3><p>If a repo is too large for one context, RepoProof shows the split before it runs. Files are not cut off. In a forced test of that split, it found 132 of 132 recorded locations, checked only, nothing applied; its checking pass held the gate on a question that crossed the split. Full Django has only had a size check. No live refactor above 4M tokens has been run.</p><p><a href="oversized.html">Read the A–E strategy →</a></p></div>
+<div class="card"><h3>Safety and checks</h3><p>What the safety checks caught, and what each test shows.</p><p><a href="safety.html">See the safety checks →</a></p></div>
+<div class="card"><h3>Evidence replay</h3><p>Check the recorded edits and numbers without an API key.</p><p><a href="evidence.html">Replay the evidence →</a></p></div></div>
+</section>
+
+<section class="close"><img class="logo" src="icon-512.png" alt="RepoProof logo">
+<h2>RepoProof</h2><p class="tagline">The refactor tool that reads the whole repo before touching a line.</p><p class="subline">Every occurrence decided. Every edit checked. Nothing changes until you approve.</p>
+<div class="cta center"><a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nagakaravadi.repoproof">Install for VS Code</a>
+<a class="ghost" href="https://github.com/nkaravadi/repoproof">View the source</a></div></section>
+
+<footer>Evidence you can check. The numbers on this page come from <a href="numbers.json">numbers.json</a>, which is built from the saved test records. RepoProof is an independent <a href="https://subq.ai/contextmax">Contextmaxxing</a> project built around models from <a href="https://subq.ai">Subquadratic</a>, including <a href="https://subq.ai">SubQ Savant</a> and <a href="https://subq.ai">SubQ Snap</a>. References to SubQ do not imply endorsement. <span class="footer-source">· <a href="https://github.com/nkaravadi/repoproof">Source on GitHub</a></span></footer>
+</main><script>
+(()=>{const header=document.querySelector('[data-site-header]');if(!header)return;const button=header.querySelector('.nav-toggle');const nav=header.querySelector('.primary-nav');const groups=[...header.querySelectorAll('[data-nav-group]')];const closeGroups=()=>{groups.forEach(group=>{group.classList.remove('is-open');const caret=group.querySelector('.nav-caret');if(caret)caret.setAttribute('aria-expanded','false')})};const close=()=>{nav.classList.remove('is-open');button.setAttribute('aria-expanded','false');closeGroups()};button.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));if(!open)closeGroups()});groups.forEach(group=>{const caret=group.querySelector('.nav-caret');if(caret){caret.addEventListener('click',()=>{group.removeAttribute('data-esc');const open=group.classList.toggle('is-open');caret.setAttribute('aria-expanded',String(open));groups.forEach(other=>{if(other!==group){other.classList.remove('is-open');const otherCaret=other.querySelector('.nav-caret');if(otherCaret)otherCaret.setAttribute('aria-expanded','false')}})})}group.addEventListener('mouseenter',()=>group.removeAttribute('data-esc'));group.addEventListener('focusin',()=>group.removeAttribute('data-esc'));group.addEventListener('focusout',event=>{if(!group.contains(event.relatedTarget)){group.classList.remove('is-open');if(caret)caret.setAttribute('aria-expanded','false')}})});document.addEventListener('click',event=>{if(!header.contains(event.target))closeGroups()});nav.addEventListener('click',event=>{if(event.target.closest('a'))close()});document.addEventListener('keydown',event=>{if(event.key==='Escape'){close();groups.forEach(group=>group.setAttribute('data-esc',''));const active=document.activeElement;if(active&&header.contains(active))active.blur()}});window.addEventListener('resize',()=>{if(window.innerWidth>860)close()});const links=[...nav.querySelectorAll('[data-nav-link]')];const setCurrent=key=>{links.forEach(link=>{const active=link.dataset.navLink===key;link.classList.toggle('is-current',active);if(active){link.setAttribute('aria-current',key==='demo'?'location':'page')}else{link.removeAttribute('aria-current')}})};const isOverviewPage=/index\.html$/.test(location.pathname)||location.pathname.endsWith('/site/');if(isOverviewPage){const demo=document.querySelector('#watch');if(location.hash==='#watch'){setCurrent('demo')}if(demo&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>setCurrent(entry.isIntersecting?'demo':'overview'))},{rootMargin:'-30% 0px -55% 0px'});observer.observe(demo)}}})();
+</script></body></html>

@@ -1,0 +1,106 @@
+{
+ "arms": [
+  {
+   "arm": "RepoProof, recorded version (search finds, Savant judges, code verifies)",
+   "decided": "83/83",
+   "f1": 1.0,
+   "missed": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "right": 50,
+   "wrong": 0
+  },
+  {
+   "arm": "Call-only search (.emit() calls)",
+   "decided": "\u2014",
+   "f1": 0.9375,
+   "missed": 5,
+   "precision": 0.9783,
+   "recall": 0.9,
+   "right": 45,
+   "wrong": 1
+  },
+  {
+   "arm": "Word search (every exact emit)",
+   "decided": "\u2014",
+   "f1": 0.7519,
+   "missed": 0,
+   "precision": 0.6024,
+   "recall": 1.0,
+   "right": 50,
+   "wrong": 33
+  },
+  {
+   "arm": "BM25 retrieval, top files (weak opponent, see note)",
+   "decided": "\u2014",
+   "f1": 0.6111,
+   "missed": 28,
+   "precision": 1.0,
+   "recall": 0.44,
+   "right": 22,
+   "wrong": 0
+  }
+ ],
+ "bm25": {
+  "api_reported_prompt_tokens": 138957,
+  "estimated_prompt_tokens_chars4": 127999.5,
+  "files_retrieved": 24,
+  "ground_truth_in_context": 22
+ },
+ "diagnostic_retry_contaminated": {
+  "mypy": "41/41, 0 false",
+  "networkx": "116/116, 0 false",
+  "note": "Known bench tasks retried after the fix was designed from those failures. Not a bench result and not evidence on an unseen repo.",
+  "reconciliation_rounds": 0,
+  "recovery_rounds": 0,
+  "scrapy": "83/86 lines, 0 false"
+ },
+ "engine_sha256": {
+  "repoproof.py": "723e20cecdadfc6110ec4c5a386a29f9ad40f8884521d9783707c74aea6d9342",
+  "search_floor.py": "29bff7434951806595b8ec197d1f8fd3f3296b5ba25137a040afcdd00e15acb4",
+  "subq_client.py": "0d2563a7bbd29bf07e330cf6c961644127cc3ed99814f865f672e91a1ea17b2f"
+ },
+ "ground_truth": {
+  "ambiguous": 0,
+  "annotator_disagreements": 0,
+  "locked_before_model_calls": "2026-12-16T12:07:32.407245+00:00",
+  "mandatory_exact": 83,
+  "sha256": "34e85b64f0bc4e179550f648edfe4c4d945a377fb0b22d3188acdae9066dbee8"
+ },
+ "repo": "Sphinx 9.2.0",
+ "scope": {
+  "applied": 0,
+  "doc_changes_excluded": 49,
+  "estimated_tokens_chars4": 1813692,
+  "excluded_source": [
+   "sphinx/builders/changes.py",
+   "sphinx/domains/changeset.py",
+   "3 sphinx/themes/basic/changes/*.html"
+  ],
+  "files_included": 1385,
+  "in_lines": 50,
+  "lines": 196643,
+  "list_price_estimate_usd": 0.439,
+  "non_literal_ground_truth": 0,
+  "not_whole_sdist_or_repository": true,
+  "out_lines": 33,
+  "plan_only": true,
+  "prompt_tokens": 4191146,
+  "real_source_files_excluded": 5,
+  "reconciliation_rounds": 0,
+  "recovery_rounds": 0,
+  "tasks": 1,
+  "tests_run": false
+ },
+ "screened_first": {
+  "exact_lines": 358,
+  "in_lines": 347,
+  "out_lines": 11,
+  "out_percent": 3.07,
+  "repo": "aiohttp 3.14.5",
+  "required_out_percent": 15,
+  "verdict": "ineligible before any model call"
+ },
+ "status": "pre-registered fresh unseen proof, PASS under locked rules, 2026-12-16",
+ "task": "rename event emit (EventManager.emit + Sphinx.emit wrapper) to dispatch_event"
+}

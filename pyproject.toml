@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repoproof"
+version = "0.5.0"
+description = "The refactor tool that reads the whole repo before touching a line (SubQ Savant, your own key)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+repoproof = "repoproof:main"
+
+[tool.setuptools]
+py-modules = ["repoproof", "subq_client", "search_floor"]

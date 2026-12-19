@@ -1,0 +1,18 @@
+
+[main 2026-12-14] StorageMainService: creating application shared storage
+[main 2026-12-14] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-14] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-14] update#setState disabled
+[main 2026-12-14] update#ctor - updates are disabled due to running as Admin in user setup
+[main 2026-12-14] [shared storage] Fallback application storage initialized with 3 items
+Started local extension host with pid 5252.
+Started local extension host with pid 2792.
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+Loading development extension at <windows-profile>
+Loading development extension at <windows-profile>
+Settings Sync: Account status changed from uninitialized to unavailable
+Settings Sync: Account status changed from uninitialized to unavailable
+[main 2026-12-14] Extension host with pid 5252 exited with code: 0, signal: unknown.
+[main 2026-12-14] Extension host with pid 2792 exited with code: 0, signal: unknown.
+native-keymap: Could not create ITfThreadMgr.

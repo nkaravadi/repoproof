@@ -1,0 +1,19 @@
+{
+ "files": {
+  ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+  "README.md": "4bec1039fc92e20cfb78acd18ab281bba087a448924849a6f09ba5c08a580052",
+  "billing/__init__.py": "49db5ca70c82639cf2e683ee9dc7d8e0d01f4dfac494fe218c71707e63aa63f2",
+  "billing/documents.py": "0ce8d83c10f7ffef2ed35d7a0f222ba27aed32bc486ef7fdbe2e08adf3107600",
+  "billing/service.py": "fdab7a35a7e2645ec8a6b2d84a77e6614a2f14cdbdbe70becc10984c879d7448",
+  "billing/shipping.py": "f985158363a95885b1cd8ce8d344df6473dc69a369558d284a4cc63acf4bc287",
+  "config/billing.ini": "754afc00572b681f60c3c8b1d030e7d95e0df91cafed88b3490d83f9d3865f93",
+  "docs/api.md": "00eea17ea54a9456d07484cde7fc68776d8e138d2a94230fbb7b634fcf2636ec",
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/test_billing.py": "d1462fd83af7b936723d0300a2f2e6265b3c3e6577bfacb2200a68be5ec3a04d",
+  "tests/test_shipping.py": "f925244ecfa1e3fe0ede1070849d9b5071b4b6daa79414ad7080086b51e1bc36"
+ },
+ "tree_sha256": "ca6af45bc819c18bf8d21e22578f8d309068c1a4d78c5366380e7d512ef876be",
+ "git_status": "",
+ "head": "08dba867f3fe0e1534b419c67a3072ca0d99fda7",
+ "worktrees": "<demo-repo>  08dba86 [main]\n"
+}

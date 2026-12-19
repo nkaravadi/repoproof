@@ -1,0 +1,721 @@
+{
+ "schema": "repoproof.plan/1",
+ "run_id": "rp-20261214T182547Z-277ec3ba4c6e",
+ "created_at": "2026-12-14",
+ "repo": {
+  "path": "<demo-repo>",
+  "head": "08dba867f3fe0e1534b419c67a3072ca0d99fda7",
+  "base_branch": "main"
+ },
+ "preset": "rename-contract",
+ "preset_mode": "apply",
+ "branch": "repoproof/render_invoice-to-render_billing_document",
+ "test_cmd": "python3 -m unittest discover -s tests -v",
+ "static_cmd": null,
+ "execution": {
+  "ceiling_tokens": 3500000,
+  "savant_context_tokens": 4000000,
+  "declared_files": 10,
+  "declared_estimated_tokens": 1421,
+  "requested": "auto",
+  "terms": [
+   "render_invoice"
+  ],
+  "mode": "A",
+  "mode_name": "single-pass",
+  "why": "declared corpus fits the corpus ceiling",
+  "savant_files": [
+   "README.md",
+   "billing/__init__.py",
+   "billing/documents.py",
+   "billing/service.py",
+   "billing/shipping.py",
+   "config/billing.ini",
+   "docs/api.md",
+   "tests/__init__.py",
+   "tests/test_billing.py",
+   "tests/test_shipping.py"
+  ],
+  "tripwire_only_files": [],
+  "shards": []
+ },
+ "gates": {
+  "status": "unvalidated",
+  "reasons": [
+   "tests not run yet"
+  ],
+  "can_apply": true,
+  "can_commit": false,
+  "can_pr": false,
+  "audit": false,
+  "overrides": {
+   "allow_unresolved": false,
+   "allow_rejected": false,
+   "allow_unvalidated": false
+  }
+ },
+ "corpus_files": [
+  {
+   "path": "README.md",
+   "sha256": "4bec1039fc92e20cfb78acd18ab281bba087a448924849a6f09ba5c08a580052"
+  },
+  {
+   "path": "billing/__init__.py",
+   "sha256": "49db5ca70c82639cf2e683ee9dc7d8e0d01f4dfac494fe218c71707e63aa63f2"
+  },
+  {
+   "path": "billing/documents.py",
+   "sha256": "0ce8d83c10f7ffef2ed35d7a0f222ba27aed32bc486ef7fdbe2e08adf3107600"
+  },
+  {
+   "path": "billing/service.py",
+   "sha256": "fdab7a35a7e2645ec8a6b2d84a77e6614a2f14cdbdbe70becc10984c879d7448"
+  },
+  {
+   "path": "billing/shipping.py",
+   "sha256": "f985158363a95885b1cd8ce8d344df6473dc69a369558d284a4cc63acf4bc287"
+  },
+  {
+   "path": "config/billing.ini",
+   "sha256": "754afc00572b681f60c3c8b1d030e7d95e0df91cafed88b3490d83f9d3865f93"
+  },
+  {
+   "path": "docs/api.md",
+   "sha256": "00eea17ea54a9456d07484cde7fc68776d8e138d2a94230fbb7b634fcf2636ec"
+  },
+  {
+   "path": "tests/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "tests/test_billing.py",
+   "sha256": "d1462fd83af7b936723d0300a2f2e6265b3c3e6577bfacb2200a68be5ec3a04d"
+  },
+  {
+   "path": "tests/test_shipping.py",
+   "sha256": "f925244ecfa1e3fe0ede1070849d9b5071b4b6daa79414ad7080086b51e1bc36"
+  }
+ ],
+ "sites": [
+  {
+   "id": "s0001",
+   "file": "billing/documents.py",
+   "line": 7,
+   "kind": "definition",
+   "old_text": "def render_invoice",
+   "new_text": "def render_billing_document"
+  },
+  {
+   "id": "s0002",
+   "file": "billing/documents.py",
+   "line": 14,
+   "kind": "override",
+   "old_text": "def render_invoice",
+   "new_text": "def render_billing_document"
+  },
+  {
+   "id": "s0003",
+   "file": "billing/documents.py",
+   "line": 15,
+   "kind": "super_call",
+   "old_text": "super().render_invoice",
+   "new_text": "super().render_billing_document"
+  },
+  {
+   "id": "s0004",
+   "file": "billing/service.py",
+   "line": 10,
+   "kind": "call",
+   "old_text": "document.render_invoice",
+   "new_text": "document.render_billing_document"
+  },
+  {
+   "id": "s0005",
+   "file": "billing/service.py",
+   "line": 15,
+   "kind": "string_dispatch",
+   "old_text": "\"render_invoice\"",
+   "new_text": "\"render_billing_document\""
+  },
+  {
+   "id": "s0006",
+   "file": "billing/service.py",
+   "line": 21,
+   "kind": "constructed_string",
+   "old_text": "\"render_\" + \"invoice\"",
+   "new_text": "\"render_\" + \"billing_document\""
+  },
+  {
+   "id": "s0007",
+   "file": "billing/service.py",
+   "line": 26,
+   "kind": "bound_alias",
+   "old_text": "document.render_invoice",
+   "new_text": "document.render_billing_document"
+  },
+  {
+   "id": "s0008",
+   "file": "config/billing.ini",
+   "line": 2,
+   "kind": "config_string",
+   "old_text": "render_invoice",
+   "new_text": "render_billing_document"
+  },
+  {
+   "id": "s0009",
+   "file": "docs/api.md",
+   "line": 3,
+   "kind": "doc",
+   "old_text": "render_invoice",
+   "new_text": "render_billing_document"
+  },
+  {
+   "id": "s0010",
+   "file": "docs/api.md",
+   "line": 4,
+   "kind": "doc",
+   "old_text": "render_invoice",
+   "new_text": "render_billing_document"
+  },
+  {
+   "id": "s0011",
+   "file": "tests/test_billing.py",
+   "line": 16,
+   "kind": "call",
+   "old_text": "render_invoice",
+   "new_text": "render_billing_document"
+  },
+  {
+   "id": "s0012",
+   "file": "tests/test_billing.py",
+   "line": 19,
+   "kind": "call",
+   "old_text": "render_invoice",
+   "new_text": "render_billing_document"
+  },
+  {
+   "id": "s0013",
+   "file": "tests/test_billing.py",
+   "line": 31,
+   "kind": "mock_spec",
+   "old_text": "render_invoice",
+   "new_text": "render_billing_document"
+  },
+  {
+   "id": "s0014",
+   "file": "tests/test_billing.py",
+   "line": 33,
+   "kind": "mock_spec",
+   "old_text": "render_invoice",
+   "new_text": "render_billing_document"
+  },
+  {
+   "id": "s0015",
+   "file": "tests/test_billing.py",
+   "line": 36,
+   "kind": "mock_spec",
+   "old_text": "\"render_invoice\"",
+   "new_text": "\"render_billing_document\""
+  }
+ ],
+ "excluded": [
+  [
+   "billing/shipping.py",
+   7,
+   "render_invoice",
+   "unrelated class"
+  ],
+  [
+   "billing/shipping.py",
+   12,
+   "render_invoice",
+   "carrier protocol"
+  ],
+  [
+   "tests/test_shipping.py",
+   8,
+   "render_invoice",
+   "carrier protocol"
+  ]
+ ],
+ "uncertain": [],
+ "evidence": {
+  "tool": "RepoProof",
+  "run_id": "rp-20261214T182547Z-277ec3ba4c6e",
+  "created_at": "2026-12-14",
+  "mode": "plan-only",
+  "repo": "<demo-repo>",
+  "repo_head": "08dba867f3fe0e1534b419c67a3072ca0d99fda7",
+  "readiness": {
+   "ok": true,
+   "problems": [],
+   "warnings": [],
+   "git": true,
+   "head": "08dba867f3fe0e1534b419c67a3072ca0d99fda7",
+   "base_branch": "main",
+   "dirty": false,
+   "branch": "repoproof/render_invoice-to-render_billing_document",
+   "branch_exists": false,
+   "python": "/usr/bin/python3",
+   "shell": "/usr/bin/bash"
+  },
+  "analysis_source": "model",
+  "from_sites": null,
+  "model_passes": {
+   "enumeration": 2,
+   "critique": 2,
+   "reconciliation": 0,
+   "cache_hits": 0,
+   "shards": 0
+  },
+  "test_cmd": "python3 -m unittest discover -s tests -v",
+  "static_cmd": null,
+  "old": "render_invoice",
+  "new": "render_billing_document",
+  "maps": {
+   "render_invoice": "render_billing_document"
+  },
+  "preset": "rename-contract",
+  "preset_title": "Rename / API contract migration",
+  "preset_mode": "apply",
+  "goal": "Rename the symbol(s) everywhere in scope, no alias left.",
+  "target": null,
+  "scope": "InvoiceDocument and its subclasses only; same-name methods on unrelated classes must NOT change",
+  "contract": "names only; signatures unchanged",
+  "path_prefix": null,
+  "spec": {
+   "request": "Rename the symbol(s) everywhere in scope, no alias left.",
+   "target": null,
+   "preset": "rename-contract",
+   "preset_title": "Rename / API contract migration",
+   "mode": "apply",
+   "preset_status": "proven",
+   "symbol_map": {
+    "render_invoice": "render_billing_document"
+   },
+   "scope": "InvoiceDocument and its subclasses only; same-name methods on unrelated classes must NOT change",
+   "contract": "names only; signatures unchanged",
+   "invariants": [
+    "preserve behavior except for the specified contract change",
+    "do not change same-name symbols outside the scope rule",
+    "every edit must cite exact text on its cited line"
+   ],
+   "exclusions": [
+    "InvoiceDocument and its subclasses only; same-name methods on unrelated classes must NOT change"
+   ],
+   "corpus": {
+    "scope": "git-tracked safe Python-project text corpus",
+    "root": ".",
+    "file_count": 10,
+    "total_lines": 133,
+    "estimated_tokens": 1421,
+    "sha256": "be92dd4818ebc7b059b93b967b43f7c4bb99b8568e407d74cc4b714ea96c5eae",
+    "include_patterns": [],
+    "exclude_patterns": []
+   },
+   "validation": {
+    "compile_changed_python": true,
+    "test_cmd": "python3 -m unittest discover -s tests -v",
+    "static_cmd": null
+   },
+   "overrides": {
+    "allow_unresolved": false,
+    "allow_rejected": false,
+    "allow_unvalidated": false,
+    "critique_disabled": false
+   }
+  },
+  "corpus": {
+   "scope": "git-tracked safe Python-project text corpus",
+   "source": "git-tracked",
+   "root": ".",
+   "include_patterns": [],
+   "exclude_patterns": [],
+   "default_extensions": [
+    ".bash",
+    ".cfg",
+    ".conf",
+    ".htm",
+    ".html",
+    ".ini",
+    ".j2",
+    ".jinja",
+    ".jinja2",
+    ".json",
+    ".md",
+    ".py",
+    ".pyi",
+    ".rst",
+    ".sh",
+    ".sql",
+    ".toml",
+    ".txt",
+    ".xml",
+    ".yaml",
+    ".yml",
+    ".zsh"
+   ],
+   "file_count": 10,
+   "total_bytes": 4272,
+   "total_lines": 133,
+   "estimated_tokens": 1421,
+   "max_corpus_tokens": 3500000,
+   "requested_max_corpus_tokens": 3500000,
+   "savant_context_tokens": 4000000,
+   "sha256": "be92dd4818ebc7b059b93b967b43f7c4bb99b8568e407d74cc4b714ea96c5eae",
+   "files": [
+    {
+     "path": "README.md",
+     "bytes": 176,
+     "lines": 7,
+     "sha256": "4bec1039fc92e20cfb78acd18ab281bba087a448924849a6f09ba5c08a580052"
+    },
+    {
+     "path": "billing/__init__.py",
+     "bytes": 119,
+     "lines": 3,
+     "sha256": "49db5ca70c82639cf2e683ee9dc7d8e0d01f4dfac494fe218c71707e63aa63f2"
+    },
+    {
+     "path": "billing/documents.py",
+     "bytes": 379,
+     "lines": 16,
+     "sha256": "0ce8d83c10f7ffef2ed35d7a0f222ba27aed32bc486ef7fdbe2e08adf3107600"
+    },
+    {
+     "path": "billing/service.py",
+     "bytes": 953,
+     "lines": 33,
+     "sha256": "fdab7a35a7e2645ec8a6b2d84a77e6614a2f14cdbdbe70becc10984c879d7448"
+    },
+    {
+     "path": "billing/shipping.py",
+     "bytes": 372,
+     "lines": 12,
+     "sha256": "f985158363a95885b1cd8ce8d344df6473dc69a369558d284a4cc63acf4bc287"
+    },
+    {
+     "path": "config/billing.ini",
+     "bytes": 43,
+     "lines": 2,
+     "sha256": "754afc00572b681f60c3c8b1d030e7d95e0df91cafed88b3490d83f9d3865f93"
+    },
+    {
+     "path": "docs/api.md",
+     "bytes": 167,
+     "lines": 4,
+     "sha256": "00eea17ea54a9456d07484cde7fc68776d8e138d2a94230fbb7b634fcf2636ec"
+    },
+    {
+     "path": "tests/__init__.py",
+     "bytes": 0,
+     "lines": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "tests/test_billing.py",
+     "bytes": 1585,
+     "lines": 41,
+     "sha256": "d1462fd83af7b936723d0300a2f2e6265b3c3e6577bfacb2200a68be5ec3a04d"
+    },
+    {
+     "path": "tests/test_shipping.py",
+     "bytes": 478,
+     "lines": 15,
+     "sha256": "f925244ecfa1e3fe0ede1070849d9b5071b4b6daa79414ad7080086b51e1bc36"
+    }
+   ],
+   "exclusions": [
+    {
+     "path": ".gitignore",
+     "reason": "unsupported default file type"
+    }
+   ],
+   "exclusion_counts": {
+    "unsupported default file type": 1
+   }
+  },
+  "gates": {
+   "status": "unvalidated",
+   "reasons": [
+    "tests not run yet"
+   ],
+   "can_apply": true,
+   "can_commit": false,
+   "can_pr": false,
+   "audit": false,
+   "overrides": {
+    "allow_unresolved": false,
+    "allow_rejected": false,
+    "allow_unvalidated": false
+   }
+  },
+  "validation": [],
+  "critique_requested_rounds": 2,
+  "excluded": [
+   [
+    "billing/shipping.py",
+    7,
+    "render_invoice",
+    "unrelated class"
+   ],
+   [
+    "billing/shipping.py",
+    12,
+    "render_invoice",
+    "carrier protocol"
+   ],
+   [
+    "tests/test_shipping.py",
+    8,
+    "render_invoice",
+    "carrier protocol"
+   ]
+  ],
+  "intent": null,
+  "critique": {
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "fail",
+     "issues": [
+      {
+       "type": "residual_exact_term",
+       "file": "billing/shipping.py",
+       "line": 12,
+       "detail": "exact 'render_invoice' line is neither a site nor an explicit exclusion"
+      },
+      {
+       "type": "residual_exact_term",
+       "file": "tests/test_shipping.py",
+       "line": 8,
+       "detail": "exact 'render_invoice' line is neither a site nor an explicit exclusion"
+      }
+     ],
+     "summary": "All 15 in-scope occurrences of render_invoice (definitions, override, super() call, direct call, string dispatch, constructed name, bound alias, config value, docs, and test autospec/patch sites) are covered, and the unrelated same-name methods on ShippingLabelPrinter and its tests are correctly left unchanged. Deterministic residual check: 2 uncovered exact-term lines.",
+     "verified_sites": 15,
+     "rejected": [],
+     "patch_failures": []
+    },
+    {
+     "round": 2,
+     "verdict": "pass",
+     "issues": [],
+     "summary": "All in-scope render_invoice occurrences (definitions, super() call, direct calls, getattr string dispatch, constructed name, bound alias, config string, API docs, autospec/patch mock specs) are covered, and the carrier-protocol same-name methods on ShippingLabelPrinter and its test are correctly excluded per the scope rule.",
+     "verified_sites": 15,
+     "rejected": [],
+     "patch_failures": []
+    }
+   ],
+   "verdict": "pass",
+   "unresolved": []
+  },
+  "safety": {
+   "backup": null,
+   "worktree": null,
+   "dirty_tree_refused": true,
+   "local_only_default": true,
+   "dry_run_default": true,
+   "auto_merge": false
+  },
+  "branch": "repoproof/render_invoice-to-render_billing_document",
+  "base": "main",
+  "execution": {
+   "ceiling_tokens": 3500000,
+   "savant_context_tokens": 4000000,
+   "declared_files": 10,
+   "declared_estimated_tokens": 1421,
+   "requested": "auto",
+   "terms": [
+    "render_invoice"
+   ],
+   "mode": "A",
+   "mode_name": "single-pass",
+   "why": "declared corpus fits the corpus ceiling",
+   "savant_files": [
+    "README.md",
+    "billing/__init__.py",
+    "billing/documents.py",
+    "billing/service.py",
+    "billing/shipping.py",
+    "config/billing.ini",
+    "docs/api.md",
+    "tests/__init__.py",
+    "tests/test_billing.py",
+    "tests/test_shipping.py"
+   ],
+   "tripwire_only_files": [],
+   "shards": []
+  },
+  "files_in_corpus": 10,
+  "baseline": {
+   "naive_call_grep_lines": 7,
+   "word_lines": 17,
+   "per_symbol": {
+    "render_invoice": {
+     "naive_call_grep_lines": 7,
+     "word_lines": 17
+    }
+   }
+  },
+  "sites_found": 15,
+  "verified_sites": 15,
+  "hidden_from_grep": 11,
+  "site_kinds": {
+   "definition": 1,
+   "override": 1,
+   "super_call": 1,
+   "call": 3,
+   "string_dispatch": 1,
+   "constructed_string": 1,
+   "bound_alias": 1,
+   "config_string": 1,
+   "doc": 2,
+   "mock_spec": 3
+  },
+  "applied": 0,
+  "failed": [],
+  "rejected": [],
+  "uncertain": [],
+  "changed_files": [],
+  "apply_root": null,
+  "files_changed": 0,
+  "cost": {
+   "prompt_tokens": 10855,
+   "completion_tokens": 23606,
+   "input_price_per_1m_usd": 0.1,
+   "output_price_per_1m_usd": 0.5,
+   "estimated_cost_usd": 0.0129
+  },
+  "tests": null,
+  "commit_created": false,
+  "commit_sha": null,
+  "commit_message": "RepoProof [rename-contract]: render_invoice -> render_billing_document (15 verified sites)",
+  "caveats": [],
+  "sites": [
+   {
+    "file": "billing/documents.py",
+    "line": 7,
+    "kind": "definition",
+    "old_text": "def render_invoice",
+    "new_text": "def render_billing_document",
+    "id": "s0001"
+   },
+   {
+    "file": "billing/documents.py",
+    "line": 14,
+    "kind": "override",
+    "old_text": "def render_invoice",
+    "new_text": "def render_billing_document",
+    "id": "s0002"
+   },
+   {
+    "file": "billing/documents.py",
+    "line": 15,
+    "kind": "super_call",
+    "old_text": "super().render_invoice",
+    "new_text": "super().render_billing_document",
+    "id": "s0003"
+   },
+   {
+    "file": "billing/service.py",
+    "line": 10,
+    "kind": "call",
+    "old_text": "document.render_invoice",
+    "new_text": "document.render_billing_document",
+    "id": "s0004"
+   },
+   {
+    "file": "billing/service.py",
+    "line": 15,
+    "kind": "string_dispatch",
+    "old_text": "\"render_invoice\"",
+    "new_text": "\"render_billing_document\"",
+    "id": "s0005"
+   },
+   {
+    "file": "billing/service.py",
+    "line": 21,
+    "kind": "constructed_string",
+    "old_text": "\"render_\" + \"invoice\"",
+    "new_text": "\"render_\" + \"billing_document\"",
+    "id": "s0006"
+   },
+   {
+    "file": "billing/service.py",
+    "line": 26,
+    "kind": "bound_alias",
+    "old_text": "document.render_invoice",
+    "new_text": "document.render_billing_document",
+    "id": "s0007"
+   },
+   {
+    "file": "config/billing.ini",
+    "line": 2,
+    "kind": "config_string",
+    "old_text": "render_invoice",
+    "new_text": "render_billing_document",
+    "id": "s0008"
+   },
+   {
+    "file": "docs/api.md",
+    "line": 3,
+    "kind": "doc",
+    "old_text": "render_invoice",
+    "new_text": "render_billing_document",
+    "id": "s0009"
+   },
+   {
+    "file": "docs/api.md",
+    "line": 4,
+    "kind": "doc",
+    "old_text": "render_invoice",
+    "new_text": "render_billing_document",
+    "id": "s0010"
+   },
+   {
+    "file": "tests/test_billing.py",
+    "line": 16,
+    "kind": "call",
+    "old_text": "render_invoice",
+    "new_text": "render_billing_document",
+    "id": "s0011"
+   },
+   {
+    "file": "tests/test_billing.py",
+    "line": 19,
+    "kind": "call",
+    "old_text": "render_invoice",
+    "new_text": "render_billing_document",
+    "id": "s0012"
+   },
+   {
+    "file": "tests/test_billing.py",
+    "line": 31,
+    "kind": "mock_spec",
+    "old_text": "render_invoice",
+    "new_text": "render_billing_document",
+    "id": "s0013"
+   },
+   {
+    "file": "tests/test_billing.py",
+    "line": 33,
+    "kind": "mock_spec",
+    "old_text": "render_invoice",
+    "new_text": "render_billing_document",
+    "id": "s0014"
+   },
+   {
+    "file": "tests/test_billing.py",
+    "line": 36,
+    "kind": "mock_spec",
+    "old_text": "\"render_invoice\"",
+    "new_text": "\"render_billing_document\"",
+    "id": "s0015"
+   }
+  ],
+  "pr_title": "RepoProof [rename-contract]: render_invoice \u2192 render_billing_document (15 verified sites, call-grep found 7, word-grep over-matches 17)",
+  "pr_body": "## RepoProof migration: `render_invoice` \u2192 `render_billing_document`\n**Run:** `rp-20261214T182547Z-277ec3ba4c6e` (2026-12-14)\n\n**Preset:** rename-contract (apply mode) \u2014 Rename / API contract migration\n**Goal:** Rename the symbol(s) everywhere in scope, no alias left.\n\nDeclared-corpus migration with auditable evidence (not a mathematical\nguarantee). Mode A (single-pass): Savant held the entire manifest-listed declared corpus (10 files) in one enumeration request. Critique: 2 adversarial round(s) re-read the same declared corpus, verdict pass, 0 unresolved issue(s); critique and any re-enumeration are additional model passes beyond the first enumeration. Model passes this run: 2 enumeration, 2 critique. Plan only: no repo code was written, and no branch, worktree, or commit was created.\nEvery edit below was verified against its cited line before applying.\n**Acceptance gates:** unvalidated \u2014 tests not run yet.\n**Corpus:** git-tracked safe Python-project text corpus; 10 files; sha256 `be92dd4818ebc7b059b93b967b43f7c4bb99b8568e407d74cc4b714ea96c5eae`.\n\n| | |\n|---|---|\n| Naive grep `\\.render_invoice\\(` | **7 lines** |\n| Verified sites found | **15** |\n| Hidden from call-site grep | **11** |\n| Applied / failed | 0 / 0 |\n| Rejected (unverified citation) | 0 |\n| Files changed | 0 |\n| Prompt tokens (all model passes this run) | 10,855 |\n| Estimated inference cost | $0.01 (BYOK, $0.10/1M input) |\n| Tests | not run |\n\n### Sites by kind\n| kind | count |\n|---|---|\n| call | 3 |\n| mock_spec | 3 |\n| doc | 2 |\n| definition | 1 |\n| override | 1 |\n| super_call | 1 |\n| string_dispatch | 1 |\n| constructed_string | 1 |\n| bound_alias | 1 |\n| config_string | 1 |\n\n### Caveats\n- none\n\nGenerated by [RepoProof](https://github.com/nkaravadi/repoproof) \u2014\ndeclared-corpus migrations with auditable evidence. Built with SubQ Savant.\n",
+  "coverage": "Mode A (single-pass): Savant held the entire manifest-listed declared corpus (10 files) in one enumeration request. Critique: 2 adversarial round(s) re-read the same declared corpus, verdict pass, 0 unresolved issue(s); critique and any re-enumeration are additional model passes beyond the first enumeration. Model passes this run: 2 enumeration, 2 critique. Plan only: no repo code was written, and no branch, worktree, or commit was created."
+ }
+}

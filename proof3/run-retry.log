@@ -1,0 +1,21 @@
+execution mode A (single-pass): declared corpus fits the corpus ceiling
+declared corpus: 382 files, 134,044 lines, ~1,429,591 estimated tokens, sha256 0a95df27b3a9
+baseline: {'naive_call_grep_lines': 115, 'word_lines': 187, 'per_symbol': {'get_tokens_unprocessed': {'naive_call_grep_lines': 115, 'word_lines': 187}}}
+reused 184 sites from proof3/evidence-first-attempt.json
+critique round 1/2: adversarial declared-corpus re-read...
+critique fail: 3 issues, 0 rejected, 0 patch failures
+feeding critique and deterministic failures back into re-enumeration...
+corpus: 382 files, 5440247 chars, ~1361473 prompt tokens (chars/4)
+savant done usage={'prompt_tokens': 1735477, 'completion_tokens': 35191, 'total_tokens': 1770668, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 30469}} sites=181 excluded=2
+critique round 2/2: adversarial declared-corpus re-read...
+critique pass: 0 issues, 0 rejected, 0 patch failures
+verified 181/181 (0 rejected, 0 patch failures)
+backup snapshot: repoproof-backup/repoproof-get_tokens_unprocessed-to-tokenize_unprocessed-20261213T210832Z (bundle: <repoproof>/work/proof3-pygments/.git/repoproof-backups/repoproof-get_tokens_unprocessed-to-tokenize_unprocessed-20261213T210832Z.bundle)
+applied 181, failed 0, files changed 51
+validation compile: exit 0
+validation tests: exit 1
+evidence: proof3/repoproof-evidence.json
+PR description: proof3/pr-description.md
+mode: local-only
+gates: blocked
+local-only: edits may be applied and committed on a local branch; no push or PR opened.

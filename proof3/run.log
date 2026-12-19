@@ -1,0 +1,11 @@
+declared corpus: 382 files, 134,044 lines, ~1,429,591 estimated tokens, sha256 0a95df27b3a9
+baseline: {'naive_call_grep_lines': 115, 'word_lines': 187, 'per_symbol': {'get_tokens_unprocessed': {'naive_call_grep_lines': 115, 'word_lines': 187}}}
+corpus: 382 files, 5440247 chars, ~1361359 prompt tokens (chars/4)
+savant done usage={'prompt_tokens': 1735350, 'completion_tokens': 39306, 'total_tokens': 1774656, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 34536}} sites=184 excluded=0
+critique round 1/2: adversarial declared-corpus re-read...
+verified 184/184 (0 rejected, 0 patch failures)
+evidence: proof3/repoproof-evidence.json
+PR description: proof3/pr-description.md
+mode: local-only
+gates: blocked
+local-only: edits may be applied and committed on a local branch; no push or PR opened.

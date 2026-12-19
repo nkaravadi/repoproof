@@ -1,0 +1,9 @@
+execution mode A (one pass): the files you include fit the size limit
+included files: 880 files, 155,278 lines, ~1,669,400 estimated tokens, sha256 d67f4f4fc72c
+baseline: {'naive_call_grep_lines': 62, 'word_lines': 163, 'per_symbol': {'deconstruct': {'naive_call_grep_lines': 62, 'word_lines': 163}}}
+reused 155 sites from results.json
+verified 155/155 (0 rejected, 0 patch failures)
+evidence: docs/dry-run-evidence/evidence-django-verify.json
+PR description: docs/dry-run-evidence/pr-description-django.md
+mode: verify-only
+safety checks: unvalidated

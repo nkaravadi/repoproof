@@ -1,0 +1,329 @@
+{
+ "example": "deprecation-extra",
+ "branch": "repoproof/deprecation-extra",
+ "base": "repoproof/baseline-5.1.4 (Django 5.1.4 sdist)",
+ "corpus": "django/ package, 879 Python files, one Savant pass",
+ "grep_baseline": "1 .extra( call line in package; 114 in test suite (not migrated, tests exercise deprecated API itself)",
+ "savant_usage": {
+  "prompt_tokens": 1614479,
+  "completion_tokens": 15975,
+  "total_tokens": 1630454,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 13906
+  }
+ },
+ "sites_enumerated": 35,
+ "sites_citation_verified": 34,
+ "sites_rejected": [
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 433,
+   "quote": "Ref(col, RawSQL(*self.query.extra[col]))",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - wraps extra select as Ref/RawSQL"
+  }
+ ],
+ "excluded_verified": 3,
+ "applied": "1 call site migrated extra(select=)->annotate(RawSQL); 33 definition/machinery sites verified and kept",
+ "tests": "prefetch_related 118 OK (1 skipped); many_to_many+m2m_regress 49 OK (1 skipped)",
+ "notes": "1 site rejected by citation verifier (compiler.py quote line mismatch, machinery keep-verdict, no edit affected). Public QuerySet.extra definition retained.",
+ "summary": "There is exactly one real QuerySet.extra() call site in the package: ManyRelatedManager.get_prefetch_querysets(), which should become annotate() with RawSQL aliases. The public QuerySet.extra() definition and its Query/compiler/WhereNode plumbing are retained as deprecated API machinery. Other .extra( grep hits are admin/formset extra-forms counts and are excluded.",
+ "sites": [
+  {
+   "file": "db/models/fields/related_descriptors.py",
+   "line": 1184,
+   "quote": "queryset.extra(",
+   "kind": "call",
+   "verdict": "replace",
+   "action": "queryset.annotate(**{f'_prefetch_related_val_{f.attname}': RawSQL('%s.%s' % (qn(join_table), qn(f.column)), []) for f in fk.local_related_fields})"
+  },
+  {
+   "file": "db/models/query.py",
+   "line": 205,
+   "quote": "*query.extra_select,",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - values() row layout includes extra(select=) columns"
+  },
+  {
+   "file": "db/models/query.py",
+   "line": 230,
+   "quote": "*query.extra_select,",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - values_list() row layout includes extra(select=) columns"
+  },
+  {
+   "file": "db/models/query.py",
+   "line": 268,
+   "quote": "*query.extra_select,",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - named values_list() layout includes extra(select=) columns"
+  },
+  {
+   "file": "db/models/query.py",
+   "line": 1717,
+   "quote": "def extra(",
+   "kind": "definition",
+   "verdict": "keep",
+   "action": "keep - public API definition (deprecated upstream)"
+  },
+  {
+   "file": "db/models/query.py",
+   "line": 1727,
+   "quote": "_not_support_combined_queries(\"extra\")",
+   "kind": "reference",
+   "verdict": "keep",
+   "action": "keep - guards extra() against combined queries"
+  },
+  {
+   "file": "db/models/query.py",
+   "line": 1731,
+   "quote": "clone.query.add_extra(select, select_params, where, params, tables, order_by)",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - QuerySet.extra() delegates to Query.add_extra()"
+  },
+  {
+   "file": "db/models/query.py",
+   "line": 1798,
+   "quote": "if self.query.extra_order_by or self.query.order_by:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - ordered property accounts for extra(order_by=)"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 316,
+   "quote": "self.extra = {}",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - stores extra select SQL/params"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 403,
+   "quote": "obj.extra = self.extra.copy()",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - Query.clone() copies extra state"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 589,
+   "quote": "self.extra = {}",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - aggregation clears extra selects from outer query"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 770,
+   "quote": "if self.extra and rhs.extra:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - combine() rejects OR-merging two extra-select queries"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 775,
+   "quote": "self.extra.update(rhs.extra)",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - combine() merges extra selects"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 783,
+   "quote": "self.extra_tables += rhs.extra_tables",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - combine() merges extra tables"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 788,
+   "quote": "self.extra_order_by = rhs.extra_order_by or self.extra_order_by",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - combine() merges extra ordering"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 2245,
+   "quote": "if self.extra and item in self.extra:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - add_ordering() accepts extra-select aliases"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 2329,
+   "quote": "def add_extra(",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - internal machinery backing QuerySet.extra()"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 2354,
+   "quote": "self.extra.update(select_pairs)",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - add_extra() records select SQL and params"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 2356,
+   "quote": "self.where.add(ExtraWhere(where, params), AND)",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - add_extra() records where SQL and params"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 2360,
+   "quote": "self.extra_order_by = order_by",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - add_extra() records extra ordering"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 2427,
+   "quote": "def set_extra_mask(self, names):",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - masks extra selects returned by SELECT"
+  },
+  {
+   "file": "db/models/sql/query.py",
+   "line": 2523,
+   "quote": "def extra_select(self):",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - exposes unmasked extra selects"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 89,
+   "quote": "extra_select = self.get_extra_select(order_by, self.select)",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - compiler collects extra SELECT columns"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 251,
+   "quote": "self.query.extra_select.items()",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - compiler emits extra-select aliases"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 317,
+   "quote": "if self.query.extra_order_by:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - compiler honors extra(order_by=)"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 431,
+   "quote": "if self.query.extra and col in self.query.extra:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - ordering resolves extra-select aliases"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 432,
+   "quote": "if col in self.query.extra_select:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - ordering distinguishes selected extra aliases"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 442,
+   "quote": "OrderBy(RawSQL(*self.query.extra[col]), descending=descending),",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - orders directly by extra SQL"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 520,
+   "quote": "def get_extra_select(",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - compiler hook for extra SELECT columns"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 804,
+   "quote": "self.select + extra_select",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - compiler includes extra selects in output columns"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 926,
+   "quote": "if self.query.subquery and extra_select:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - compiler wraps subqueries with extra selects"
+  },
+  {
+   "file": "db/models/sql/compiler.py",
+   "line": 1144,
+   "quote": "for t in self.query.extra_tables:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - compiler adds extra tables to FROM"
+  },
+  {
+   "file": "db/models/sql/where.py",
+   "line": 334,
+   "quote": "class ExtraWhere:",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - represents extra(where=, params=)"
+  },
+  {
+   "file": "db/models/sql/where.py",
+   "line": 343,
+   "quote": "def as_sql(self, compiler=None, connection=None):",
+   "kind": "machinery",
+   "verdict": "keep",
+   "action": "keep - renders extra where SQL and params"
+  }
+ ],
+ "excluded": [
+  {
+   "file": "contrib/admin/checks.py",
+   "line": 1247,
+   "quote": "_check_extra(inline_obj)",
+   "reason": "Admin inline extra-forms check; unescaped .extra( grep hit, not QuerySet.extra()."
+  },
+  {
+   "file": "contrib/admin/options.py",
+   "line": 2441,
+   "quote": "self.get_extra(request, obj, **kwargs)",
+   "reason": "Inline extra-forms count; unescaped .extra( grep hit, not QuerySet.extra()."
+  },
+  {
+   "file": "contrib/contenttypes/admin.py",
+   "line": 120,
+   "quote": "self.get_extra(request, obj)",
+   "reason": "Generic inline extra-forms count; unescaped .extra( grep hit, not QuerySet.extra()."
+  }
+ ]
+}

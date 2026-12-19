@@ -1,0 +1,1355 @@
+{
+ "repo": "mypy 2.4.1 (PyPI sdist)",
+ "change": "visit_callable_type -> visit_callable_signature: ONLY the mypy type-visitor contract method visit_callable_type: every definition and override of it, every call to it, and every doc/comment/string reference naming that method. Signatures unchanged.",
+ "corpus_files": 1400,
+ "corpus_estimated_tokens": 3325043,
+ "corpus_sha256": "4e7ad23f2a03bd578bd7ba934c3258cb45b7196b7e99d37eb39ad95786eb1630",
+ "ground_truth": {
+  "in_scope_lines": 41,
+  "out_of_scope_lines": 0,
+  "adjudication": "bench author, not independent; frozen before runs"
+ },
+ "prompt_tokens": 14461919,
+ "product_tokens": {
+  "prompt_tokens": 14461919,
+  "completion_tokens": 108932,
+  "input_price_per_1m_usd": 0.1,
+  "output_price_per_1m_usd": 0.5,
+  "estimated_cost_usd": 1.5007
+ },
+ "first_enumeration_tokens": {
+  "prompt_tokens": 3614981,
+  "completion_tokens": 32440,
+  "total_tokens": 3647421,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 31446
+  }
+ },
+ "sites": [
+  {
+   "file": "mypy/applytype.py",
+   "line": 252,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0001"
+  },
+  {
+   "file": "mypy/applytype.py",
+   "line": 255,
+   "kind": "super_call",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0002"
+  },
+  {
+   "file": "mypy/checkexpr.py",
+   "line": 6676,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0003"
+  },
+  {
+   "file": "mypy/checkexpr.py",
+   "line": 6679,
+   "kind": "super_call",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0004"
+  },
+  {
+   "file": "mypy/checkexpr.py",
+   "line": 6770,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0005"
+  },
+  {
+   "file": "mypy/constraints.py",
+   "line": 1084,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0006"
+  },
+  {
+   "file": "mypy/copytype.py",
+   "line": 102,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0007"
+  },
+  {
+   "file": "mypy/erasetype.py",
+   "line": 102,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0008"
+  },
+  {
+   "file": "mypy/erasetype.py",
+   "line": 213,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0009"
+  },
+  {
+   "file": "mypy/erasetype.py",
+   "line": 214,
+   "kind": "super_call",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0010"
+  },
+  {
+   "file": "mypy/expandtype.py",
+   "line": 147,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0011"
+  },
+  {
+   "file": "mypy/expandtype.py",
+   "line": 148,
+   "kind": "super_call",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0012"
+  },
+  {
+   "file": "mypy/expandtype.py",
+   "line": 170,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0013"
+  },
+  {
+   "file": "mypy/expandtype.py",
+   "line": 171,
+   "kind": "super_call",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0014"
+  },
+  {
+   "file": "mypy/expandtype.py",
+   "line": 435,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0015"
+  },
+  {
+   "file": "mypy/fixup.py",
+   "line": 267,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0016"
+  },
+  {
+   "file": "mypy/indirection.py",
+   "line": 134,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0017"
+  },
+  {
+   "file": "mypy/join.py",
+   "line": 380,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0018"
+  },
+  {
+   "file": "mypy/meet.py",
+   "line": 959,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0019"
+  },
+  {
+   "file": "mypy/semanal.py",
+   "line": 1045,
+   "kind": "call",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0020"
+  },
+  {
+   "file": "mypy/semanal_typeargs.py",
+   "line": 124,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0021"
+  },
+  {
+   "file": "mypy/semanal_typeargs.py",
+   "line": 125,
+   "kind": "super_call",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0022"
+  },
+  {
+   "file": "mypy/server/astdiff.py",
+   "line": 460,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0023"
+  },
+  {
+   "file": "mypy/server/astmerge.py",
+   "line": 447,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0024"
+  },
+  {
+   "file": "mypy/server/deps.py",
+   "line": 1009,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0025"
+  },
+  {
+   "file": "mypy/stats.py",
+   "line": 469,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0026"
+  },
+  {
+   "file": "mypy/stubgen.py",
+   "line": 507,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0027"
+  },
+  {
+   "file": "mypy/subtypes.py",
+   "line": 721,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0028"
+  },
+  {
+   "file": "mypy/suggestions.py",
+   "line": 898,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0029"
+  },
+  {
+   "file": "mypy/type_visitor.py",
+   "line": 111,
+   "kind": "definition",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0030"
+  },
+  {
+   "file": "mypy/type_visitor.py",
+   "line": 257,
+   "kind": "definition",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0031"
+  },
+  {
+   "file": "mypy/type_visitor.py",
+   "line": 423,
+   "kind": "definition",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0032"
+  },
+  {
+   "file": "mypy/type_visitor.py",
+   "line": 562,
+   "kind": "definition",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0033"
+  },
+  {
+   "file": "mypy/typeanal.py",
+   "line": 1190,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0034"
+  },
+  {
+   "file": "mypy/typeanal.py",
+   "line": 1658,
+   "kind": "doc",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0035"
+  },
+  {
+   "file": "mypy/typeanal.py",
+   "line": 2837,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0036"
+  },
+  {
+   "file": "mypy/typeops.py",
+   "line": 1220,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0037"
+  },
+  {
+   "file": "mypy/typeops.py",
+   "line": 1223,
+   "kind": "super_call",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0038"
+  },
+  {
+   "file": "mypy/types.py",
+   "line": 3980,
+   "kind": "override",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0039"
+  },
+  {
+   "file": "mypy/typetraverser.py",
+   "line": 84,
+   "kind": "definition",
+   "old_text": "visit_callable_type",
+   "new_text": "visit_callable_signature",
+   "id": "s0040"
+  }
+ ],
+ "verified_sites": 40,
+ "hidden_from_grep": 32,
+ "baselines": {
+  "repoproof_enumeration_only": {
+   "arm": "repoproof-enumeration-only",
+   "proposed": 35,
+   "citation_verified": 35,
+   "rejected": 0,
+   "hidden_from_call_grep": 28,
+   "score": {
+    "predicted_lines": 35,
+    "tp": 35,
+    "fp": 0,
+    "fn": 6,
+    "recall": 0.853659,
+    "precision": 1.0,
+    "f1": 0.921053,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [
+     [
+      "mypy/expandtype.py",
+      147
+     ],
+     [
+      "mypy/expandtype.py",
+      148
+     ],
+     [
+      "mypy/stubgen.py",
+      507
+     ],
+     [
+      "mypy/typeanal.py",
+      1658
+     ],
+     [
+      "mypy/typeops.py",
+      1220
+     ],
+     [
+      "mypy/typeops.py",
+      1223
+     ]
+    ],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+    "venv": "repoproof-bench/venvs/mypy",
+    "passed": 204,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 206,
+    "exit_code": 0,
+    "log": "repoproof-bench/runs/mypy/tests-enumeration-only.log",
+    "tail": [
+     "bringing up nodes...",
+     "bringing up nodes...",
+     "",
+     ".........................................................s.............. [ 34%]",
+     ".....s.................................................................. [ 69%]",
+     "..............................................................           [100%]",
+     "204 passed, 2 skipped"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 3614981,
+    "completion_tokens": 32440,
+    "total_tokens": 3647421,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 31446
+    }
+   },
+   "passes": 1,
+   "status_tiers": [
+    "enumerated",
+    "citation-verified"
+   ],
+   "failures": [],
+   "note": "first enumeration pass of product run; diagnostic apply for tests",
+   "apply_diagnostic": {
+    "applied_sites": 35,
+    "failed": [],
+    "changed_files": [
+     "mypy/applytype.py",
+     "mypy/checkexpr.py",
+     "mypy/constraints.py",
+     "mypy/copytype.py",
+     "mypy/erasetype.py",
+     "mypy/expandtype.py",
+     "mypy/fixup.py",
+     "mypy/indirection.py",
+     "mypy/join.py",
+     "mypy/meet.py",
+     "mypy/semanal.py",
+     "mypy/semanal_typeargs.py",
+     "mypy/server/astdiff.py",
+     "mypy/server/astmerge.py",
+     "mypy/server/deps.py",
+     "mypy/stats.py",
+     "mypy/subtypes.py",
+     "mypy/suggestions.py",
+     "mypy/type_visitor.py",
+     "mypy/typeanal.py",
+     "mypy/types.py",
+     "mypy/typetraverser.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/mypy/copy-enumeration-only"
+   }
+  },
+  "call_grep": {
+   "arm": "call-grep",
+   "proposed": 9,
+   "citation_verified": null,
+   "rejected": null,
+   "hidden_from_call_grep": null,
+   "score": {
+    "predicted_lines": 9,
+    "tp": 9,
+    "fp": 0,
+    "fn": 32,
+    "recall": 0.219512,
+    "precision": 1.0,
+    "f1": 0.36,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [
+     [
+      "mypy/applytype.py",
+      252
+     ],
+     [
+      "mypy/checkexpr.py",
+      6676
+     ],
+     [
+      "mypy/checkexpr.py",
+      6770
+     ],
+     [
+      "mypy/constraints.py",
+      1084
+     ],
+     [
+      "mypy/copytype.py",
+      102
+     ],
+     [
+      "mypy/erasetype.py",
+      102
+     ],
+     [
+      "mypy/erasetype.py",
+      213
+     ],
+     [
+      "mypy/expandtype.py",
+      147
+     ],
+     [
+      "mypy/expandtype.py",
+      170
+     ],
+     [
+      "mypy/expandtype.py",
+      435
+     ],
+     [
+      "mypy/fixup.py",
+      267
+     ],
+     [
+      "mypy/indirection.py",
+      134
+     ],
+     [
+      "mypy/join.py",
+      380
+     ],
+     [
+      "mypy/meet.py",
+      959
+     ],
+     [
+      "mypy/semanal_typeargs.py",
+      124
+     ],
+     [
+      "mypy/server/astdiff.py",
+      460
+     ],
+     [
+      "mypy/server/astmerge.py",
+      447
+     ],
+     [
+      "mypy/server/deps.py",
+      1009
+     ],
+     [
+      "mypy/stats.py",
+      469
+     ],
+     [
+      "mypy/stubgen.py",
+      507
+     ],
+     [
+      "mypy/subtypes.py",
+      721
+     ],
+     [
+      "mypy/suggestions.py",
+      898
+     ],
+     [
+      "mypy/type_visitor.py",
+      111
+     ],
+     [
+      "mypy/type_visitor.py",
+      257
+     ],
+     [
+      "mypy/type_visitor.py",
+      423
+     ],
+     [
+      "mypy/type_visitor.py",
+      562
+     ],
+     [
+      "mypy/typeanal.py",
+      1190
+     ],
+     [
+      "mypy/typeanal.py",
+      1658
+     ],
+     [
+      "mypy/typeanal.py",
+      2837
+     ],
+     [
+      "mypy/typeops.py",
+      1220
+     ],
+     [
+      "mypy/types.py",
+      3980
+     ],
+     [
+      "mypy/typetraverser.py",
+      84
+     ]
+    ],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+    "venv": "repoproof-bench/venvs/mypy",
+    "passed": 168,
+    "failed": 36,
+    "skipped": 2,
+    "errors": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 206,
+    "exit_code": 1,
+    "log": "repoproof-bench/runs/mypy/tests-call-grep.log",
+    "tail": [
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_4",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_type_callable_subtyping",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_9",
+     "FAILED mypy/test/testtypes.py::JoinSuite::test_unbound_type - AttributeError:...",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_5",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_1",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_2",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_8",
+     "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_3",
+     "36 failed, 168 passed, 2 skipped"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+   },
+   "passes": 0,
+   "failures": [],
+   "apply": {
+    "applied_occurrences": 9,
+    "changed_files": [
+     "mypy/applytype.py",
+     "mypy/checkexpr.py",
+     "mypy/erasetype.py",
+     "mypy/expandtype.py",
+     "mypy/semanal.py",
+     "mypy/semanal_typeargs.py",
+     "mypy/typeops.py",
+     "mypy/types.py"
+    ],
+    "copy": "repoproof-bench/runs/mypy/copy-call-grep"
+   }
+  },
+  "word_grep": {
+   "arm": "word-grep",
+   "proposed": 41,
+   "citation_verified": null,
+   "rejected": null,
+   "hidden_from_call_grep": null,
+   "score": {
+    "predicted_lines": 41,
+    "tp": 41,
+    "fp": 0,
+    "fn": 0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+    "venv": "repoproof-bench/venvs/mypy",
+    "passed": 204,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 206,
+    "exit_code": 0,
+    "log": "repoproof-bench/runs/mypy/tests-word-grep.log",
+    "tail": [
+     "bringing up nodes...",
+     "bringing up nodes...",
+     "",
+     "..............................................s......................... [ 34%]",
+     "..s..................................................................... [ 69%]",
+     "..............................................................           [100%]",
+     "204 passed, 2 skipped"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+   },
+   "passes": 0,
+   "failures": [],
+   "apply": {
+    "applied_occurrences": 41,
+    "changed_files": [
+     "mypy/applytype.py",
+     "mypy/checkexpr.py",
+     "mypy/constraints.py",
+     "mypy/copytype.py",
+     "mypy/erasetype.py",
+     "mypy/expandtype.py",
+     "mypy/fixup.py",
+     "mypy/indirection.py",
+     "mypy/join.py",
+     "mypy/meet.py",
+     "mypy/semanal.py",
+     "mypy/semanal_typeargs.py",
+     "mypy/server/astdiff.py",
+     "mypy/server/astmerge.py",
+     "mypy/server/deps.py",
+     "mypy/stats.py",
+     "mypy/stubgen.py",
+     "mypy/subtypes.py",
+     "mypy/suggestions.py",
+     "mypy/type_visitor.py",
+     "mypy/typeanal.py",
+     "mypy/typeops.py",
+     "mypy/types.py",
+     "mypy/typetraverser.py"
+    ],
+    "copy": "repoproof-bench/runs/mypy/copy-word-grep"
+   }
+  },
+  "bm25_96k": {
+   "arm": "bm25-96k",
+   "proposed": 4,
+   "citation_verified": 4,
+   "rejected": 0,
+   "hidden_from_call_grep": 3,
+   "score": {
+    "predicted_lines": 4,
+    "tp": 4,
+    "fp": 0,
+    "fn": 37,
+    "recall": 0.097561,
+    "precision": 1.0,
+    "f1": 0.177778,
+    "lookalike_out_of_scope_lines_touched": 0,
+    "missed": [
+     [
+      "mypy/applytype.py",
+      252
+     ],
+     [
+      "mypy/applytype.py",
+      255
+     ],
+     [
+      "mypy/checkexpr.py",
+      6770
+     ],
+     [
+      "mypy/constraints.py",
+      1084
+     ],
+     [
+      "mypy/copytype.py",
+      102
+     ],
+     [
+      "mypy/erasetype.py",
+      102
+     ],
+     [
+      "mypy/erasetype.py",
+      213
+     ],
+     [
+      "mypy/erasetype.py",
+      214
+     ],
+     [
+      "mypy/expandtype.py",
+      147
+     ],
+     [
+      "mypy/expandtype.py",
+      148
+     ],
+     [
+      "mypy/expandtype.py",
+      170
+     ],
+     [
+      "mypy/expandtype.py",
+      171
+     ],
+     [
+      "mypy/expandtype.py",
+      435
+     ],
+     [
+      "mypy/fixup.py",
+      267
+     ],
+     [
+      "mypy/join.py",
+      380
+     ],
+     [
+      "mypy/meet.py",
+      959
+     ],
+     [
+      "mypy/semanal.py",
+      1045
+     ],
+     [
+      "mypy/semanal_typeargs.py",
+      124
+     ],
+     [
+      "mypy/semanal_typeargs.py",
+      125
+     ],
+     [
+      "mypy/server/astdiff.py",
+      460
+     ],
+     [
+      "mypy/server/deps.py",
+      1009
+     ],
+     [
+      "mypy/stats.py",
+      469
+     ],
+     [
+      "mypy/stubgen.py",
+      507
+     ],
+     [
+      "mypy/subtypes.py",
+      721
+     ],
+     [
+      "mypy/suggestions.py",
+      898
+     ],
+     [
+      "mypy/type_visitor.py",
+      111
+     ],
+     [
+      "mypy/type_visitor.py",
+      257
+     ],
+     [
+      "mypy/type_visitor.py",
+      423
+     ],
+     [
+      "mypy/type_visitor.py",
+      562
+     ],
+     [
+      "mypy/typeanal.py",
+      1190
+     ],
+     [
+      "mypy/typeanal.py",
+      1658
+     ],
+     [
+      "mypy/typeanal.py",
+      2837
+     ],
+     [
+      "mypy/typeops.py",
+      1220
+     ],
+     [
+      "mypy/typeops.py",
+      1223
+     ],
+     [
+      "mypy/types.py",
+      2379
+     ],
+     [
+      "mypy/types.py",
+      3980
+     ],
+     [
+      "mypy/typetraverser.py",
+      84
+     ]
+    ],
+    "false_positive_lines": []
+   },
+   "tests": {
+    "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+    "venv": "repoproof-bench/venvs/mypy",
+    "passed": 204,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "ran": 206,
+    "exit_code": 0,
+    "log": "repoproof-bench/runs/mypy/tests-bm25.log",
+    "tail": [
+     "bringing up nodes...",
+     "bringing up nodes...",
+     "",
+     ".........................................s....................s......... [ 34%]",
+     "........................................................................ [ 69%]",
+     "..............................................................           [100%]",
+     "204 passed, 2 skipped"
+    ]
+   },
+   "tokens": {
+    "prompt_tokens": 105125,
+    "completion_tokens": 3669,
+    "total_tokens": 108794,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3438
+    }
+   },
+   "passes": 1,
+   "failures": [],
+   "note": "retrieval-once BM25, enumeration only, no critique; diagnostic apply for tests",
+   "ground_truth_lines_in_context_posthoc_diagnostic": 4,
+   "bm25_weakness": "Frozen query=old name+full scope text dilutes rare symbol with many common scope terms; retrieval coverage low. Not a strong retrieval opponent.",
+   "apply_diagnostic": {
+    "applied_sites": 4,
+    "failed": [],
+    "changed_files": [
+     "mypy/checkexpr.py",
+     "mypy/indirection.py",
+     "mypy/server/astmerge.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/mypy/copy-bm25"
+   }
+  }
+ },
+ "product": {
+  "arm": "repoproof-product",
+  "proposed": 40,
+  "citation_verified": 40,
+  "rejected": 0,
+  "hidden_from_call_grep": 32,
+  "score": {
+   "predicted_lines": 40,
+   "tp": 40,
+   "fp": 0,
+   "fn": 1,
+   "recall": 0.97561,
+   "precision": 1.0,
+   "f1": 0.987654,
+   "lookalike_out_of_scope_lines_touched": 0,
+   "missed": [
+    [
+     "mypy/types.py",
+     2379
+    ]
+   ],
+   "false_positive_lines": []
+  },
+  "tests": {
+   "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+   "venv": "repoproof-bench/venvs/mypy",
+   "passed": 168,
+   "failed": 36,
+   "skipped": 2,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 206,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/mypy/tests-product-diagnostic.log",
+   "tail": [
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_1",
+    "FAILED mypy/test/testtypes.py::MeetSuite::test_function_types - AttributeErro...",
+    "FAILED mypy/test/testtypes.py::JoinSuite::test_unbound_type - AttributeError:...",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_3",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_2",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_4",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_8",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_5",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_9",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7",
+    "36 failed, 168 passed, 2 skipped"
+   ]
+  },
+  "tokens": {
+   "prompt_tokens": 14461919,
+   "completion_tokens": 108932,
+   "input_price_per_1m_usd": 0.1,
+   "output_price_per_1m_usd": 0.5,
+   "estimated_cost_usd": 1.5007
+  },
+  "passes": {
+   "enumeration": 1,
+   "critique": 2,
+   "reconciliation": 0,
+   "cache_hits": 0,
+   "shards": 0
+  },
+  "status_tiers": [
+   "enumerated",
+   "citation-verified",
+   "refused"
+  ],
+  "failures": [
+   "gates blocked: critique verdict is fail, not pass; no test command supplied",
+   "critique verdict fail: 2 unresolved",
+   "diagnostic tests red exit 1: ['FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6', 'FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7', '36 failed, 168 passed, 2 skipped']"
+  ],
+  "outcome": "REFUSED by gates (product outcome); diagnostic apply below is not a product apply",
+  "passes_actual": {
+   "enumeration": 2,
+   "critique": 2
+  },
+  "interruption_disclosure": "Runtime restart after re-enumeration empty stream; resumed exact first enumeration + exact cached critique raw replay, then live re-enumeration/critique2. Engine model_passes enumeration=1 counts only re-enumeration; actual enumeration passes=2.",
+  "critique": {
+   "verdict": "fail",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "fail",
+     "issues": 10,
+     "summary": "The proposal omits two in-scope overriding visitors and their super() calls: HasGenericCallable in mypy/expandtype.py and FreezeTypeVarsVisitor in mypy/typeops.py. Renaming only the proposed sites would leave the old contract name in these methods, so the migration is incomplete. Deterministic residual check: 6 uncovered exact-term lines."
+    },
+    {
+     "round": 2,
+     "verdict": "fail",
+     "issues": 2,
+     "summary": "All proposed sites are in-scope definitions, overrides, or direct/super calls, but the proposal misses the CallableType.accept dispatch in mypy/types.py. Renaming only the listed sites would break type visiting at runtime with an AttributeError. Deterministic residual check: 1 uncovered exact-term lines."
+    }
+   ],
+   "unresolved": [
+    {
+     "type": "missed",
+     "file": "mypy/types.py",
+     "line": 2379,
+     "detail": "CallableType.accept calls visitor.visit_callable_type(self); this dispatch is absent from the site list, so the rename would leave a call to the old method name"
+    },
+    {
+     "type": "residual_exact_term",
+     "file": "mypy/types.py",
+     "line": 2379,
+     "detail": "exact 'visit_callable_type' line is neither a site nor an explicit exclusion"
+    }
+   ]
+  },
+  "gates": {
+   "status": "blocked",
+   "reasons": [
+    "critique verdict is fail, not pass",
+    "no test command supplied"
+   ],
+   "can_apply": false,
+   "can_commit": false,
+   "can_pr": false,
+   "audit": false,
+   "overrides": {
+    "allow_unresolved": false,
+    "allow_rejected": false,
+    "allow_unvalidated": false
+   }
+  },
+  "apply": {
+   "diagnostic_only": {
+    "applied_sites": 40,
+    "failed": [],
+    "changed_files": [
+     "mypy/applytype.py",
+     "mypy/checkexpr.py",
+     "mypy/constraints.py",
+     "mypy/copytype.py",
+     "mypy/erasetype.py",
+     "mypy/expandtype.py",
+     "mypy/fixup.py",
+     "mypy/indirection.py",
+     "mypy/join.py",
+     "mypy/meet.py",
+     "mypy/semanal.py",
+     "mypy/semanal_typeargs.py",
+     "mypy/server/astdiff.py",
+     "mypy/server/astmerge.py",
+     "mypy/server/deps.py",
+     "mypy/stats.py",
+     "mypy/stubgen.py",
+     "mypy/subtypes.py",
+     "mypy/suggestions.py",
+     "mypy/type_visitor.py",
+     "mypy/typeanal.py",
+     "mypy/typeops.py",
+     "mypy/types.py",
+     "mypy/typetraverser.py"
+    ],
+    "diagnostic_dropped_patch_failing": [],
+    "copy": "repoproof-bench/runs/mypy/copy-product-diagnostic"
+   }
+  },
+  "model_calls": [
+   {
+    "call": 1,
+    "prompt_chars": 12718898,
+    "usage": {
+     "prompt_tokens": 3614981,
+     "completion_tokens": 32440,
+     "total_tokens": 3647421,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 31446
+     }
+    },
+    "raw": "repoproof-bench/runs/mypy/product-raw-call1.txt"
+   },
+   {
+    "call": 2,
+    "prompt_chars": 12720786,
+    "usage": {
+     "prompt_tokens": 3615730,
+     "completion_tokens": 28363,
+     "total_tokens": 3644093,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28147
+     }
+    },
+    "raw": "repoproof-bench/runs/mypy/product-raw-call2.txt"
+   },
+   {
+    "call": 3,
+    "prompt_chars": 12720194,
+    "error": "Savant stream returned no content"
+   },
+   {
+    "call": 4,
+    "prompt_chars": 12720194,
+    "usage": {
+     "prompt_tokens": 3615332,
+     "completion_tokens": 22138,
+     "total_tokens": 3637470,
+     "prompt_tokens_details": {
+      "cached_tokens": 3615232
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 21047
+     }
+    },
+    "raw": "repoproof-bench/runs/mypy/product-raw-call4.txt",
+    "resume": true
+   },
+   {
+    "call": 5,
+    "prompt_chars": 12721248,
+    "usage": {
+     "prompt_tokens": 3615876,
+     "completion_tokens": 25991,
+     "total_tokens": 3641867,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25876
+     }
+    },
+    "raw": "repoproof-bench/runs/mypy/product-raw-call5.txt",
+    "resume": true
+   }
+  ]
+ },
+ "tests": {
+  "base": {
+   "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+   "venv": "repoproof-bench/venvs/mypy",
+   "passed": 204,
+   "skipped": 2,
+   "failed": 0,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 206,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/mypy/tests-base.log",
+   "tail": [
+    "bringing up nodes...",
+    "bringing up nodes...",
+    "",
+    "...............................................s.................s...... [ 34%]",
+    "........................................................................ [ 69%]",
+    "..............................................................           [100%]",
+    "204 passed, 2 skipped"
+   ]
+  },
+  "repoproof_product": {
+   "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+   "venv": "repoproof-bench/venvs/mypy",
+   "passed": 168,
+   "failed": 36,
+   "skipped": 2,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 206,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/mypy/tests-product-diagnostic.log",
+   "tail": [
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_1",
+    "FAILED mypy/test/testtypes.py::MeetSuite::test_function_types - AttributeErro...",
+    "FAILED mypy/test/testtypes.py::JoinSuite::test_unbound_type - AttributeError:...",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_3",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_2",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_4",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_8",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_5",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_9",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7",
+    "36 failed, 168 passed, 2 skipped"
+   ]
+  },
+  "repoproof_enumeration_only": {
+   "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+   "venv": "repoproof-bench/venvs/mypy",
+   "passed": 204,
+   "skipped": 2,
+   "failed": 0,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 206,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/mypy/tests-enumeration-only.log",
+   "tail": [
+    "bringing up nodes...",
+    "bringing up nodes...",
+    "",
+    ".........................................................s.............. [ 34%]",
+    ".....s.................................................................. [ 69%]",
+    "..............................................................           [100%]",
+    "204 passed, 2 skipped"
+   ]
+  },
+  "call_grep": {
+   "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+   "venv": "repoproof-bench/venvs/mypy",
+   "passed": 168,
+   "failed": 36,
+   "skipped": 2,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 206,
+   "exit_code": 1,
+   "log": "repoproof-bench/runs/mypy/tests-call-grep.log",
+   "tail": [
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_4",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_type_callable_subtyping",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_9",
+    "FAILED mypy/test/testtypes.py::JoinSuite::test_unbound_type - AttributeError:...",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_5",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_1",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_2",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_8",
+    "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_3",
+    "36 failed, 168 passed, 2 skipped"
+   ]
+  },
+  "word_grep": {
+   "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+   "venv": "repoproof-bench/venvs/mypy",
+   "passed": 204,
+   "skipped": 2,
+   "failed": 0,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 206,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/mypy/tests-word-grep.log",
+   "tail": [
+    "bringing up nodes...",
+    "bringing up nodes...",
+    "",
+    "..............................................s......................... [ 34%]",
+    "..s..................................................................... [ 69%]",
+    "..............................................................           [100%]",
+    "204 passed, 2 skipped"
+   ]
+  },
+  "bm25_96k": {
+   "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+   "venv": "repoproof-bench/venvs/mypy",
+   "passed": 204,
+   "skipped": 2,
+   "failed": 0,
+   "errors": 0,
+   "xfailed": 0,
+   "xpassed": 0,
+   "ran": 206,
+   "exit_code": 0,
+   "log": "repoproof-bench/runs/mypy/tests-bm25.log",
+   "tail": [
+    "bringing up nodes...",
+    "bringing up nodes...",
+    "",
+    ".........................................s....................s......... [ 34%]",
+    "........................................................................ [ 69%]",
+    "..............................................................           [100%]",
+    "204 passed, 2 skipped"
+   ]
+  }
+ },
+ "status_tiers": [
+  "enumerated",
+  "citation-verified",
+  "refused"
+ ],
+ "failures": [
+  "gates blocked: critique verdict is fail, not pass; no test command supplied",
+  "critique verdict fail: 2 unresolved",
+  "diagnostic tests red exit 1: ['FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6', 'FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7', '36 failed, 168 passed, 2 skipped']"
+ ],
+ "notes": [
+  "PyPI sdist, not git clone",
+  "simulated approval if applied",
+  "retrieval-once BM25 is not the strongest opponent; no iterative-search-agent arm",
+  "local only"
+ ]
+}

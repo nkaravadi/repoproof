@@ -1,0 +1,4857 @@
+{
+ "generated_by": "verify_evidence.py --write (deterministic, no key)",
+ "provenance": "evidence/ recorded runs through 2026-12-18; local paths replaced with placeholders and clock fields omitted, counts unchanged",
+ "evidence_sha256": {
+  "evidence/bench/mypy.json": "66db462047c6ab115605947888e4ec8fb110b536bcf53bdbf9a8caaa6a1a08d1",
+  "evidence/bench/networkx.json": "e9433004523e3ce8e28432730fb51630c8167ebca29439418c59e7628c5f9c37",
+  "evidence/bench/scrapy.json": "d9729e68839c371130e7205945782d74ee0395bc63b926cf6d8384279114e91a",
+  "evidence/critique-seeded-eval.json": "e4ee6016c2dd7e333a344ac379f63c51fef67ff77604ff330247820632733a51",
+  "evidence/fixture-shadow_downstream.py": "ad60322f490360add18f519e6c705015dc55d0b73732edff725f2806662f86d3",
+  "evidence/full-django-preflight.json": "5dfa1a66f27bbe2dd36714375c0c26010deac7c426fd75ffbd9b102de9b28a73",
+  "evidence/gui-decisions.json": "0de967fb833a8bdc1e78a4b6a774b5a6467ebfb013620d9d088d6d216f5e01a8",
+  "evidence/gui-synthetic.json": "cc978e35126996c44915b30c752bd69a591d1c3e91609cf742383b493bdf26fa",
+  "evidence/proof-partitioned.json": "e3d9e9bec5a0579fe816ae59ad84c7f4e8a452b978e15999de559bd6f16ae0bd",
+  "evidence/proof1-results.json": "5b2906b66ae5b8840d7f852264a05bb0da372413fec99f6e9b257ea1cc8fcc59",
+  "evidence/proof1-verify.json": "e06ef8e148014bfc6e6f9a46522dee4c9191b518a279e931f013443fbb84df64",
+  "evidence/proof3-pygments.json": "b501da60a9ec4711ff5e8241574d543fc35ec514fa81e57e346b904d10f2a0a6",
+  "evidence/sphinx-proof.json": "2c736c03888022870457575da763230ef2abf7ffd18383cd4887e46c3458ae9d"
+ },
+ "proof1_django_deconstruct": {
+  "natural_sites": 135,
+  "planted_fixture_sites": 20,
+  "total_sites_never_call_this_natural": 155,
+  "call_grep_lines": 62,
+  "word_grep_lines_incl_fixture": 163,
+  "hidden_from_call_grep_sites": 92,
+  "django_only_non_call_sites": 78,
+  "citation_verified": 155,
+  "applied": 155,
+  "natural_files_touched": 26,
+  "corpus_files": 880,
+  "prompt_tokens": 1629353,
+  "django_tests_ran": 1844,
+  "django_test_tail": [
+   "Ran 1844 tests",
+   ""
+  ],
+  "kept_out_occurrences": 13,
+  "scope_note": "135 = verified Django places changed, not a completeness total. The search ledger decided every occurrence in the included files: 155 sites applied, and the kept-out occurrences (module-name references, English-prose uses, and one recorded keep decision on a fixture line that states the rename mapping itself) are listed in the evidence as exclusions. django/db/migrations/serializer.py:395 is one of the kept-out prose uses.",
+  "status_tiers": [
+   "enumerated",
+   "citation-verified",
+   "approved",
+   "applied",
+   "tests-green"
+  ],
+  "tiers_not_earned": [
+   "critique-passed (the checking rounds flagged one fixture line; it was settled by a recorded keep decision, not by a passing round)",
+   "residual-clean (the same fixture line is kept out by that recorded decision)"
+  ]
+ },
+ "critique_seeded_eval": {
+  "seeded": 20,
+  "caught": 20,
+  "unseeded_issues": 0,
+  "verdict": "fail",
+  "prompt_tokens": 1622559,
+  "rounds": 1,
+  "status_tiers": [
+   "enumerated"
+  ],
+  "note": "One critique round, one repo, one migration; defects seeded by the authors spanning the site-kind taxonomy, not sampled from real enumeration errors. Same Savant model, fresh adversarial prompt: independent pass, not independent model."
+ },
+ "pygments_refusal": {
+  "corpus_files": 382,
+  "sites_proposed": 183,
+  "applied": 0,
+  "gates": "blocked",
+  "residual_issues_final": 4,
+  "attempt2_tests_failed": 53,
+  "status_tiers": [
+   "enumerated",
+   "citation-verified",
+   "refused"
+  ],
+  "tiers_not_earned": [
+   "critique-passed",
+   "residual-clean",
+   "applied",
+   "tests-green"
+  ]
+ },
+ "forced_partition": {
+  "ceiling_tokens_forced": 300000,
+  "closure_files": 157,
+  "shards": 2,
+  "tripwire_only_files": 722,
+  "sites": 135,
+  "known_locations_found": 132,
+  "known_locations": 132,
+  "missed": 0,
+  "extra": 0,
+  "applied": 0,
+  "critique_verdict": "fail",
+  "status_tiers": [
+   "enumerated",
+   "citation-verified"
+  ],
+  "tiers_not_earned": [
+   "critique-passed (a checking pass flagged the cross-part @deconstructible injection question and stopped with places undecided)",
+   "applied",
+   "tests-green",
+   "live >4M (ceiling was forced down to 300K)"
+  ]
+ },
+ "full_django_preflight_only": {
+  "estimated_tokens": 5209885,
+  "files": 2788,
+  "mode": "C",
+  "live_run": false,
+  "status_tiers": []
+ },
+ "gui_synthetic": {
+  "corpus_files": 10,
+  "sites": 15,
+  "approved": 15,
+  "excluded": 3,
+  "tests_ran": 7,
+  "prompt_tokens": 10855,
+  "status_tiers": [
+   "enumerated",
+   "citation-verified",
+   "critique-passed",
+   "approved",
+   "applied",
+   "tests-green"
+  ],
+  "note": "small example repo created by us, 10 files/133 lines, Linux Xvfb; the recorded approval run, and the smallest included set here"
+ },
+ "migration_bench": {
+  "status": "receipted",
+  "rows": [
+   {
+    "repo": "mypy 2.4.1 (PyPI sdist)",
+    "change": "visit_callable_type -> visit_callable_signature: ONLY the mypy type-visitor contract method visit_callable_type: every definition and override of it, every call to it, and every doc/comment/string reference naming that method. Signatures unchanged.",
+    "corpus_files": 1400,
+    "prompt_tokens": 14461919,
+    "verified_sites": 40,
+    "hidden_from_grep": 32,
+    "baselines": {
+     "repoproof_enumeration_only": {
+      "arm": "repoproof-enumeration-only",
+      "proposed": 35,
+      "citation_verified": 35,
+      "rejected": 0,
+      "hidden_from_call_grep": 28,
+      "score": {
+       "predicted_lines": 35,
+       "tp": 35,
+       "fp": 0,
+       "fn": 6,
+       "recall": 0.853659,
+       "precision": 1.0,
+       "f1": 0.921053,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [
+        [
+         "mypy/expandtype.py",
+         147
+        ],
+        [
+         "mypy/expandtype.py",
+         148
+        ],
+        [
+         "mypy/stubgen.py",
+         507
+        ],
+        [
+         "mypy/typeanal.py",
+         1658
+        ],
+        [
+         "mypy/typeops.py",
+         1220
+        ],
+        [
+         "mypy/typeops.py",
+         1223
+        ]
+       ],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+       "venv": "repoproof-bench/venvs/mypy",
+       "passed": 204,
+       "skipped": 2,
+       "failed": 0,
+       "errors": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 206,
+       "exit_code": 0,
+       "log": "repoproof-bench/runs/mypy/tests-enumeration-only.log",
+       "tail": [
+        "bringing up nodes...",
+        "bringing up nodes...",
+        "",
+        ".........................................................s.............. [ 34%]",
+        ".....s.................................................................. [ 69%]",
+        "..............................................................           [100%]",
+        "204 passed, 2 skipped"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 3614981,
+       "completion_tokens": 32440,
+       "total_tokens": 3647421,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 31446
+       }
+      },
+      "passes": 1,
+      "status_tiers": [
+       "enumerated",
+       "citation-verified"
+      ],
+      "failures": [],
+      "note": "first enumeration pass of product run; diagnostic apply for tests",
+      "apply_diagnostic": {
+       "applied_sites": 35,
+       "failed": [],
+       "changed_files": [
+        "mypy/applytype.py",
+        "mypy/checkexpr.py",
+        "mypy/constraints.py",
+        "mypy/copytype.py",
+        "mypy/erasetype.py",
+        "mypy/expandtype.py",
+        "mypy/fixup.py",
+        "mypy/indirection.py",
+        "mypy/join.py",
+        "mypy/meet.py",
+        "mypy/semanal.py",
+        "mypy/semanal_typeargs.py",
+        "mypy/server/astdiff.py",
+        "mypy/server/astmerge.py",
+        "mypy/server/deps.py",
+        "mypy/stats.py",
+        "mypy/subtypes.py",
+        "mypy/suggestions.py",
+        "mypy/type_visitor.py",
+        "mypy/typeanal.py",
+        "mypy/types.py",
+        "mypy/typetraverser.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/mypy/copy-enumeration-only"
+      }
+     },
+     "call_grep": {
+      "arm": "call-grep",
+      "proposed": 9,
+      "citation_verified": null,
+      "rejected": null,
+      "hidden_from_call_grep": null,
+      "score": {
+       "predicted_lines": 9,
+       "tp": 9,
+       "fp": 0,
+       "fn": 32,
+       "recall": 0.219512,
+       "precision": 1.0,
+       "f1": 0.36,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [
+        [
+         "mypy/applytype.py",
+         252
+        ],
+        [
+         "mypy/checkexpr.py",
+         6676
+        ],
+        [
+         "mypy/checkexpr.py",
+         6770
+        ],
+        [
+         "mypy/constraints.py",
+         1084
+        ],
+        [
+         "mypy/copytype.py",
+         102
+        ],
+        [
+         "mypy/erasetype.py",
+         102
+        ],
+        [
+         "mypy/erasetype.py",
+         213
+        ],
+        [
+         "mypy/expandtype.py",
+         147
+        ],
+        [
+         "mypy/expandtype.py",
+         170
+        ],
+        [
+         "mypy/expandtype.py",
+         435
+        ],
+        [
+         "mypy/fixup.py",
+         267
+        ],
+        [
+         "mypy/indirection.py",
+         134
+        ],
+        [
+         "mypy/join.py",
+         380
+        ],
+        [
+         "mypy/meet.py",
+         959
+        ],
+        [
+         "mypy/semanal_typeargs.py",
+         124
+        ],
+        [
+         "mypy/server/astdiff.py",
+         460
+        ],
+        [
+         "mypy/server/astmerge.py",
+         447
+        ],
+        [
+         "mypy/server/deps.py",
+         1009
+        ],
+        [
+         "mypy/stats.py",
+         469
+        ],
+        [
+         "mypy/stubgen.py",
+         507
+        ],
+        [
+         "mypy/subtypes.py",
+         721
+        ],
+        [
+         "mypy/suggestions.py",
+         898
+        ],
+        [
+         "mypy/type_visitor.py",
+         111
+        ],
+        [
+         "mypy/type_visitor.py",
+         257
+        ],
+        [
+         "mypy/type_visitor.py",
+         423
+        ],
+        [
+         "mypy/type_visitor.py",
+         562
+        ],
+        [
+         "mypy/typeanal.py",
+         1190
+        ],
+        [
+         "mypy/typeanal.py",
+         1658
+        ],
+        [
+         "mypy/typeanal.py",
+         2837
+        ],
+        [
+         "mypy/typeops.py",
+         1220
+        ],
+        [
+         "mypy/types.py",
+         3980
+        ],
+        [
+         "mypy/typetraverser.py",
+         84
+        ]
+       ],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+       "venv": "repoproof-bench/venvs/mypy",
+       "passed": 168,
+       "failed": 36,
+       "skipped": 2,
+       "errors": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 206,
+       "exit_code": 1,
+       "log": "repoproof-bench/runs/mypy/tests-call-grep.log",
+       "tail": [
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_4",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_type_callable_subtyping",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_9",
+        "FAILED mypy/test/testtypes.py::JoinSuite::test_unbound_type - AttributeError:...",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_5",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_1",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_2",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_8",
+        "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_3",
+        "36 failed, 168 passed, 2 skipped"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0
+      },
+      "passes": 0,
+      "failures": [],
+      "apply": {
+       "applied_occurrences": 9,
+       "changed_files": [
+        "mypy/applytype.py",
+        "mypy/checkexpr.py",
+        "mypy/erasetype.py",
+        "mypy/expandtype.py",
+        "mypy/semanal.py",
+        "mypy/semanal_typeargs.py",
+        "mypy/typeops.py",
+        "mypy/types.py"
+       ],
+       "copy": "repoproof-bench/runs/mypy/copy-call-grep"
+      }
+     },
+     "word_grep": {
+      "arm": "word-grep",
+      "proposed": 41,
+      "citation_verified": null,
+      "rejected": null,
+      "hidden_from_call_grep": null,
+      "score": {
+       "predicted_lines": 41,
+       "tp": 41,
+       "fp": 0,
+       "fn": 0,
+       "recall": 1.0,
+       "precision": 1.0,
+       "f1": 1.0,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+       "venv": "repoproof-bench/venvs/mypy",
+       "passed": 204,
+       "skipped": 2,
+       "failed": 0,
+       "errors": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 206,
+       "exit_code": 0,
+       "log": "repoproof-bench/runs/mypy/tests-word-grep.log",
+       "tail": [
+        "bringing up nodes...",
+        "bringing up nodes...",
+        "",
+        "..............................................s......................... [ 34%]",
+        "..s..................................................................... [ 69%]",
+        "..............................................................           [100%]",
+        "204 passed, 2 skipped"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0
+      },
+      "passes": 0,
+      "failures": [],
+      "apply": {
+       "applied_occurrences": 41,
+       "changed_files": [
+        "mypy/applytype.py",
+        "mypy/checkexpr.py",
+        "mypy/constraints.py",
+        "mypy/copytype.py",
+        "mypy/erasetype.py",
+        "mypy/expandtype.py",
+        "mypy/fixup.py",
+        "mypy/indirection.py",
+        "mypy/join.py",
+        "mypy/meet.py",
+        "mypy/semanal.py",
+        "mypy/semanal_typeargs.py",
+        "mypy/server/astdiff.py",
+        "mypy/server/astmerge.py",
+        "mypy/server/deps.py",
+        "mypy/stats.py",
+        "mypy/stubgen.py",
+        "mypy/subtypes.py",
+        "mypy/suggestions.py",
+        "mypy/type_visitor.py",
+        "mypy/typeanal.py",
+        "mypy/typeops.py",
+        "mypy/types.py",
+        "mypy/typetraverser.py"
+       ],
+       "copy": "repoproof-bench/runs/mypy/copy-word-grep"
+      }
+     },
+     "bm25_96k": {
+      "arm": "bm25-96k",
+      "proposed": 4,
+      "citation_verified": 4,
+      "rejected": 0,
+      "hidden_from_call_grep": 3,
+      "score": {
+       "predicted_lines": 4,
+       "tp": 4,
+       "fp": 0,
+       "fn": 37,
+       "recall": 0.097561,
+       "precision": 1.0,
+       "f1": 0.177778,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [
+        [
+         "mypy/applytype.py",
+         252
+        ],
+        [
+         "mypy/applytype.py",
+         255
+        ],
+        [
+         "mypy/checkexpr.py",
+         6770
+        ],
+        [
+         "mypy/constraints.py",
+         1084
+        ],
+        [
+         "mypy/copytype.py",
+         102
+        ],
+        [
+         "mypy/erasetype.py",
+         102
+        ],
+        [
+         "mypy/erasetype.py",
+         213
+        ],
+        [
+         "mypy/erasetype.py",
+         214
+        ],
+        [
+         "mypy/expandtype.py",
+         147
+        ],
+        [
+         "mypy/expandtype.py",
+         148
+        ],
+        [
+         "mypy/expandtype.py",
+         170
+        ],
+        [
+         "mypy/expandtype.py",
+         171
+        ],
+        [
+         "mypy/expandtype.py",
+         435
+        ],
+        [
+         "mypy/fixup.py",
+         267
+        ],
+        [
+         "mypy/join.py",
+         380
+        ],
+        [
+         "mypy/meet.py",
+         959
+        ],
+        [
+         "mypy/semanal.py",
+         1045
+        ],
+        [
+         "mypy/semanal_typeargs.py",
+         124
+        ],
+        [
+         "mypy/semanal_typeargs.py",
+         125
+        ],
+        [
+         "mypy/server/astdiff.py",
+         460
+        ],
+        [
+         "mypy/server/deps.py",
+         1009
+        ],
+        [
+         "mypy/stats.py",
+         469
+        ],
+        [
+         "mypy/stubgen.py",
+         507
+        ],
+        [
+         "mypy/subtypes.py",
+         721
+        ],
+        [
+         "mypy/suggestions.py",
+         898
+        ],
+        [
+         "mypy/type_visitor.py",
+         111
+        ],
+        [
+         "mypy/type_visitor.py",
+         257
+        ],
+        [
+         "mypy/type_visitor.py",
+         423
+        ],
+        [
+         "mypy/type_visitor.py",
+         562
+        ],
+        [
+         "mypy/typeanal.py",
+         1190
+        ],
+        [
+         "mypy/typeanal.py",
+         1658
+        ],
+        [
+         "mypy/typeanal.py",
+         2837
+        ],
+        [
+         "mypy/typeops.py",
+         1220
+        ],
+        [
+         "mypy/typeops.py",
+         1223
+        ],
+        [
+         "mypy/types.py",
+         2379
+        ],
+        [
+         "mypy/types.py",
+         3980
+        ],
+        [
+         "mypy/typetraverser.py",
+         84
+        ]
+       ],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+       "venv": "repoproof-bench/venvs/mypy",
+       "passed": 204,
+       "skipped": 2,
+       "failed": 0,
+       "errors": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 206,
+       "exit_code": 0,
+       "log": "repoproof-bench/runs/mypy/tests-bm25.log",
+       "tail": [
+        "bringing up nodes...",
+        "bringing up nodes...",
+        "",
+        ".........................................s....................s......... [ 34%]",
+        "........................................................................ [ 69%]",
+        "..............................................................           [100%]",
+        "204 passed, 2 skipped"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 105125,
+       "completion_tokens": 3669,
+       "total_tokens": 108794,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 3438
+       }
+      },
+      "passes": 1,
+      "failures": [],
+      "note": "retrieval-once BM25, enumeration only, no critique; diagnostic apply for tests",
+      "ground_truth_lines_in_context_posthoc_diagnostic": 4,
+      "bm25_weakness": "Frozen query=old name+full scope text dilutes rare symbol with many common scope terms; retrieval coverage low. Not a strong retrieval opponent.",
+      "apply_diagnostic": {
+       "applied_sites": 4,
+       "failed": [],
+       "changed_files": [
+        "mypy/checkexpr.py",
+        "mypy/indirection.py",
+        "mypy/server/astmerge.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/mypy/copy-bm25"
+      }
+     }
+    },
+    "tests": {
+     "base": {
+      "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+      "venv": "repoproof-bench/venvs/mypy",
+      "passed": 204,
+      "skipped": 2,
+      "failed": 0,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 206,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/mypy/tests-base.log",
+      "tail": [
+       "bringing up nodes...",
+       "bringing up nodes...",
+       "",
+       "...............................................s.................s...... [ 34%]",
+       "........................................................................ [ 69%]",
+       "..............................................................           [100%]",
+       "204 passed, 2 skipped"
+      ]
+     },
+     "repoproof_product": {
+      "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+      "venv": "repoproof-bench/venvs/mypy",
+      "passed": 168,
+      "failed": 36,
+      "skipped": 2,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 206,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/mypy/tests-product-diagnostic.log",
+      "tail": [
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_1",
+       "FAILED mypy/test/testtypes.py::MeetSuite::test_function_types - AttributeErro...",
+       "FAILED mypy/test/testtypes.py::JoinSuite::test_unbound_type - AttributeError:...",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_3",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_2",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_4",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_8",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_5",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_9",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7",
+       "36 failed, 168 passed, 2 skipped"
+      ]
+     },
+     "repoproof_enumeration_only": {
+      "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+      "venv": "repoproof-bench/venvs/mypy",
+      "passed": 204,
+      "skipped": 2,
+      "failed": 0,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 206,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/mypy/tests-enumeration-only.log",
+      "tail": [
+       "bringing up nodes...",
+       "bringing up nodes...",
+       "",
+       ".........................................................s.............. [ 34%]",
+       ".....s.................................................................. [ 69%]",
+       "..............................................................           [100%]",
+       "204 passed, 2 skipped"
+      ]
+     },
+     "call_grep": {
+      "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+      "venv": "repoproof-bench/venvs/mypy",
+      "passed": 168,
+      "failed": 36,
+      "skipped": 2,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 206,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/mypy/tests-call-grep.log",
+      "tail": [
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_4",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_type_callable_subtyping",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_9",
+       "FAILED mypy/test/testtypes.py::JoinSuite::test_unbound_type - AttributeError:...",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_5",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_1",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_2",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_8",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_3",
+       "36 failed, 168 passed, 2 skipped"
+      ]
+     },
+     "word_grep": {
+      "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+      "venv": "repoproof-bench/venvs/mypy",
+      "passed": 204,
+      "skipped": 2,
+      "failed": 0,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 206,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/mypy/tests-word-grep.log",
+      "tail": [
+       "bringing up nodes...",
+       "bringing up nodes...",
+       "",
+       "..............................................s......................... [ 34%]",
+       "..s..................................................................... [ 69%]",
+       "..............................................................           [100%]",
+       "204 passed, 2 skipped"
+      ]
+     },
+     "bm25_96k": {
+      "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+      "venv": "repoproof-bench/venvs/mypy",
+      "passed": 204,
+      "skipped": 2,
+      "failed": 0,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 206,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/mypy/tests-bm25.log",
+      "tail": [
+       "bringing up nodes...",
+       "bringing up nodes...",
+       "",
+       ".........................................s....................s......... [ 34%]",
+       "........................................................................ [ 69%]",
+       "..............................................................           [100%]",
+       "204 passed, 2 skipped"
+      ]
+     }
+    },
+    "status_tiers": [
+     "enumerated",
+     "citation-verified",
+     "refused"
+    ],
+    "failures": [
+     "gates blocked: critique verdict is fail, not pass; no test command supplied",
+     "critique verdict fail: 2 unresolved",
+     "diagnostic tests red exit 1: ['FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6', 'FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7', '36 failed, 168 passed, 2 skipped']"
+    ],
+    "product": {
+     "arm": "repoproof-product",
+     "proposed": 40,
+     "citation_verified": 40,
+     "rejected": 0,
+     "hidden_from_call_grep": 32,
+     "score": {
+      "predicted_lines": 40,
+      "tp": 40,
+      "fp": 0,
+      "fn": 1,
+      "recall": 0.97561,
+      "precision": 1.0,
+      "f1": 0.987654,
+      "lookalike_out_of_scope_lines_touched": 0,
+      "missed": [
+       [
+        "mypy/types.py",
+        2379
+       ]
+      ],
+      "false_positive_lines": []
+     },
+     "tests": {
+      "command": "pytest mypy/test/testtypes.py mypy/test/testsubtypes.py mypy/test/testconstraints.py mypy/test/testinfer.py mypy/test/testsolve.py -q",
+      "venv": "repoproof-bench/venvs/mypy",
+      "passed": 168,
+      "failed": 36,
+      "skipped": 2,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 206,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/mypy/tests-product-diagnostic.log",
+      "tail": [
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_1",
+       "FAILED mypy/test/testtypes.py::MeetSuite::test_function_types - AttributeErro...",
+       "FAILED mypy/test/testtypes.py::JoinSuite::test_unbound_type - AttributeError:...",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_3",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_2",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_4",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_8",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_5",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_9",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6",
+       "FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7",
+       "36 failed, 168 passed, 2 skipped"
+      ]
+     },
+     "tokens": {
+      "prompt_tokens": 14461919,
+      "completion_tokens": 108932,
+      "input_price_per_1m_usd": 0.1,
+      "output_price_per_1m_usd": 0.5,
+      "estimated_cost_usd": 1.5007
+     },
+     "passes": {
+      "enumeration": 1,
+      "critique": 2,
+      "reconciliation": 0,
+      "cache_hits": 0,
+      "shards": 0
+     },
+     "status_tiers": [
+      "enumerated",
+      "citation-verified",
+      "refused"
+     ],
+     "failures": [
+      "gates blocked: critique verdict is fail, not pass; no test command supplied",
+      "critique verdict fail: 2 unresolved",
+      "diagnostic tests red exit 1: ['FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_6', 'FAILED mypy/test/testsubtypes.py::SubtypingSuite::test_var_arg_callable_subtyping_7', '36 failed, 168 passed, 2 skipped']"
+     ],
+     "outcome": "REFUSED by gates (product outcome); diagnostic apply below is not a product apply",
+     "passes_actual": {
+      "enumeration": 2,
+      "critique": 2
+     },
+     "interruption_disclosure": "Runtime restart after re-enumeration empty stream; resumed exact first enumeration + exact cached critique raw replay, then live re-enumeration/critique2. Engine model_passes enumeration=1 counts only re-enumeration; actual enumeration passes=2.",
+     "critique": {
+      "verdict": "fail",
+      "rounds": [
+       {
+        "round": 1,
+        "verdict": "fail",
+        "issues": 10,
+        "summary": "The proposal omits two in-scope overriding visitors and their super() calls: HasGenericCallable in mypy/expandtype.py and FreezeTypeVarsVisitor in mypy/typeops.py. Renaming only the proposed sites would leave the old contract name in these methods, so the migration is incomplete. Deterministic residual check: 6 uncovered exact-term lines."
+       },
+       {
+        "round": 2,
+        "verdict": "fail",
+        "issues": 2,
+        "summary": "All proposed sites are in-scope definitions, overrides, or direct/super calls, but the proposal misses the CallableType.accept dispatch in mypy/types.py. Renaming only the listed sites would break type visiting at runtime with an AttributeError. Deterministic residual check: 1 uncovered exact-term lines."
+       }
+      ],
+      "unresolved": [
+       {
+        "type": "missed",
+        "file": "mypy/types.py",
+        "line": 2379,
+        "detail": "CallableType.accept calls visitor.visit_callable_type(self); this dispatch is absent from the site list, so the rename would leave a call to the old method name"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "mypy/types.py",
+        "line": 2379,
+        "detail": "exact 'visit_callable_type' line is neither a site nor an explicit exclusion"
+       }
+      ]
+     },
+     "gates": {
+      "status": "blocked",
+      "reasons": [
+       "critique verdict is fail, not pass",
+       "no test command supplied"
+      ],
+      "can_apply": false,
+      "can_commit": false,
+      "can_pr": false,
+      "audit": false,
+      "overrides": {
+       "allow_unresolved": false,
+       "allow_rejected": false,
+       "allow_unvalidated": false
+      }
+     },
+     "apply": {
+      "diagnostic_only": {
+       "applied_sites": 40,
+       "failed": [],
+       "changed_files": [
+        "mypy/applytype.py",
+        "mypy/checkexpr.py",
+        "mypy/constraints.py",
+        "mypy/copytype.py",
+        "mypy/erasetype.py",
+        "mypy/expandtype.py",
+        "mypy/fixup.py",
+        "mypy/indirection.py",
+        "mypy/join.py",
+        "mypy/meet.py",
+        "mypy/semanal.py",
+        "mypy/semanal_typeargs.py",
+        "mypy/server/astdiff.py",
+        "mypy/server/astmerge.py",
+        "mypy/server/deps.py",
+        "mypy/stats.py",
+        "mypy/stubgen.py",
+        "mypy/subtypes.py",
+        "mypy/suggestions.py",
+        "mypy/type_visitor.py",
+        "mypy/typeanal.py",
+        "mypy/typeops.py",
+        "mypy/types.py",
+        "mypy/typetraverser.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/mypy/copy-product-diagnostic"
+      }
+     },
+     "model_calls": [
+      {
+       "call": 1,
+       "prompt_chars": 12718898,
+       "usage": {
+        "prompt_tokens": 3614981,
+        "completion_tokens": 32440,
+        "total_tokens": 3647421,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 31446
+        }
+       },
+       "raw": "repoproof-bench/runs/mypy/product-raw-call1.txt"
+      },
+      {
+       "call": 2,
+       "prompt_chars": 12720786,
+       "usage": {
+        "prompt_tokens": 3615730,
+        "completion_tokens": 28363,
+        "total_tokens": 3644093,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 28147
+        }
+       },
+       "raw": "repoproof-bench/runs/mypy/product-raw-call2.txt"
+      },
+      {
+       "call": 3,
+       "prompt_chars": 12720194,
+       "error": "Savant stream returned no content"
+      },
+      {
+       "call": 4,
+       "prompt_chars": 12720194,
+       "usage": {
+        "prompt_tokens": 3615332,
+        "completion_tokens": 22138,
+        "total_tokens": 3637470,
+        "prompt_tokens_details": {
+         "cached_tokens": 3615232
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 21047
+        }
+       },
+       "raw": "repoproof-bench/runs/mypy/product-raw-call4.txt",
+       "resume": true
+      },
+      {
+       "call": 5,
+       "prompt_chars": 12721248,
+       "usage": {
+        "prompt_tokens": 3615876,
+        "completion_tokens": 25991,
+        "total_tokens": 3641867,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 25876
+        }
+       },
+       "raw": "repoproof-bench/runs/mypy/product-raw-call5.txt",
+       "resume": true
+      }
+     ]
+    },
+    "ground_truth": {
+     "in_scope_lines": 41,
+     "out_of_scope_lines": 0,
+     "adjudication": "bench author, not independent; frozen before runs"
+    },
+    "first_enumeration_tokens": {
+     "prompt_tokens": 3614981,
+     "completion_tokens": 32440,
+     "total_tokens": 3647421,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 31446
+     }
+    },
+    "product_tokens": {
+     "prompt_tokens": 14461919,
+     "completion_tokens": 108932,
+     "input_price_per_1m_usd": 0.1,
+     "output_price_per_1m_usd": 0.5,
+     "estimated_cost_usd": 1.5007
+    },
+    "corpus_estimated_tokens": 3325043,
+    "notes": [
+     "PyPI sdist, not git clone",
+     "simulated approval if applied",
+     "retrieval-once BM25 is not the strongest opponent; no iterative-search-agent arm",
+     "local only"
+    ],
+    "file": "mypy.json",
+    "site_count": 40
+   },
+   {
+    "repo": "NetworkX 3.7 (PyPI sdist)",
+    "change": "number_of_nodes -> node_count: ONLY the Graph.number_of_nodes METHOD (inherited by DiGraph/MultiGraph/MultiDiGraph): its definition, method calls on graph instances (e.g. G.number_of_nodes(), self.number_of_nodes()), and doc/comment references to the method. The module-level function networkx.number_of_nodes(G) / nx.number_of_nodes must NOT change, although its internal call to the method must. Same-name parameters, local variables, and prose/tuple descriptions must NOT change. Historical changelog entries must NOT change.",
+    "corpus_files": 592,
+    "prompt_tokens": 9507753,
+    "verified_sites": 103,
+    "hidden_from_grep": 15,
+    "baselines": {
+     "repoproof_enumeration_only": {
+      "arm": "repoproof-enumeration-only",
+      "proposed": 97,
+      "citation_verified": 96,
+      "rejected": 1,
+      "hidden_from_call_grep": 12,
+      "score": {
+       "predicted_lines": 93,
+       "tp": 93,
+       "fp": 0,
+       "fn": 23,
+       "recall": 0.801724,
+       "precision": 1.0,
+       "f1": 0.889952,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [
+        [
+         "networkx/algorithms/centrality/current_flow_betweenness.py",
+         347
+        ],
+        [
+         "networkx/algorithms/centrality/group.py",
+         507
+        ],
+        [
+         "networkx/algorithms/centrality/group.py",
+         508
+        ],
+        [
+         "networkx/algorithms/distance_measures.py",
+         1037
+        ],
+        [
+         "networkx/algorithms/tests/test_chordal.py",
+         163
+        ],
+        [
+         "networkx/algorithms/tests/test_planarity.py",
+         576
+        ],
+        [
+         "networkx/algorithms/tree/mst.py",
+         974
+        ],
+        [
+         "networkx/classes/graph.py",
+         555
+        ],
+        [
+         "networkx/generators/classic.py",
+         113
+        ],
+        [
+         "networkx/generators/classic.py",
+         531
+        ],
+        [
+         "networkx/generators/classic.py",
+         598
+        ],
+        [
+         "networkx/generators/classic.py",
+         603
+        ],
+        [
+         "networkx/generators/community.py",
+         493
+        ],
+        [
+         "networkx/generators/line.py",
+         271
+        ],
+        [
+         "networkx/generators/line.py",
+         273
+        ],
+        [
+         "networkx/generators/line.py",
+         279
+        ],
+        [
+         "networkx/generators/random_graphs.py",
+         1479
+        ],
+        [
+         "networkx/generators/tests/test_community.py",
+         149
+        ],
+        [
+         "networkx/generators/tests/test_community.py",
+         170
+        ],
+        [
+         "networkx/generators/tests/test_community.py",
+         172
+        ],
+        [
+         "networkx/generators/tests/test_community.py",
+         173
+        ],
+        [
+         "networkx/generators/tests/test_expanders.py",
+         11
+        ],
+        [
+         "networkx/readwrite/json_graph/tree.py",
+         58
+        ]
+       ],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+       "venv": "repoproof-bench/venvs/networkx",
+       "passed": 1433,
+       "skipped": 3,
+       "failed": 0,
+       "errors": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 1436,
+       "exit_code": 0,
+       "log": "repoproof-bench/runs/networkx/tests-enumeration-only.log",
+       "tail": [
+        "........................................................................ [ 50%]",
+        "........................................................................ [ 55%]",
+        "........................................................................ [ 60%]",
+        "........................................................................ [ 65%]",
+        "........................................................................ [ 70%]",
+        "........................................................................ [ 75%]",
+        "..............s......................................................... [ 80%]",
+        "......................................s................................. [ 85%]",
+        "........................................................................ [ 90%]",
+        "........................................................................ [ 95%]",
+        "...........................................................s........     [100%]",
+        "1433 passed, 3 skipped"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 2374166,
+       "completion_tokens": 61881,
+       "total_tokens": 2436047,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 58930
+       }
+      },
+      "passes": 1,
+      "status_tiers": [
+       "enumerated",
+       "citation-verified"
+      ],
+      "failures": [
+       "1 rejected citation(s)"
+      ],
+      "note": "first enumeration pass of product run; diagnostic apply for tests",
+      "apply_diagnostic": {
+       "applied_sites": 96,
+       "failed": [],
+       "changed_files": [
+        "networkx/algorithms/approximation/density.py",
+        "networkx/algorithms/approximation/distance_measures.py",
+        "networkx/algorithms/approximation/tests/test_density.py",
+        "networkx/algorithms/approximation/tests/test_maxcut.py",
+        "networkx/algorithms/approximation/traveling_salesman.py",
+        "networkx/algorithms/bipartite/tests/test_generators.py",
+        "networkx/algorithms/centrality/current_flow_betweenness.py",
+        "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+        "networkx/algorithms/centrality/eigenvector.py",
+        "networkx/algorithms/centrality/flow_matrix.py",
+        "networkx/algorithms/centrality/katz.py",
+        "networkx/algorithms/chordal.py",
+        "networkx/algorithms/community/modularity_max.py",
+        "networkx/algorithms/community/tests/test_quality.py",
+        "networkx/algorithms/connectivity/edge_augmentation.py",
+        "networkx/algorithms/connectivity/edge_kcomponents.py",
+        "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+        "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+        "networkx/algorithms/isomorphism/vf2pp.py",
+        "networkx/algorithms/link_analysis/hits_alg.py",
+        "networkx/algorithms/link_analysis/pagerank_alg.py",
+        "networkx/algorithms/non_randomness.py",
+        "networkx/algorithms/similarity.py",
+        "networkx/algorithms/sparsifiers.py",
+        "networkx/algorithms/tests/test_chordal.py",
+        "networkx/algorithms/tests/test_cycles.py",
+        "networkx/algorithms/tree/distance_measures.py",
+        "networkx/algorithms/tree/mst.py",
+        "networkx/classes/digraph.py",
+        "networkx/classes/function.py",
+        "networkx/classes/graph.py",
+        "networkx/classes/tests/test_function.py",
+        "networkx/classes/tests/test_graph.py",
+        "networkx/generators/mycielski.py",
+        "networkx/generators/sudoku.py",
+        "networkx/generators/tests/test_atlas.py",
+        "networkx/generators/tests/test_lattice.py",
+        "networkx/generators/tests/test_random_clustered.py",
+        "networkx/generators/tests/test_random_graphs.py",
+        "networkx/generators/tests/test_sudoku.py",
+        "networkx/generators/tests/test_time_series.py",
+        "networkx/relabel.py",
+        "networkx/utils/backends.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/networkx/copy-enumeration-only"
+      }
+     },
+     "call_grep": {
+      "arm": "call-grep",
+      "proposed": 162,
+      "citation_verified": null,
+      "rejected": null,
+      "hidden_from_call_grep": null,
+      "score": {
+       "predicted_lines": 159,
+       "tp": 112,
+       "fp": 47,
+       "fn": 4,
+       "recall": 0.965517,
+       "precision": 0.704403,
+       "f1": 0.814545,
+       "lookalike_out_of_scope_lines_touched": 47,
+       "missed": [
+        [
+         "networkx/classes/function.py",
+         93
+        ],
+        [
+         "networkx/classes/graph.py",
+         496
+        ],
+        [
+         "networkx/classes/graph.py",
+         848
+        ],
+        [
+         "networkx/classes/graph.py",
+         879
+        ]
+       ],
+       "false_positive_lines": [
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         48
+        ],
+        [
+         "networkx/algorithms/isomorphism/tree_isomorphism.py",
+         44
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         51
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         53
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         61
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         63
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         65
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         67
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         70
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         169
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         170
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         172
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         174
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         175
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         177
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         252
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         254
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         261
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         263
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         265
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         267
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         328
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         330
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         337
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         339
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         341
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         343
+        ],
+        [
+         "networkx/classes/tests/historical_tests.py",
+         423
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         104
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         110
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         116
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         157
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         165
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         189
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         260
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         266
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         322
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         324
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         333
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         339
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         346
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         368
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         374
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         420
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         503
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         509
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         559
+        ]
+       ]
+      },
+      "tests": {
+       "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+       "venv": "repoproof-bench/venvs/networkx",
+       "passed": 1306,
+       "failed": 51,
+       "errors": 76,
+       "skipped": 3,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 1436,
+       "exit_code": 1,
+       "log": "repoproof-bench/runs/networkx/tests-call-grep.log",
+       "tail": [
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_copy",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_directed",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_undirected",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_neighbors",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_iterators",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_null_subgraph",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_empty_subgraph",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_complete_subgraph",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph_nbunch",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_node_tuple_issue",
+        "51 failed, 1306 passed, 3 skipped, 76 errors"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0
+      },
+      "passes": 0,
+      "failures": [],
+      "apply": {
+       "applied_occurrences": 162,
+       "changed_files": [
+        "networkx/algorithms/approximation/density.py",
+        "networkx/algorithms/approximation/distance_measures.py",
+        "networkx/algorithms/approximation/tests/test_density.py",
+        "networkx/algorithms/approximation/tests/test_maxcut.py",
+        "networkx/algorithms/approximation/traveling_salesman.py",
+        "networkx/algorithms/bipartite/tests/test_generators.py",
+        "networkx/algorithms/centrality/current_flow_betweenness.py",
+        "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+        "networkx/algorithms/centrality/eigenvector.py",
+        "networkx/algorithms/centrality/flow_matrix.py",
+        "networkx/algorithms/centrality/group.py",
+        "networkx/algorithms/centrality/katz.py",
+        "networkx/algorithms/chordal.py",
+        "networkx/algorithms/community/modularity_max.py",
+        "networkx/algorithms/community/tests/test_quality.py",
+        "networkx/algorithms/connectivity/edge_augmentation.py",
+        "networkx/algorithms/connectivity/edge_kcomponents.py",
+        "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+        "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+        "networkx/algorithms/distance_measures.py",
+        "networkx/algorithms/isomorphism/tree_isomorphism.py",
+        "networkx/algorithms/isomorphism/vf2pp.py",
+        "networkx/algorithms/link_analysis/hits_alg.py",
+        "networkx/algorithms/link_analysis/pagerank_alg.py",
+        "networkx/algorithms/non_randomness.py",
+        "networkx/algorithms/operators/tests/test_product.py",
+        "networkx/algorithms/similarity.py",
+        "networkx/algorithms/sparsifiers.py",
+        "networkx/algorithms/tests/test_chordal.py",
+        "networkx/algorithms/tests/test_cycles.py",
+        "networkx/algorithms/tests/test_planarity.py",
+        "networkx/algorithms/tree/distance_measures.py",
+        "networkx/algorithms/tree/mst.py",
+        "networkx/classes/digraph.py",
+        "networkx/classes/function.py",
+        "networkx/classes/graph.py",
+        "networkx/classes/tests/historical_tests.py",
+        "networkx/classes/tests/test_function.py",
+        "networkx/classes/tests/test_graph.py",
+        "networkx/generators/classic.py",
+        "networkx/generators/community.py",
+        "networkx/generators/line.py",
+        "networkx/generators/mycielski.py",
+        "networkx/generators/random_graphs.py",
+        "networkx/generators/sudoku.py",
+        "networkx/generators/tests/test_atlas.py",
+        "networkx/generators/tests/test_classic.py",
+        "networkx/generators/tests/test_community.py",
+        "networkx/generators/tests/test_expanders.py",
+        "networkx/generators/tests/test_lattice.py",
+        "networkx/generators/tests/test_random_clustered.py",
+        "networkx/generators/tests/test_random_graphs.py",
+        "networkx/generators/tests/test_sudoku.py",
+        "networkx/generators/tests/test_time_series.py",
+        "networkx/readwrite/json_graph/tree.py",
+        "networkx/relabel.py",
+        "networkx/utils/backends.py"
+       ],
+       "copy": "repoproof-bench/runs/networkx/copy-call-grep"
+      }
+     },
+     "word_grep": {
+      "arm": "word-grep",
+      "proposed": 187,
+      "citation_verified": null,
+      "rejected": null,
+      "hidden_from_call_grep": null,
+      "score": {
+       "predicted_lines": 181,
+       "tp": 116,
+       "fp": 65,
+       "fn": 0,
+       "recall": 1.0,
+       "precision": 0.640884,
+       "f1": 0.781145,
+       "lookalike_out_of_scope_lines_touched": 65,
+       "missed": [],
+       "false_positive_lines": [
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         48
+        ],
+        [
+         "networkx/algorithms/centrality/katz.py",
+         130
+        ],
+        [
+         "networkx/algorithms/centrality/voterank_alg.py",
+         9
+        ],
+        [
+         "networkx/algorithms/centrality/voterank_alg.py",
+         22
+        ],
+        [
+         "networkx/algorithms/centrality/voterank_alg.py",
+         60
+        ],
+        [
+         "networkx/algorithms/centrality/voterank_alg.py",
+         61
+        ],
+        [
+         "networkx/algorithms/centrality/voterank_alg.py",
+         72
+        ],
+        [
+         "networkx/algorithms/isomorphism/tree_isomorphism.py",
+         44
+        ],
+        [
+         "networkx/algorithms/matching.py",
+         361
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         51
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         53
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         61
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         63
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         65
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         67
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         70
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         169
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         170
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         172
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         174
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         175
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         177
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         252
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         254
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         261
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         263
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         265
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         267
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         328
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         330
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         337
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         339
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         341
+        ],
+        [
+         "networkx/algorithms/operators/tests/test_product.py",
+         343
+        ],
+        [
+         "networkx/classes/function.py",
+         15
+        ],
+        [
+         "networkx/classes/function.py",
+         90
+        ],
+        [
+         "networkx/classes/function.py",
+         131
+        ],
+        [
+         "networkx/classes/tests/historical_tests.py",
+         423
+        ],
+        [
+         "networkx/generators/tests/test_atlas.py",
+         56
+        ],
+        [
+         "networkx/generators/tests/test_atlas.py",
+         68
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         104
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         110
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         116
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         157
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         165
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         189
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         260
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         266
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         322
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         324
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         333
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         339
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         346
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         368
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         374
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         420
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         503
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         509
+        ],
+        [
+         "networkx/generators/tests/test_classic.py",
+         559
+        ],
+        [
+         "networkx/generators/tests/test_lattice.py",
+         113
+        ],
+        [
+         "networkx/generators/trees.py",
+         609
+        ],
+        [
+         "networkx/generators/trees.py",
+         622
+        ],
+        [
+         "networkx/generators/trees.py",
+         624
+        ],
+        [
+         "networkx/utils/random_sequence.py",
+         55
+        ],
+        [
+         "networkx/utils/random_sequence.py",
+         58
+        ]
+       ]
+      },
+      "tests": {
+       "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+       "venv": "repoproof-bench/venvs/networkx",
+       "passed": 1433,
+       "skipped": 3,
+       "failed": 0,
+       "errors": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 1436,
+       "exit_code": 0,
+       "log": "repoproof-bench/runs/networkx/tests-word-grep.log",
+       "tail": [
+        "........................................................................ [ 50%]",
+        "........................................................................ [ 55%]",
+        "........................................................................ [ 60%]",
+        "........................................................................ [ 65%]",
+        "........................................................................ [ 70%]",
+        "........................................................................ [ 75%]",
+        "..............s......................................................... [ 80%]",
+        "......................................s................................. [ 85%]",
+        "........................................................................ [ 90%]",
+        "........................................................................ [ 95%]",
+        "...........................................................s........     [100%]",
+        "1433 passed, 3 skipped"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0
+      },
+      "passes": 0,
+      "failures": [],
+      "apply": {
+       "applied_occurrences": 187,
+       "changed_files": [
+        "networkx/algorithms/approximation/density.py",
+        "networkx/algorithms/approximation/distance_measures.py",
+        "networkx/algorithms/approximation/tests/test_density.py",
+        "networkx/algorithms/approximation/tests/test_maxcut.py",
+        "networkx/algorithms/approximation/traveling_salesman.py",
+        "networkx/algorithms/bipartite/tests/test_generators.py",
+        "networkx/algorithms/centrality/current_flow_betweenness.py",
+        "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+        "networkx/algorithms/centrality/eigenvector.py",
+        "networkx/algorithms/centrality/flow_matrix.py",
+        "networkx/algorithms/centrality/group.py",
+        "networkx/algorithms/centrality/katz.py",
+        "networkx/algorithms/centrality/voterank_alg.py",
+        "networkx/algorithms/chordal.py",
+        "networkx/algorithms/community/modularity_max.py",
+        "networkx/algorithms/community/tests/test_quality.py",
+        "networkx/algorithms/connectivity/edge_augmentation.py",
+        "networkx/algorithms/connectivity/edge_kcomponents.py",
+        "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+        "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+        "networkx/algorithms/distance_measures.py",
+        "networkx/algorithms/isomorphism/tree_isomorphism.py",
+        "networkx/algorithms/isomorphism/vf2pp.py",
+        "networkx/algorithms/link_analysis/hits_alg.py",
+        "networkx/algorithms/link_analysis/pagerank_alg.py",
+        "networkx/algorithms/matching.py",
+        "networkx/algorithms/non_randomness.py",
+        "networkx/algorithms/operators/tests/test_product.py",
+        "networkx/algorithms/similarity.py",
+        "networkx/algorithms/sparsifiers.py",
+        "networkx/algorithms/tests/test_chordal.py",
+        "networkx/algorithms/tests/test_cycles.py",
+        "networkx/algorithms/tests/test_planarity.py",
+        "networkx/algorithms/tree/distance_measures.py",
+        "networkx/algorithms/tree/mst.py",
+        "networkx/classes/digraph.py",
+        "networkx/classes/function.py",
+        "networkx/classes/graph.py",
+        "networkx/classes/tests/historical_tests.py",
+        "networkx/classes/tests/test_function.py",
+        "networkx/classes/tests/test_graph.py",
+        "networkx/generators/classic.py",
+        "networkx/generators/community.py",
+        "networkx/generators/line.py",
+        "networkx/generators/mycielski.py",
+        "networkx/generators/random_graphs.py",
+        "networkx/generators/sudoku.py",
+        "networkx/generators/tests/test_atlas.py",
+        "networkx/generators/tests/test_classic.py",
+        "networkx/generators/tests/test_community.py",
+        "networkx/generators/tests/test_expanders.py",
+        "networkx/generators/tests/test_lattice.py",
+        "networkx/generators/tests/test_random_clustered.py",
+        "networkx/generators/tests/test_random_graphs.py",
+        "networkx/generators/tests/test_sudoku.py",
+        "networkx/generators/tests/test_time_series.py",
+        "networkx/generators/trees.py",
+        "networkx/readwrite/json_graph/tree.py",
+        "networkx/relabel.py",
+        "networkx/utils/backends.py",
+        "networkx/utils/random_sequence.py"
+       ],
+       "copy": "repoproof-bench/runs/networkx/copy-word-grep"
+      }
+     },
+     "bm25_96k": {
+      "arm": "bm25-96k",
+      "proposed": 13,
+      "citation_verified": 13,
+      "rejected": 0,
+      "hidden_from_call_grep": 6,
+      "score": {
+       "predicted_lines": 13,
+       "tp": 13,
+       "fp": 0,
+       "fn": 103,
+       "recall": 0.112069,
+       "precision": 1.0,
+       "f1": 0.20155,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [
+        [
+         "networkx/algorithms/approximation/density.py",
+         141
+        ],
+        [
+         "networkx/algorithms/approximation/tests/test_density.py",
+         33
+        ],
+        [
+         "networkx/algorithms/approximation/tests/test_maxcut.py",
+         22
+        ],
+        [
+         "networkx/algorithms/approximation/tests/test_maxcut.py",
+         44
+        ],
+        [
+         "networkx/algorithms/approximation/traveling_salesman.py",
+         484
+        ],
+        [
+         "networkx/algorithms/approximation/traveling_salesman.py",
+         1031
+        ],
+        [
+         "networkx/algorithms/approximation/traveling_salesman.py",
+         1221
+        ],
+        [
+         "networkx/algorithms/approximation/traveling_salesman.py",
+         1242
+        ],
+        [
+         "networkx/algorithms/approximation/traveling_salesman.py",
+         1456
+        ],
+        [
+         "networkx/algorithms/approximation/traveling_salesman.py",
+         1477
+        ],
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         120
+        ],
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         123
+        ],
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         171
+        ],
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         174
+        ],
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         227
+        ],
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         230
+        ],
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         291
+        ],
+        [
+         "networkx/algorithms/bipartite/tests/test_generators.py",
+         294
+        ],
+        [
+         "networkx/algorithms/centrality/current_flow_betweenness.py",
+         115
+        ],
+        [
+         "networkx/algorithms/centrality/current_flow_betweenness.py",
+         246
+        ],
+        [
+         "networkx/algorithms/centrality/current_flow_betweenness.py",
+         347
+        ],
+        [
+         "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+         98
+        ],
+        [
+         "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+         204
+        ],
+        [
+         "networkx/algorithms/centrality/eigenvector.py",
+         122
+        ],
+        [
+         "networkx/algorithms/centrality/eigenvector.py",
+         175
+        ],
+        [
+         "networkx/algorithms/centrality/flow_matrix.py",
+         16
+        ],
+        [
+         "networkx/algorithms/centrality/group.py",
+         507
+        ],
+        [
+         "networkx/algorithms/centrality/group.py",
+         508
+        ],
+        [
+         "networkx/algorithms/centrality/katz.py",
+         152
+        ],
+        [
+         "networkx/algorithms/chordal.py",
+         219
+        ],
+        [
+         "networkx/algorithms/chordal.py",
+         291
+        ],
+        [
+         "networkx/algorithms/community/modularity_max.py",
+         280
+        ],
+        [
+         "networkx/algorithms/community/modularity_max.py",
+         314
+        ],
+        [
+         "networkx/algorithms/community/modularity_max.py",
+         317
+        ],
+        [
+         "networkx/algorithms/community/modularity_max.py",
+         324
+        ],
+        [
+         "networkx/algorithms/community/tests/test_quality.py",
+         68
+        ],
+        [
+         "networkx/algorithms/connectivity/edge_augmentation.py",
+         58
+        ],
+        [
+         "networkx/algorithms/connectivity/edge_augmentation.py",
+         246
+        ],
+        [
+         "networkx/algorithms/connectivity/edge_augmentation.py",
+         483
+        ],
+        [
+         "networkx/algorithms/connectivity/edge_kcomponents.py",
+         368
+        ],
+        [
+         "networkx/algorithms/connectivity/edge_kcomponents.py",
+         569
+        ],
+        [
+         "networkx/algorithms/connectivity/edge_kcomponents.py",
+         579
+        ],
+        [
+         "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+         307
+        ],
+        [
+         "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+         418
+        ],
+        [
+         "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+         427
+        ],
+        [
+         "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+         454
+        ],
+        [
+         "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+         179
+        ],
+        [
+         "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+         185
+        ],
+        [
+         "networkx/algorithms/distance_measures.py",
+         1037
+        ],
+        [
+         "networkx/algorithms/isomorphism/vf2pp.py",
+         549
+        ],
+        [
+         "networkx/algorithms/link_analysis/hits_alg.py",
+         179
+        ],
+        [
+         "networkx/algorithms/link_analysis/pagerank_alg.py",
+         138
+        ],
+        [
+         "networkx/algorithms/non_randomness.py",
+         137
+        ],
+        [
+         "networkx/algorithms/similarity.py",
+         1581
+        ],
+        [
+         "networkx/algorithms/similarity.py",
+         1726
+        ],
+        [
+         "networkx/algorithms/similarity.py",
+         1893
+        ],
+        [
+         "networkx/algorithms/similarity.py",
+         2060
+        ],
+        [
+         "networkx/algorithms/sparsifiers.py",
+         83
+        ],
+        [
+         "networkx/algorithms/sparsifiers.py",
+         84
+        ],
+        [
+         "networkx/algorithms/tests/test_chordal.py",
+         158
+        ],
+        [
+         "networkx/algorithms/tests/test_chordal.py",
+         163
+        ],
+        [
+         "networkx/algorithms/tests/test_cycles.py",
+         888
+        ],
+        [
+         "networkx/algorithms/tests/test_planarity.py",
+         576
+        ],
+        [
+         "networkx/algorithms/tree/distance_measures.py",
+         205
+        ],
+        [
+         "networkx/algorithms/tree/mst.py",
+         925
+        ],
+        [
+         "networkx/algorithms/tree/mst.py",
+         974
+        ],
+        [
+         "networkx/classes/function.py",
+         93
+        ],
+        [
+         "networkx/classes/function.py",
+         95
+        ],
+        [
+         "networkx/classes/tests/test_function.py",
+         72
+        ],
+        [
+         "networkx/classes/tests/test_function.py",
+         73
+        ],
+        [
+         "networkx/classes/tests/test_graph.py",
+         35
+        ],
+        [
+         "networkx/generators/classic.py",
+         113
+        ],
+        [
+         "networkx/generators/classic.py",
+         531
+        ],
+        [
+         "networkx/generators/classic.py",
+         598
+        ],
+        [
+         "networkx/generators/classic.py",
+         603
+        ],
+        [
+         "networkx/generators/community.py",
+         493
+        ],
+        [
+         "networkx/generators/mycielski.py",
+         60
+        ],
+        [
+         "networkx/generators/random_graphs.py",
+         1479
+        ],
+        [
+         "networkx/generators/sudoku.py",
+         71
+        ],
+        [
+         "networkx/generators/sudoku.py",
+         78
+        ],
+        [
+         "networkx/generators/tests/test_atlas.py",
+         37
+        ],
+        [
+         "networkx/generators/tests/test_atlas.py",
+         41
+        ],
+        [
+         "networkx/generators/tests/test_community.py",
+         149
+        ],
+        [
+         "networkx/generators/tests/test_community.py",
+         170
+        ],
+        [
+         "networkx/generators/tests/test_community.py",
+         172
+        ],
+        [
+         "networkx/generators/tests/test_community.py",
+         173
+        ],
+        [
+         "networkx/generators/tests/test_expanders.py",
+         11
+        ],
+        [
+         "networkx/generators/tests/test_lattice.py",
+         76
+        ],
+        [
+         "networkx/generators/tests/test_lattice.py",
+         147
+        ],
+        [
+         "networkx/generators/tests/test_random_clustered.py",
+         12
+        ],
+        [
+         "networkx/generators/tests/test_random_clustered.py",
+         17
+        ],
+        [
+         "networkx/generators/tests/test_random_graphs.py",
+         516
+        ],
+        [
+         "networkx/generators/tests/test_random_graphs.py",
+         527
+        ],
+        [
+         "networkx/generators/tests/test_random_graphs.py",
+         539
+        ],
+        [
+         "networkx/generators/tests/test_random_graphs.py",
+         550
+        ],
+        [
+         "networkx/generators/tests/test_sudoku.py",
+         22
+        ],
+        [
+         "networkx/generators/tests/test_time_series.py",
+         15
+        ],
+        [
+         "networkx/generators/tests/test_time_series.py",
+         30
+        ],
+        [
+         "networkx/generators/tests/test_time_series.py",
+         41
+        ],
+        [
+         "networkx/generators/tests/test_time_series.py",
+         52
+        ],
+        [
+         "networkx/generators/tests/test_time_series.py",
+         63
+        ],
+        [
+         "networkx/relabel.py",
+         269
+        ],
+        [
+         "networkx/utils/backends.py",
+         1834
+        ]
+       ],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+       "venv": "repoproof-bench/venvs/networkx",
+       "passed": 1338,
+       "failed": 19,
+       "errors": 76,
+       "skipped": 3,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 1436,
+       "exit_code": 1,
+       "log": "repoproof-bench/runs/networkx/tests-bm25.log",
+       "tail": [
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_copy",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_directed",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_undirected",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_neighbors",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_iterators",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_null_subgraph",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_empty_subgraph",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_complete_subgraph",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph_nbunch",
+        "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_node_tuple_issue",
+        "19 failed, 1338 passed, 3 skipped, 76 errors"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 107881,
+       "completion_tokens": 10065,
+       "total_tokens": 117946,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 9600
+       }
+      },
+      "passes": 1,
+      "failures": [],
+      "note": "retrieval-once BM25, enumeration only, no critique; diagnostic apply for tests",
+      "ground_truth_lines_in_context_posthoc_diagnostic": 13,
+      "bm25_weakness": "Frozen query=old name+full scope text dilutes rare symbol with many common scope terms; retrieval coverage low. Not a strong retrieval opponent.",
+      "apply_diagnostic": {
+       "applied_sites": 13,
+       "failed": [],
+       "changed_files": [
+        "networkx/algorithms/approximation/distance_measures.py",
+        "networkx/algorithms/community/modularity_max.py",
+        "networkx/classes/digraph.py",
+        "networkx/classes/graph.py",
+        "networkx/generators/line.py",
+        "networkx/readwrite/json_graph/tree.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/networkx/copy-bm25"
+      }
+     }
+    },
+    "tests": {
+     "base": {
+      "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+      "venv": "repoproof-bench/venvs/networkx",
+      "passed": 1433,
+      "skipped": 3,
+      "failed": 0,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 1436,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/networkx/tests-base.log",
+      "tail": [
+       "........................................................................ [ 50%]",
+       "........................................................................ [ 55%]",
+       "........................................................................ [ 60%]",
+       "........................................................................ [ 65%]",
+       "........................................................................ [ 70%]",
+       "........................................................................ [ 75%]",
+       "..............s......................................................... [ 80%]",
+       "......................................s................................. [ 85%]",
+       "........................................................................ [ 90%]",
+       "........................................................................ [ 95%]",
+       "...........................................................s........     [100%]",
+       "1433 passed, 3 skipped"
+      ]
+     },
+     "repoproof_product": {
+      "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+      "venv": "repoproof-bench/venvs/networkx",
+      "passed": 1420,
+      "failed": 13,
+      "skipped": 3,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 1436,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/networkx/tests-product-diagnostic.log",
+      "tail": [
+       "FAILED networkx/classes/tests/test_multidigraph.py::TestMultiDiGraph::test_order",
+       "FAILED networkx/classes/tests/test_multidigraph.py::TestMultiDiGraphSubclass::test_order",
+       "FAILED networkx/classes/tests/test_multigraph.py::TestMultiGraph::test_order",
+       "FAILED networkx/classes/tests/test_multigraph.py::TestMultiGraphSubclass::test_order",
+       "FAILED networkx/classes/tests/test_special.py::TestSpecialGraph::test_order",
+       "FAILED networkx/classes/tests/test_special.py::TestThinGraph::test_order - At...",
+       "FAILED networkx/classes/tests/test_special.py::TestSpecialDiGraph::test_order",
+       "FAILED networkx/classes/tests/test_special.py::TestThinDiGraph::test_order - ...",
+       "FAILED networkx/classes/tests/test_special.py::TestSpecialMultiGraph::test_order",
+       "FAILED networkx/classes/tests/test_special.py::TestSpecialMultiDiGraph::test_order",
+       "FAILED networkx/generators/tests/test_atlas.py::TestAtlasGraphG::test_sizes",
+       "13 failed, 1420 passed, 3 skipped"
+      ]
+     },
+     "repoproof_enumeration_only": {
+      "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+      "venv": "repoproof-bench/venvs/networkx",
+      "passed": 1433,
+      "skipped": 3,
+      "failed": 0,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 1436,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/networkx/tests-enumeration-only.log",
+      "tail": [
+       "........................................................................ [ 50%]",
+       "........................................................................ [ 55%]",
+       "........................................................................ [ 60%]",
+       "........................................................................ [ 65%]",
+       "........................................................................ [ 70%]",
+       "........................................................................ [ 75%]",
+       "..............s......................................................... [ 80%]",
+       "......................................s................................. [ 85%]",
+       "........................................................................ [ 90%]",
+       "........................................................................ [ 95%]",
+       "...........................................................s........     [100%]",
+       "1433 passed, 3 skipped"
+      ]
+     },
+     "call_grep": {
+      "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+      "venv": "repoproof-bench/venvs/networkx",
+      "passed": 1306,
+      "failed": 51,
+      "errors": 76,
+      "skipped": 3,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 1436,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/networkx/tests-call-grep.log",
+      "tail": [
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_copy",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_directed",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_undirected",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_neighbors",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_iterators",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_null_subgraph",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_empty_subgraph",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_complete_subgraph",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph_nbunch",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_node_tuple_issue",
+       "51 failed, 1306 passed, 3 skipped, 76 errors"
+      ]
+     },
+     "word_grep": {
+      "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+      "venv": "repoproof-bench/venvs/networkx",
+      "passed": 1433,
+      "skipped": 3,
+      "failed": 0,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 1436,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/networkx/tests-word-grep.log",
+      "tail": [
+       "........................................................................ [ 50%]",
+       "........................................................................ [ 55%]",
+       "........................................................................ [ 60%]",
+       "........................................................................ [ 65%]",
+       "........................................................................ [ 70%]",
+       "........................................................................ [ 75%]",
+       "..............s......................................................... [ 80%]",
+       "......................................s................................. [ 85%]",
+       "........................................................................ [ 90%]",
+       "........................................................................ [ 95%]",
+       "...........................................................s........     [100%]",
+       "1433 passed, 3 skipped"
+      ]
+     },
+     "bm25_96k": {
+      "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+      "venv": "repoproof-bench/venvs/networkx",
+      "passed": 1338,
+      "failed": 19,
+      "errors": 76,
+      "skipped": 3,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 1436,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/networkx/tests-bm25.log",
+      "tail": [
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_copy",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_directed",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_to_undirected",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_neighbors",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_iterators",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_null_subgraph",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_empty_subgraph",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_complete_subgraph",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_subgraph_nbunch",
+       "ERROR networkx/classes/tests/test_graph_historical.py::TestGraphHistorical::test_node_tuple_issue",
+       "19 failed, 1338 passed, 3 skipped, 76 errors"
+      ]
+     }
+    },
+    "status_tiers": [
+     "enumerated",
+     "citation-verified",
+     "refused"
+    ],
+    "failures": [
+     "gates blocked: critique verdict is fail, not pass; 2 rejected citation(s); no test command supplied",
+     "2 rejected citation(s): [{'file': 'networkx/classes/tests/test_graph.py', 'line': 36, 'kind': 'call', 'old_text': '.number_of_nodes()', 'new_text': '.node_count()', 'reason': 'old_text not on cited line'}, {'file': 'networkx/generators/tests/test_time_series.py', 'line': 51, 'kind': 'call', 'old_text': '.number_of_nodes()', 'new_text': '.node_count()', 'reason': 'old_text not on cited line'}]",
+     "critique verdict fail: 20 unresolved",
+     "diagnostic tests red exit 1: ['FAILED networkx/classes/tests/test_special.py::TestSpecialMultiDiGraph::test_order', 'FAILED networkx/generators/tests/test_atlas.py::TestAtlasGraphG::test_sizes', '13 failed, 1420 passed, 3 skipped']"
+    ],
+    "product": {
+     "arm": "repoproof-product",
+     "proposed": 105,
+     "citation_verified": 103,
+     "rejected": 2,
+     "hidden_from_call_grep": 15,
+     "score": {
+      "predicted_lines": 102,
+      "tp": 102,
+      "fp": 0,
+      "fn": 14,
+      "recall": 0.87931,
+      "precision": 1.0,
+      "f1": 0.93578,
+      "lookalike_out_of_scope_lines_touched": 0,
+      "missed": [
+       [
+        "networkx/algorithms/community/modularity_max.py",
+        280
+       ],
+       [
+        "networkx/algorithms/community/tests/test_quality.py",
+        68
+       ],
+       [
+        "networkx/algorithms/similarity.py",
+        1726
+       ],
+       [
+        "networkx/algorithms/similarity.py",
+        1893
+       ],
+       [
+        "networkx/algorithms/tree/distance_measures.py",
+        205
+       ],
+       [
+        "networkx/classes/digraph.py",
+        470
+       ],
+       [
+        "networkx/classes/tests/test_graph.py",
+        35
+       ],
+       [
+        "networkx/generators/mycielski.py",
+        60
+       ],
+       [
+        "networkx/generators/tests/test_atlas.py",
+        37
+       ],
+       [
+        "networkx/generators/tests/test_atlas.py",
+        41
+       ],
+       [
+        "networkx/generators/tests/test_random_clustered.py",
+        12
+       ],
+       [
+        "networkx/generators/tests/test_random_clustered.py",
+        17
+       ],
+       [
+        "networkx/generators/tests/test_time_series.py",
+        52
+       ],
+       [
+        "networkx/utils/backends.py",
+        1834
+       ]
+      ],
+      "false_positive_lines": []
+     },
+     "tests": {
+      "command": "pytest networkx/classes/tests networkx/algorithms/tests/test_graphical.py networkx/generators/tests/test_atlas.py -q",
+      "venv": "repoproof-bench/venvs/networkx",
+      "passed": 1420,
+      "failed": 13,
+      "skipped": 3,
+      "errors": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 1436,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/networkx/tests-product-diagnostic.log",
+      "tail": [
+       "FAILED networkx/classes/tests/test_multidigraph.py::TestMultiDiGraph::test_order",
+       "FAILED networkx/classes/tests/test_multidigraph.py::TestMultiDiGraphSubclass::test_order",
+       "FAILED networkx/classes/tests/test_multigraph.py::TestMultiGraph::test_order",
+       "FAILED networkx/classes/tests/test_multigraph.py::TestMultiGraphSubclass::test_order",
+       "FAILED networkx/classes/tests/test_special.py::TestSpecialGraph::test_order",
+       "FAILED networkx/classes/tests/test_special.py::TestThinGraph::test_order - At...",
+       "FAILED networkx/classes/tests/test_special.py::TestSpecialDiGraph::test_order",
+       "FAILED networkx/classes/tests/test_special.py::TestThinDiGraph::test_order - ...",
+       "FAILED networkx/classes/tests/test_special.py::TestSpecialMultiGraph::test_order",
+       "FAILED networkx/classes/tests/test_special.py::TestSpecialMultiDiGraph::test_order",
+       "FAILED networkx/generators/tests/test_atlas.py::TestAtlasGraphG::test_sizes",
+       "13 failed, 1420 passed, 3 skipped"
+      ]
+     },
+     "tokens": {
+      "prompt_tokens": 9507753,
+      "completion_tokens": 216912,
+      "input_price_per_1m_usd": 0.1,
+      "output_price_per_1m_usd": 0.5,
+      "estimated_cost_usd": 1.0592
+     },
+     "passes": {
+      "enumeration": 2,
+      "critique": 2,
+      "reconciliation": 0,
+      "cache_hits": 0,
+      "shards": 0
+     },
+     "status_tiers": [
+      "enumerated",
+      "citation-verified",
+      "refused"
+     ],
+     "failures": [
+      "gates blocked: critique verdict is fail, not pass; 2 rejected citation(s); no test command supplied",
+      "2 rejected citation(s): [{'file': 'networkx/classes/tests/test_graph.py', 'line': 36, 'kind': 'call', 'old_text': '.number_of_nodes()', 'new_text': '.node_count()', 'reason': 'old_text not on cited line'}, {'file': 'networkx/generators/tests/test_time_series.py', 'line': 51, 'kind': 'call', 'old_text': '.number_of_nodes()', 'new_text': '.node_count()', 'reason': 'old_text not on cited line'}]",
+      "critique verdict fail: 20 unresolved",
+      "diagnostic tests red exit 1: ['FAILED networkx/classes/tests/test_special.py::TestSpecialMultiDiGraph::test_order', 'FAILED networkx/generators/tests/test_atlas.py::TestAtlasGraphG::test_sizes', '13 failed, 1420 passed, 3 skipped']"
+     ],
+     "outcome": "REFUSED by gates (product outcome); diagnostic apply below is not a product apply",
+     "critique": {
+      "verdict": "fail",
+      "rounds": [
+       {
+        "round": 1,
+        "verdict": "fail",
+        "issues": 95,
+        "summary": "The proposal misses several in-scope method calls and doc examples, including windmill_graph, its tests, and four classic-generator doctests. It also changes a prose print label that is outside the stated scope. Deterministic residual check: 86 uncovered exact-term lines."
+       },
+       {
+        "round": 2,
+        "verdict": "fail",
+        "issues": 20,
+        "summary": "The rename set is incomplete: several in-scope graph-method calls are missing, and two proposed patches were off by one line and got rejected. The definition, function.py wiring, and the remaining proposed call/doc edits look correct. Deterministic residual check: 14 uncovered exact-term lines."
+       }
+      ],
+      "unresolved": [
+       {
+        "type": "missed",
+        "file": "networkx/generators/mycielski.py",
+        "line": 60,
+        "detail": "mycielskian calls M.number_of_nodes() but no site is proposed"
+       },
+       {
+        "type": "missed",
+        "file": "networkx/algorithms/community/tests/test_quality.py",
+        "line": 68,
+        "detail": "G.number_of_nodes() in test_modularity is not proposed"
+       },
+       {
+        "type": "missed",
+        "file": "networkx/classes/tests/test_graph.py",
+        "line": 35,
+        "detail": "G.number_of_nodes() is at line 35; the proposal cited line 36 and was rejected"
+       },
+       {
+        "type": "missed",
+        "file": "networkx/generators/tests/test_time_series.py",
+        "line": 52,
+        "detail": "actual_graph.number_of_nodes() is at line 52; the proposal cited line 51 and was rejected"
+       },
+       {
+        "type": "missed",
+        "file": "networkx/algorithms/similarity.py",
+        "line": 1726,
+        "detail": "panther_similarity computes num_nodes = G.number_of_nodes(), which is not proposed"
+       },
+       {
+        "type": "missed",
+        "file": "networkx/algorithms/similarity.py",
+        "line": 1893,
+        "detail": "panther_vector_similarity computes num_nodes = G.number_of_nodes(), which is not proposed"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/algorithms/community/modularity_max.py",
+        "line": 280,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/algorithms/community/tests/test_quality.py",
+        "line": 68,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/algorithms/similarity.py",
+        "line": 1726,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/algorithms/similarity.py",
+        "line": 1893,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/algorithms/tree/distance_measures.py",
+        "line": 205,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/classes/digraph.py",
+        "line": 470,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/classes/tests/test_graph.py",
+        "line": 35,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/generators/mycielski.py",
+        "line": 60,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/generators/tests/test_atlas.py",
+        "line": 37,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/generators/tests/test_atlas.py",
+        "line": 41,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/generators/tests/test_random_clustered.py",
+        "line": 12,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/generators/tests/test_random_clustered.py",
+        "line": 17,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/generators/tests/test_time_series.py",
+        "line": 52,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "networkx/utils/backends.py",
+        "line": 1834,
+        "detail": "exact 'number_of_nodes' line is neither a site nor an explicit exclusion"
+       }
+      ]
+     },
+     "gates": {
+      "status": "blocked",
+      "reasons": [
+       "critique verdict is fail, not pass",
+       "2 rejected citation(s)",
+       "no test command supplied"
+      ],
+      "can_apply": false,
+      "can_commit": false,
+      "can_pr": false,
+      "audit": false,
+      "overrides": {
+       "allow_unresolved": false,
+       "allow_rejected": false,
+       "allow_unvalidated": false
+      }
+     },
+     "apply": {
+      "diagnostic_only": {
+       "applied_sites": 103,
+       "failed": [],
+       "changed_files": [
+        "networkx/algorithms/approximation/density.py",
+        "networkx/algorithms/approximation/distance_measures.py",
+        "networkx/algorithms/approximation/tests/test_density.py",
+        "networkx/algorithms/approximation/tests/test_maxcut.py",
+        "networkx/algorithms/approximation/traveling_salesman.py",
+        "networkx/algorithms/bipartite/tests/test_generators.py",
+        "networkx/algorithms/centrality/current_flow_betweenness.py",
+        "networkx/algorithms/centrality/current_flow_betweenness_subset.py",
+        "networkx/algorithms/centrality/eigenvector.py",
+        "networkx/algorithms/centrality/flow_matrix.py",
+        "networkx/algorithms/centrality/group.py",
+        "networkx/algorithms/centrality/katz.py",
+        "networkx/algorithms/chordal.py",
+        "networkx/algorithms/community/modularity_max.py",
+        "networkx/algorithms/connectivity/edge_augmentation.py",
+        "networkx/algorithms/connectivity/edge_kcomponents.py",
+        "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+        "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+        "networkx/algorithms/distance_measures.py",
+        "networkx/algorithms/isomorphism/vf2pp.py",
+        "networkx/algorithms/link_analysis/hits_alg.py",
+        "networkx/algorithms/link_analysis/pagerank_alg.py",
+        "networkx/algorithms/non_randomness.py",
+        "networkx/algorithms/similarity.py",
+        "networkx/algorithms/sparsifiers.py",
+        "networkx/algorithms/tests/test_chordal.py",
+        "networkx/algorithms/tests/test_cycles.py",
+        "networkx/algorithms/tests/test_planarity.py",
+        "networkx/algorithms/tree/mst.py",
+        "networkx/classes/function.py",
+        "networkx/classes/graph.py",
+        "networkx/classes/tests/test_function.py",
+        "networkx/generators/classic.py",
+        "networkx/generators/community.py",
+        "networkx/generators/line.py",
+        "networkx/generators/random_graphs.py",
+        "networkx/generators/sudoku.py",
+        "networkx/generators/tests/test_community.py",
+        "networkx/generators/tests/test_expanders.py",
+        "networkx/generators/tests/test_lattice.py",
+        "networkx/generators/tests/test_random_graphs.py",
+        "networkx/generators/tests/test_sudoku.py",
+        "networkx/generators/tests/test_time_series.py",
+        "networkx/readwrite/json_graph/tree.py",
+        "networkx/relabel.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/networkx/copy-product-diagnostic"
+      }
+     },
+     "model_calls": [
+      {
+       "call": 1,
+       "prompt_chars": 7774866,
+       "usage": {
+        "prompt_tokens": 9507753,
+        "completion_tokens": 216912,
+        "total_tokens": 2436047,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 58930
+        }
+       },
+       "raw": "repoproof-bench/runs/networkx/product-raw-call1.txt"
+      },
+      {
+       "call": 2,
+       "prompt_chars": 7784043,
+       "usage": {
+        "prompt_tokens": 2377151,
+        "completion_tokens": 48639,
+        "total_tokens": 2425790,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 48295
+        }
+       },
+       "raw": "repoproof-bench/runs/networkx/product-raw-call2.txt"
+      },
+      {
+       "call": 3,
+       "prompt_chars": 7788430,
+       "usage": {
+        "prompt_tokens": 2377654,
+        "completion_tokens": 52633,
+        "total_tokens": 2430287,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 48093
+        }
+       },
+       "raw": "repoproof-bench/runs/networkx/product-raw-call3.txt"
+      },
+      {
+       "call": 4,
+       "prompt_chars": 7790075,
+       "usage": {
+        "prompt_tokens": 2378782,
+        "completion_tokens": 53759,
+        "total_tokens": 2432541,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 53481
+        }
+       },
+       "raw": "repoproof-bench/runs/networkx/product-raw-call4.txt"
+      }
+     ]
+    },
+    "ground_truth": {
+     "in_scope_lines": 116,
+     "out_of_scope_lines": 65,
+     "adjudication": "bench author, not independent; frozen before runs"
+    },
+    "first_enumeration_tokens": {
+     "prompt_tokens": 2374166,
+     "completion_tokens": 61881,
+     "total_tokens": 2436047,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 58930
+     }
+    },
+    "product_tokens": {
+     "prompt_tokens": 9507753,
+     "completion_tokens": 216912,
+     "input_price_per_1m_usd": 0.1,
+     "output_price_per_1m_usd": 0.5,
+     "estimated_cost_usd": 1.0592
+    },
+    "corpus_estimated_tokens": 2050758,
+    "notes": [
+     "PyPI sdist, not git clone",
+     "simulated approval if applied",
+     "retrieval-once BM25 is not the strongest opponent; no iterative-search-agent arm",
+     "local only"
+    ],
+    "file": "networkx.json",
+    "site_count": 103
+   },
+   {
+    "repo": "Scrapy 2.20.0 (PyPI sdist)",
+    "change": "process_spider_output -> process_spider_results: ONLY the public spider-middleware hook process_spider_output, wherever the exact name denotes that hook: definitions/overrides (sync and async-generator forms of the same hook), calls, getattr string dispatch, methods-dict keys, locals bound to the hook, current docs, and error/log messages naming the hook. NOT process_spider_output_async (a different hook), NOT private _process_spider_output or _get_process_spider_output helpers, NOT free test helper functions that merely share the name, NOT historical changelog/news entries, NOT unrelated identifiers containing the name.",
+    "corpus_files": 636,
+    "prompt_tokens": 7011734,
+    "verified_sites": 73,
+    "hidden_from_grep": 61,
+    "baselines": {
+     "repoproof_enumeration_only": {
+      "arm": "repoproof-enumeration-only",
+      "proposed": 72,
+      "citation_verified": 71,
+      "rejected": 1,
+      "hidden_from_call_grep": 57,
+      "score": {
+       "predicted_lines": 68,
+       "tp": 68,
+       "fp": 0,
+       "fn": 18,
+       "recall": 0.790698,
+       "precision": 1.0,
+       "f1": 0.883117,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [
+        [
+         "docs/topics/components.rst",
+         142
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         142
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         154
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         251
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         133
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         220
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         257
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         186
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         259
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         294
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         478
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         481
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         506
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         507
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         508
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         509
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         515
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         547
+        ]
+       ],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+       "venv": "repoproof-bench/venvs/scrapy",
+       "passed": 67,
+       "failed": 3,
+       "errors": 0,
+       "skipped": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 70,
+       "exit_code": 1,
+       "log": "repoproof-bench/runs/scrapy/tests-enumeration-only.log",
+       "tail": [
+        " 'retry/reason_count/scrapy.exceptions.DownloadFailedError': 2,",
+        " 'scheduler/dequeued': 3,",
+        " 'scheduler/dequeued/memory': 3,",
+        " 'scheduler/enqueued': 3,",
+        " 'scheduler/enqueued/memory': 3,",
+        " 'start_time': datetime.datetime(2026, 12, 16, 5, 36, 36, 814463, tzinfo=datetime.timezone.utc)}",
+        "INFO     scrapy.core.engine:engine.py:1044 Spider closed (finished)",
+        "=========================== short test summary info ============================",
+        "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+        "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_output",
+        "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_exception",
+        "3 failed, 67 passed"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 1751275,
+       "completion_tokens": 47998,
+       "total_tokens": 1799273,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 45522
+       }
+      },
+      "passes": 1,
+      "status_tiers": [
+       "enumerated",
+       "citation-verified"
+      ],
+      "failures": [
+       "1 rejected citation(s)"
+      ],
+      "note": "first enumeration pass of product run; diagnostic apply for tests",
+      "apply_diagnostic": {
+       "applied_sites": 71,
+       "failed": [],
+       "changed_files": [
+        "docs/faq.rst",
+        "docs/topics/architecture.rst",
+        "docs/topics/coroutines.rst",
+        "docs/topics/request-response.rst",
+        "docs/topics/spider-middleware.rst",
+        "scrapy/core/scheduler.py",
+        "scrapy/core/spidermw.py",
+        "scrapy/middleware.py",
+        "scrapy/spidermiddlewares/base.py",
+        "scrapy/spidermiddlewares/depth.py",
+        "tests/test_request_cb_kwargs.py",
+        "tests/test_spidermiddleware.py",
+        "tests/test_spidermiddleware_base.py",
+        "tests/test_spidermiddleware_depth.py",
+        "tests/test_spidermiddleware_metacopy.py",
+        "tests/test_spidermiddleware_output_chain.py",
+        "tests/test_spidermiddleware_referer.py",
+        "tests/test_spidermiddleware_start.py",
+        "tests/test_spidermiddleware_stickymeta.py",
+        "tests/test_spidermiddleware_urllength.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/scrapy/copy-enumeration-only"
+      }
+     },
+     "call_grep": {
+      "arm": "call-grep",
+      "proposed": 14,
+      "citation_verified": null,
+      "rejected": null,
+      "hidden_from_call_grep": null,
+      "score": {
+       "predicted_lines": 14,
+       "tp": 14,
+       "fp": 0,
+       "fn": 72,
+       "recall": 0.162791,
+       "precision": 1.0,
+       "f1": 0.28,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [
+        [
+         "docs/faq.rst",
+         352
+        ],
+        [
+         "docs/faq.rst",
+         364
+        ],
+        [
+         "docs/topics/architecture.rst",
+         63
+        ],
+        [
+         "docs/topics/components.rst",
+         142
+        ],
+        [
+         "docs/topics/coroutines.rst",
+         40
+        ],
+        [
+         "docs/topics/request-response.rst",
+         637
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         39
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         113
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         119
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         152
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         159
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         176
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         193
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         197
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         199
+        ],
+        [
+         "docs/topics/spider-middleware.rst",
+         212
+        ],
+        [
+         "scrapy/core/scheduler.py",
+         55
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         66
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         67
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         68
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         69
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         142
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         154
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         172
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         175
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         251
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         293
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         302
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         310
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         311
+        ],
+        [
+         "scrapy/middleware.py",
+         49
+        ],
+        [
+         "scrapy/spidermiddlewares/base.py",
+         21
+        ],
+        [
+         "scrapy/spidermiddlewares/base.py",
+         47
+        ],
+        [
+         "scrapy/spidermiddlewares/depth.py",
+         75
+        ],
+        [
+         "tests/test_request_cb_kwargs.py",
+         48
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         78
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         99
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         112
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         133
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         183
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         188
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         194
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         220
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         257
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         311
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         319
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         346
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         353
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         362
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         364
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         376
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         384
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         388
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         473
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         493
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         186
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         188
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         190
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         201
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         203
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         220
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         222
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         259
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         294
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         478
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         481
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         506
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         507
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         508
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         509
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         515
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         547
+        ]
+       ],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+       "venv": "repoproof-bench/venvs/scrapy",
+       "passed": 59,
+       "failed": 11,
+       "errors": 0,
+       "skipped": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 70,
+       "exit_code": 1,
+       "log": "repoproof-bench/runs/scrapy/tests-call-grep.log",
+       "tail": [
+        "FAILED tests/test_spidermiddleware_base.py::test_trivial[_process_spider_output]",
+        "FAILED tests/test_spidermiddleware_base.py::test_processed_request[_process_spider_output]",
+        "FAILED tests/test_spidermiddleware_base.py::test_processed_item[_process_spider_output]",
+        "FAILED tests/test_spidermiddleware_base.py::test_processed_both[_process_spider_output]",
+        "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output - Att...",
+        "FAILED tests/test_spidermiddleware_depth.py::test_depth_reset - AttributeErro...",
+        "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output_no_response",
+        "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+        "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+        "FAILED tests/test_spidermiddleware_urllength.py::test_middleware_works - Attr...",
+        "FAILED tests/test_spidermiddleware_urllength.py::test_logging - AttributeErro...",
+        "11 failed, 59 passed"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0
+      },
+      "passes": 0,
+      "failures": [],
+      "apply": {
+       "applied_occurrences": 14,
+       "changed_files": [
+        "scrapy/spidermiddlewares/depth.py",
+        "tests/test_spidermiddleware_base.py",
+        "tests/test_spidermiddleware_depth.py",
+        "tests/test_spidermiddleware_metacopy.py",
+        "tests/test_spidermiddleware_referer.py",
+        "tests/test_spidermiddleware_start.py",
+        "tests/test_spidermiddleware_stickymeta.py",
+        "tests/test_spidermiddleware_urllength.py"
+       ],
+       "copy": "repoproof-bench/runs/scrapy/copy-call-grep"
+      }
+     },
+     "word_grep": {
+      "arm": "word-grep",
+      "proposed": 98,
+      "citation_verified": null,
+      "rejected": null,
+      "hidden_from_call_grep": null,
+      "score": {
+       "predicted_lines": 95,
+       "tp": 86,
+       "fp": 9,
+       "fn": 0,
+       "recall": 1.0,
+       "precision": 0.905263,
+       "f1": 0.950276,
+       "lookalike_out_of_scope_lines_touched": 9,
+       "missed": [],
+       "false_positive_lines": [
+        [
+         "docs/news.rst",
+         436
+        ],
+        [
+         "docs/news.rst",
+         3375
+        ],
+        [
+         "docs/news.rst",
+         3377
+        ],
+        [
+         "docs/news.rst",
+         4413
+        ],
+        [
+         "docs/news.rst",
+         4441
+        ],
+        [
+         "docs/news/2.x.rst",
+         2236
+        ],
+        [
+         "tests/test_spidermiddleware_urllength.py",
+         42
+        ],
+        [
+         "tests/test_spidermiddleware_urllength.py",
+         47
+        ],
+        [
+         "tests/test_spidermiddleware_urllength.py",
+         60
+        ]
+       ]
+      },
+      "tests": {
+       "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+       "venv": "repoproof-bench/venvs/scrapy",
+       "passed": 70,
+       "failed": 0,
+       "errors": 0,
+       "skipped": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 70,
+       "exit_code": 0,
+       "log": "repoproof-bench/runs/scrapy/tests-word-grep.log",
+       "tail": [
+        "......................................................................   [100%]",
+        "70 passed"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0
+      },
+      "passes": 0,
+      "failures": [],
+      "apply": {
+       "applied_occurrences": 98,
+       "changed_files": [
+        "docs/faq.rst",
+        "docs/news/2.x.rst",
+        "docs/news.rst",
+        "docs/topics/architecture.rst",
+        "docs/topics/components.rst",
+        "docs/topics/coroutines.rst",
+        "docs/topics/request-response.rst",
+        "docs/topics/spider-middleware.rst",
+        "scrapy/core/scheduler.py",
+        "scrapy/core/spidermw.py",
+        "scrapy/middleware.py",
+        "scrapy/spidermiddlewares/base.py",
+        "scrapy/spidermiddlewares/depth.py",
+        "tests/test_request_cb_kwargs.py",
+        "tests/test_spidermiddleware.py",
+        "tests/test_spidermiddleware_base.py",
+        "tests/test_spidermiddleware_depth.py",
+        "tests/test_spidermiddleware_metacopy.py",
+        "tests/test_spidermiddleware_output_chain.py",
+        "tests/test_spidermiddleware_referer.py",
+        "tests/test_spidermiddleware_start.py",
+        "tests/test_spidermiddleware_stickymeta.py",
+        "tests/test_spidermiddleware_urllength.py"
+       ],
+       "copy": "repoproof-bench/runs/scrapy/copy-word-grep"
+      }
+     },
+     "bm25_96k": {
+      "arm": "bm25-96k",
+      "proposed": 56,
+      "citation_verified": 56,
+      "rejected": 0,
+      "hidden_from_call_grep": 54,
+      "score": {
+       "predicted_lines": 53,
+       "tp": 53,
+       "fp": 0,
+       "fn": 33,
+       "recall": 0.616279,
+       "precision": 1.0,
+       "f1": 0.76259,
+       "lookalike_out_of_scope_lines_touched": 0,
+       "missed": [
+        [
+         "docs/faq.rst",
+         352
+        ],
+        [
+         "docs/faq.rst",
+         364
+        ],
+        [
+         "docs/topics/architecture.rst",
+         63
+        ],
+        [
+         "scrapy/core/spidermw.py",
+         154
+        ],
+        [
+         "scrapy/middleware.py",
+         49
+        ],
+        [
+         "tests/test_request_cb_kwargs.py",
+         48
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         78
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         99
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         220
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         257
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         473
+        ],
+        [
+         "tests/test_spidermiddleware.py",
+         493
+        ],
+        [
+         "tests/test_spidermiddleware_depth.py",
+         47
+        ],
+        [
+         "tests/test_spidermiddleware_depth.py",
+         55
+        ],
+        [
+         "tests/test_spidermiddleware_depth.py",
+         67
+        ],
+        [
+         "tests/test_spidermiddleware_depth.py",
+         80
+        ],
+        [
+         "tests/test_spidermiddleware_depth.py",
+         109
+        ],
+        [
+         "tests/test_spidermiddleware_depth.py",
+         128
+        ],
+        [
+         "tests/test_spidermiddleware_metacopy.py",
+         41
+        ],
+        [
+         "tests/test_spidermiddleware_metacopy.py",
+         133
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         186
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         201
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         203
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         220
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         222
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         259
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         294
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         478
+        ],
+        [
+         "tests/test_spidermiddleware_output_chain.py",
+         481
+        ],
+        [
+         "tests/test_spidermiddleware_referer.py",
+         661
+        ],
+        [
+         "tests/test_spidermiddleware_start.py",
+         39
+        ],
+        [
+         "tests/test_spidermiddleware_stickymeta.py",
+         29
+        ],
+        [
+         "tests/test_spidermiddleware_urllength.py",
+         43
+        ]
+       ],
+       "false_positive_lines": []
+      },
+      "tests": {
+       "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+       "venv": "repoproof-bench/venvs/scrapy",
+       "passed": 57,
+       "failed": 13,
+       "errors": 0,
+       "skipped": 0,
+       "xfailed": 0,
+       "xpassed": 0,
+       "ran": 70,
+       "exit_code": 1,
+       "log": "repoproof-bench/runs/scrapy/tests-bm25.log",
+       "tail": [
+        "FAILED tests/test_spidermiddleware.py::TestDeprecatedSpiderArg::test_deprecated_mw_spider_arg",
+        "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output - Att...",
+        "FAILED tests/test_spidermiddleware_depth.py::test_depth_reset - AttributeErro...",
+        "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output_no_response",
+        "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+        "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+        "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+        "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_output",
+        "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_exception",
+        "FAILED tests/test_spidermiddleware_urllength.py::test_middleware_works - Attr...",
+        "FAILED tests/test_spidermiddleware_urllength.py::test_logging - AttributeErro...",
+        "13 failed, 57 passed"
+       ]
+      },
+      "tokens": {
+       "prompt_tokens": 108875,
+       "completion_tokens": 29783,
+       "total_tokens": 138658,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 27849
+       }
+      },
+      "passes": 1,
+      "failures": [],
+      "note": "retrieval-once BM25, enumeration only, no critique; diagnostic apply for tests",
+      "ground_truth_lines_in_context_posthoc_diagnostic": 55,
+      "bm25_weakness": "Frozen query=old name+full scope text dilutes rare symbol with many common scope terms; retrieval coverage low. Not a strong retrieval opponent.",
+      "apply_diagnostic": {
+       "applied_sites": 56,
+       "failed": [],
+       "changed_files": [
+        "docs/topics/components.rst",
+        "docs/topics/coroutines.rst",
+        "docs/topics/request-response.rst",
+        "docs/topics/spider-middleware.rst",
+        "scrapy/core/scheduler.py",
+        "scrapy/core/spidermw.py",
+        "scrapy/spidermiddlewares/base.py",
+        "scrapy/spidermiddlewares/depth.py",
+        "tests/test_spidermiddleware.py",
+        "tests/test_spidermiddleware_base.py",
+        "tests/test_spidermiddleware_output_chain.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/scrapy/copy-bm25"
+      }
+     }
+    },
+    "tests": {
+     "base": {
+      "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+      "venv": "repoproof-bench/venvs/scrapy",
+      "passed": 70,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 70,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/scrapy/tests-base.log",
+      "tail": [
+       "......................................................................   [100%]",
+       "70 passed"
+      ]
+     },
+     "repoproof_product": {
+      "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+      "venv": "repoproof-bench/venvs/scrapy",
+      "passed": 61,
+      "failed": 9,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 70,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/scrapy/tests-product-diagnostic.log",
+      "tail": [
+       "INFO     scrapy.core.engine:engine.py:1044 Spider closed (finished)",
+       "=========================== short test summary info ============================",
+       "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionInvalidOutput::test_invalid_process_spider_exception",
+       "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionReRaise::test_process_spider_exception_return_none",
+       "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionReRaise::test_response_refcounting",
+       "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_no_sync",
+       "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_both_sync",
+       "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_both_async",
+       "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+       "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+       "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+       "9 failed, 61 passed"
+      ]
+     },
+     "repoproof_enumeration_only": {
+      "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+      "venv": "repoproof-bench/venvs/scrapy",
+      "passed": 67,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 70,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/scrapy/tests-enumeration-only.log",
+      "tail": [
+       " 'retry/reason_count/scrapy.exceptions.DownloadFailedError': 2,",
+       " 'scheduler/dequeued': 3,",
+       " 'scheduler/dequeued/memory': 3,",
+       " 'scheduler/enqueued': 3,",
+       " 'scheduler/enqueued/memory': 3,",
+       " 'start_time': datetime.datetime(2026, 12, 16, 5, 36, 36, 814463, tzinfo=datetime.timezone.utc)}",
+       "INFO     scrapy.core.engine:engine.py:1044 Spider closed (finished)",
+       "=========================== short test summary info ============================",
+       "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+       "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_output",
+       "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_exception",
+       "3 failed, 67 passed"
+      ]
+     },
+     "call_grep": {
+      "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+      "venv": "repoproof-bench/venvs/scrapy",
+      "passed": 59,
+      "failed": 11,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 70,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/scrapy/tests-call-grep.log",
+      "tail": [
+       "FAILED tests/test_spidermiddleware_base.py::test_trivial[_process_spider_output]",
+       "FAILED tests/test_spidermiddleware_base.py::test_processed_request[_process_spider_output]",
+       "FAILED tests/test_spidermiddleware_base.py::test_processed_item[_process_spider_output]",
+       "FAILED tests/test_spidermiddleware_base.py::test_processed_both[_process_spider_output]",
+       "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output - Att...",
+       "FAILED tests/test_spidermiddleware_depth.py::test_depth_reset - AttributeErro...",
+       "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output_no_response",
+       "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+       "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+       "FAILED tests/test_spidermiddleware_urllength.py::test_middleware_works - Attr...",
+       "FAILED tests/test_spidermiddleware_urllength.py::test_logging - AttributeErro...",
+       "11 failed, 59 passed"
+      ]
+     },
+     "word_grep": {
+      "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+      "venv": "repoproof-bench/venvs/scrapy",
+      "passed": 70,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 70,
+      "exit_code": 0,
+      "log": "repoproof-bench/runs/scrapy/tests-word-grep.log",
+      "tail": [
+       "......................................................................   [100%]",
+       "70 passed"
+      ]
+     },
+     "bm25_96k": {
+      "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+      "venv": "repoproof-bench/venvs/scrapy",
+      "passed": 57,
+      "failed": 13,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 70,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/scrapy/tests-bm25.log",
+      "tail": [
+       "FAILED tests/test_spidermiddleware.py::TestDeprecatedSpiderArg::test_deprecated_mw_spider_arg",
+       "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output - Att...",
+       "FAILED tests/test_spidermiddleware_depth.py::test_depth_reset - AttributeErro...",
+       "FAILED tests/test_spidermiddleware_depth.py::test_process_spider_output_no_response",
+       "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+       "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+       "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+       "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_output",
+       "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_download_error_errback_exception",
+       "FAILED tests/test_spidermiddleware_urllength.py::test_middleware_works - Attr...",
+       "FAILED tests/test_spidermiddleware_urllength.py::test_logging - AttributeErro...",
+       "13 failed, 57 passed"
+      ]
+     }
+    },
+    "status_tiers": [
+     "enumerated",
+     "citation-verified",
+     "refused"
+    ],
+    "failures": [
+     "gates blocked: critique verdict is fail, not pass; 2 rejected citation(s); no test command supplied",
+     "2 rejected citation(s): [{'file': 'docs/topics/faq.rst', 'line': 352, 'kind': 'doc', 'old_text': 'process_spider_output', 'new_text': 'process_spider_results', 'reason': 'file is outside the declared corpus'}, {'file': 'docs/topics/faq.rst', 'line': 364, 'kind': 'doc', 'old_text': 'def process_spider_output', 'new_text': 'def process_spider_results', 'reason': 'file is outside the declared corpus'}]",
+     "critique verdict fail: 25 unresolved",
+     "diagnostic tests red exit 1: ['FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats', 'FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain', '9 failed, 61 passed']"
+    ],
+    "product": {
+     "arm": "repoproof-product",
+     "proposed": 75,
+     "citation_verified": 73,
+     "rejected": 2,
+     "hidden_from_call_grep": 61,
+     "score": {
+      "predicted_lines": 70,
+      "tp": 70,
+      "fp": 0,
+      "fn": 16,
+      "recall": 0.813953,
+      "precision": 1.0,
+      "f1": 0.897436,
+      "lookalike_out_of_scope_lines_touched": 0,
+      "missed": [
+       [
+        "docs/faq.rst",
+        352
+       ],
+       [
+        "docs/faq.rst",
+        364
+       ],
+       [
+        "docs/topics/request-response.rst",
+        637
+       ],
+       [
+        "tests/test_spidermiddleware.py",
+        78
+       ],
+       [
+        "tests/test_spidermiddleware.py",
+        99
+       ],
+       [
+        "tests/test_spidermiddleware.py",
+        112
+       ],
+       [
+        "tests/test_spidermiddleware.py",
+        311
+       ],
+       [
+        "tests/test_spidermiddleware.py",
+        319
+       ],
+       [
+        "tests/test_spidermiddleware.py",
+        362
+       ],
+       [
+        "tests/test_spidermiddleware.py",
+        384
+       ],
+       [
+        "tests/test_spidermiddleware_depth.py",
+        109
+       ],
+       [
+        "tests/test_spidermiddleware_depth.py",
+        128
+       ],
+       [
+        "tests/test_spidermiddleware_metacopy.py",
+        41
+       ],
+       [
+        "tests/test_spidermiddleware_metacopy.py",
+        133
+       ],
+       [
+        "tests/test_spidermiddleware_output_chain.py",
+        220
+       ],
+       [
+        "tests/test_spidermiddleware_output_chain.py",
+        222
+       ]
+      ],
+      "false_positive_lines": []
+     },
+     "tests": {
+      "command": "pytest tests/test_spidermiddleware.py tests/test_spidermiddleware_base.py tests/test_spidermiddleware_depth.py tests/test_spidermiddleware_output_chain.py tests/test_spidermiddleware_urllength.py -q",
+      "venv": "repoproof-bench/venvs/scrapy",
+      "passed": 61,
+      "failed": 9,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "ran": 70,
+      "exit_code": 1,
+      "log": "repoproof-bench/runs/scrapy/tests-product-diagnostic.log",
+      "tail": [
+       "INFO     scrapy.core.engine:engine.py:1044 Spider closed (finished)",
+       "=========================== short test summary info ============================",
+       "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionInvalidOutput::test_invalid_process_spider_exception",
+       "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionReRaise::test_process_spider_exception_return_none",
+       "FAILED tests/test_spidermiddleware.py::TestProcessSpiderExceptionReRaise::test_response_refcounting",
+       "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_no_sync",
+       "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_both_sync",
+       "FAILED tests/test_spidermiddleware.py::TestUniversalMiddlewareManager::test_universal_mw_both_async",
+       "FAILED tests/test_spidermiddleware_depth.py::test_ignored_logged_once - Attri...",
+       "FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats",
+       "FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain",
+       "9 failed, 61 passed"
+      ]
+     },
+     "tokens": {
+      "prompt_tokens": 7011734,
+      "completion_tokens": 156455,
+      "input_price_per_1m_usd": 0.1,
+      "output_price_per_1m_usd": 0.5,
+      "estimated_cost_usd": 0.7794
+     },
+     "passes": {
+      "enumeration": 1,
+      "critique": 2,
+      "reconciliation": 0,
+      "cache_hits": 0,
+      "shards": 0
+     },
+     "status_tiers": [
+      "enumerated",
+      "citation-verified",
+      "refused"
+     ],
+     "failures": [
+      "gates blocked: critique verdict is fail, not pass; 2 rejected citation(s); no test command supplied",
+      "2 rejected citation(s): [{'file': 'docs/topics/faq.rst', 'line': 352, 'kind': 'doc', 'old_text': 'process_spider_output', 'new_text': 'process_spider_results', 'reason': 'file is outside the declared corpus'}, {'file': 'docs/topics/faq.rst', 'line': 364, 'kind': 'doc', 'old_text': 'def process_spider_output', 'new_text': 'def process_spider_results', 'reason': 'file is outside the declared corpus'}]",
+      "critique verdict fail: 25 unresolved",
+      "diagnostic tests red exit 1: ['FAILED tests/test_spidermiddleware_depth.py::test_priority_and_non_verbose_stats', 'FAILED tests/test_spidermiddleware_output_chain.py::TestSpiderMiddleware::test_generator_output_chain', '9 failed, 61 passed']"
+     ],
+     "outcome": "REFUSED by gates (product outcome); diagnostic apply below is not a product apply",
+     "passes_actual": {
+      "enumeration": 2,
+      "critique": 2
+     },
+     "interruption_disclosure": "Runtime restart after critique empty stream; resumed exact first enumeration via --from-sites, critique live thereafter. Engine model_passes enumeration=1 counts only re-enumeration; actual enumeration passes=2.",
+     "critique": {
+      "verdict": "fail",
+      "rounds": [
+       {
+        "round": 1,
+        "verdict": "fail",
+        "issues": 32,
+        "summary": "The proposal leaves the docs reference on docs/topics/components.rst:142 unrenamed (the rejected patch cited line 143) and misses the expected constructed method names in tests/test_spidermiddleware_output_chain.py. No false positives were found. Deterministic residual check: 26 uncovered exact-term lines."
+       },
+       {
+        "round": 2,
+        "verdict": "fail",
+        "issues": 25,
+        "summary": "The proposal misses several in-scope occurrences, including current documentation references and test overrides/expected log strings. Deterministic residual check: 16 uncovered exact-term lines."
+       }
+      ],
+      "unresolved": [
+       {
+        "type": "missed",
+        "file": "docs/faq.rst",
+        "line": 352,
+        "detail": "Current docs still reference SpiderMiddleware.process_spider_output."
+       },
+       {
+        "type": "missed",
+        "file": "docs/faq.rst",
+        "line": 364,
+        "detail": "Doc example still defines process_spider_output."
+       },
+       {
+        "type": "missed",
+        "file": "docs/topics/request-response.rst",
+        "line": 637,
+        "detail": "Current docs still reference SpiderMiddleware.process_spider_output."
+       },
+       {
+        "type": "missed",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 310,
+        "detail": "Sync override not in the proposed list."
+       },
+       {
+        "type": "missed",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 318,
+        "detail": "Async-generator override not in the proposed list."
+       },
+       {
+        "type": "missed",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 362,
+        "detail": "Expected log text still names process_spider_output."
+       },
+       {
+        "type": "missed",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 384,
+        "detail": "Expected log text still names UniversalMiddlewareBothAsync.process_spider_output."
+       },
+       {
+        "type": "missed",
+        "file": "tests/test_spidermiddleware_output_chain.py",
+        "line": 220,
+        "detail": "Override not in the proposed list."
+       },
+       {
+        "type": "missed",
+        "file": "tests/test_spidermiddleware_output_chain.py",
+        "line": 222,
+        "detail": "Constructed log string still names process_spider_output."
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "docs/faq.rst",
+        "line": 352,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "docs/faq.rst",
+        "line": 364,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "docs/topics/request-response.rst",
+        "line": 637,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 78,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 99,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 112,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 311,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 319,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 362,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware.py",
+        "line": 384,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware_depth.py",
+        "line": 109,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware_depth.py",
+        "line": 128,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware_metacopy.py",
+        "line": 41,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware_metacopy.py",
+        "line": 133,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware_output_chain.py",
+        "line": 220,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       },
+       {
+        "type": "residual_exact_term",
+        "file": "tests/test_spidermiddleware_output_chain.py",
+        "line": 222,
+        "detail": "exact 'process_spider_output' line is neither a site nor an explicit exclusion"
+       }
+      ]
+     },
+     "gates": {
+      "status": "blocked",
+      "reasons": [
+       "critique verdict is fail, not pass",
+       "2 rejected citation(s)",
+       "no test command supplied"
+      ],
+      "can_apply": false,
+      "can_commit": false,
+      "can_pr": false,
+      "audit": false,
+      "overrides": {
+       "allow_unresolved": false,
+       "allow_rejected": false,
+       "allow_unvalidated": false
+      }
+     },
+     "apply": {
+      "diagnostic_only": {
+       "applied_sites": 73,
+       "failed": [],
+       "changed_files": [
+        "docs/topics/architecture.rst",
+        "docs/topics/components.rst",
+        "docs/topics/coroutines.rst",
+        "docs/topics/spider-middleware.rst",
+        "scrapy/core/scheduler.py",
+        "scrapy/core/spidermw.py",
+        "scrapy/middleware.py",
+        "scrapy/spidermiddlewares/base.py",
+        "scrapy/spidermiddlewares/depth.py",
+        "tests/test_request_cb_kwargs.py",
+        "tests/test_spidermiddleware.py",
+        "tests/test_spidermiddleware_base.py",
+        "tests/test_spidermiddleware_depth.py",
+        "tests/test_spidermiddleware_output_chain.py",
+        "tests/test_spidermiddleware_referer.py",
+        "tests/test_spidermiddleware_start.py",
+        "tests/test_spidermiddleware_stickymeta.py",
+        "tests/test_spidermiddleware_urllength.py"
+       ],
+       "diagnostic_dropped_patch_failing": [],
+       "copy": "repoproof-bench/runs/scrapy/copy-product-diagnostic"
+      }
+     },
+     "model_calls": [
+      {
+       "call": 1,
+       "prompt_chars": 6213414,
+       "usage": {
+        "prompt_tokens": 1751275,
+        "completion_tokens": 47998,
+        "total_tokens": 1799273,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 45522
+        }
+       },
+       "raw": "repoproof-bench/runs/scrapy/product-raw-call1.txt"
+      },
+      {
+       "call": 2,
+       "prompt_chars": 6221233,
+       "error": "Savant stream returned no content"
+      },
+      {
+       "call": 3,
+       "prompt_chars": 6221233,
+       "usage": {
+        "prompt_tokens": 1753617,
+        "completion_tokens": 31645,
+        "total_tokens": 1785262,
+        "prompt_tokens_details": {
+         "cached_tokens": 1753600
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 31431
+        }
+       },
+       "raw": "repoproof-bench/runs/scrapy/product-raw-call3.txt",
+       "resume": true
+      },
+      {
+       "call": 4,
+       "prompt_chars": 6217753,
+       "usage": {
+        "prompt_tokens": 1752392,
+        "completion_tokens": 55069,
+        "total_tokens": 1807461,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 51938
+        }
+       },
+       "raw": "repoproof-bench/runs/scrapy/product-raw-call4.txt",
+       "resume": true
+      },
+      {
+       "call": 5,
+       "prompt_chars": 6223870,
+       "usage": {
+        "prompt_tokens": 1754450,
+        "completion_tokens": 21743,
+        "total_tokens": 1776193,
+        "prompt_tokens_details": {
+         "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+         "reasoning_tokens": 21469
+        }
+       },
+       "raw": "repoproof-bench/runs/scrapy/product-raw-call5.txt",
+       "resume": true
+      }
+     ]
+    },
+    "ground_truth": {
+     "in_scope_lines": 86,
+     "out_of_scope_lines": 9,
+     "adjudication": "bench author, not independent; frozen before runs"
+    },
+    "first_enumeration_tokens": {
+     "prompt_tokens": 1751275,
+     "completion_tokens": 47998,
+     "total_tokens": 1799273,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 45522
+     }
+    },
+    "product_tokens": {
+     "prompt_tokens": 7011734,
+     "completion_tokens": 156455,
+     "input_price_per_1m_usd": 0.1,
+     "output_price_per_1m_usd": 0.5,
+     "estimated_cost_usd": 0.7794
+    },
+    "corpus_estimated_tokens": 1638097,
+    "notes": [
+     "PyPI sdist, not git clone",
+     "simulated approval if applied",
+     "retrieval-once BM25 is not the strongest opponent; no iterative-search-agent arm",
+     "local only"
+    ],
+    "file": "scrapy.json",
+    "site_count": 73
+   }
+  ],
+  "note": "three unseen repos, rules set in advance; RepoProof refused all three. The BM25 comparison searched once with a diluted query and is not a win over searching"
+ },
+ "sphinx_proof": {
+  "arms": [
+   {
+    "arm": "RepoProof, recorded version (search finds, Savant judges, code verifies)",
+    "decided": "83/83",
+    "f1": 1.0,
+    "missed": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "right": 50,
+    "wrong": 0
+   },
+   {
+    "arm": "Call-only search (.emit() calls)",
+    "decided": "\u2014",
+    "f1": 0.9375,
+    "missed": 5,
+    "precision": 0.9783,
+    "recall": 0.9,
+    "right": 45,
+    "wrong": 1
+   },
+   {
+    "arm": "Word search (every exact emit)",
+    "decided": "\u2014",
+    "f1": 0.7519,
+    "missed": 0,
+    "precision": 0.6024,
+    "recall": 1.0,
+    "right": 50,
+    "wrong": 33
+   },
+   {
+    "arm": "BM25 retrieval, top files (weak opponent, see note)",
+    "decided": "\u2014",
+    "f1": 0.6111,
+    "missed": 28,
+    "precision": 1.0,
+    "recall": 0.44,
+    "right": 22,
+    "wrong": 0
+   }
+  ],
+  "bm25": {
+   "api_reported_prompt_tokens": 138957,
+   "estimated_prompt_tokens_chars4": 127999.5,
+   "files_retrieved": 24,
+   "ground_truth_in_context": 22
+  },
+  "diagnostic_retry_contaminated": {
+   "mypy": "41/41, 0 false",
+   "networkx": "116/116, 0 false",
+   "note": "Known bench tasks retried after the fix was designed from those failures. Not a bench result and not evidence on an unseen repo.",
+   "reconciliation_rounds": 0,
+   "recovery_rounds": 0,
+   "scrapy": "83/86 lines, 0 false"
+  },
+  "engine_sha256": {
+   "repoproof.py": "723e20cecdadfc6110ec4c5a386a29f9ad40f8884521d9783707c74aea6d9342",
+   "search_floor.py": "29bff7434951806595b8ec197d1f8fd3f3296b5ba25137a040afcdd00e15acb4",
+   "subq_client.py": "0d2563a7bbd29bf07e330cf6c961644127cc3ed99814f865f672e91a1ea17b2f"
+  },
+  "ground_truth": {
+   "ambiguous": 0,
+   "annotator_disagreements": 0,
+   "locked_before_model_calls": "2026-12-16T12:07:32.407245+00:00",
+   "mandatory_exact": 83,
+   "sha256": "34e85b64f0bc4e179550f648edfe4c4d945a377fb0b22d3188acdae9066dbee8"
+  },
+  "repo": "Sphinx 9.2.0",
+  "scope": {
+   "applied": 0,
+   "doc_changes_excluded": 49,
+   "estimated_tokens_chars4": 1813692,
+   "excluded_source": [
+    "sphinx/builders/changes.py",
+    "sphinx/domains/changeset.py",
+    "3 sphinx/themes/basic/changes/*.html"
+   ],
+   "files_included": 1385,
+   "in_lines": 50,
+   "lines": 196643,
+   "list_price_estimate_usd": 0.439,
+   "non_literal_ground_truth": 0,
+   "not_whole_sdist_or_repository": true,
+   "out_lines": 33,
+   "plan_only": true,
+   "prompt_tokens": 4191146,
+   "real_source_files_excluded": 5,
+   "reconciliation_rounds": 0,
+   "recovery_rounds": 0,
+   "tasks": 1,
+   "tests_run": false
+  },
+  "screened_first": {
+   "exact_lines": 358,
+   "in_lines": 347,
+   "out_lines": 11,
+   "out_percent": 3.07,
+   "repo": "aiohttp 3.14.5",
+   "required_out_percent": 15,
+   "verdict": "ineligible before any model call"
+  },
+  "status": "pre-registered fresh unseen proof, PASS under locked rules, 2026-12-16",
+  "task": "rename event emit (EventManager.emit + Sphinx.emit wrapper) to dispatch_event",
+  "record": "summary counts and hashes, checked for consistency here; one task, 1,385 included files, not the whole sdist, plan-only, no tests, no dynamic sites in the answer key, recovery steps not needed"
+ },
+ "checks": [
+  {
+   "name": "added test cases match the bundled file exactly",
+   "ok": true,
+   "detail": "20 sites"
+  },
+  {
+   "name": "Django verify list == results list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "not-direct-calls = places - call/super_call (not search lines)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "proof1 kinds recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "partitioned locations == proof1 natural locations",
+   "ok": true,
+   "detail": "132 locations, 135 sites"
+  },
+  {
+   "name": "critique defects recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pygments gates blocked, nothing applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gui approved ids == sites, tests exit 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no live >4M: full-Django file is preflight only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Sphinx summary: 50 right, 0 wrong, 83/83 decided, plan-only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Sphinx comparisons present (call, word, BM25)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bench mypy.json required fields",
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "bench mypy.json hidden recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bench networkx.json required fields",
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "bench networkx.json hidden recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bench scrapy.json required fields",
+   "ok": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "bench scrapy.json hidden recount",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

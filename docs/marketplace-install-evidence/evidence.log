@@ -1,0 +1,59 @@
+started=2026-12-13
+base=<windows-profile>
+=== version ===
+code.cmd --version
+1.123.0
+6a44c352bd24569c417e530095901b649960f9f8
+x64
+exit=0
+=== install from Marketplace by ID ===
+code.cmd --extensions-dir <windows-profile> --user-data-dir <windows-profile> --install-extension nagakaravadi.repoproof
+Installing extensions...
+(node:25000) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `Code --trace-deprecation ...` to show where the warning was created)
+Installing extension 'nagakaravadi.repoproof'...
+Extension 'nagakaravadi.repoproof' v0.3.2 was successfully installed.
+exit=0
+=== list extensions ===
+code.cmd --extensions-dir <windows-profile> --user-data-dir <windows-profile> --list-extensions --show-versions
+nagakaravadi.repoproof@0.3.2
+exit=0
+=== extensions dir ===
+<windows-profile>
+<windows-profile>
+package=<windows-profile>
+id=nagakaravadi.repoproof
+version=0.3.2
+displayName=RepoProof â€” Migrate with proof
+engines.vscode=^1.85.0
+main=./extension.js
+activationEvents=onStartupFinished
+commands=16
+command repoproof.migrateSelection | RepoProof: Migrate thisâ€¦
+command repoproof.migrate | RepoProof: Migrate with proof (pick preset)
+command repoproof.preset.free-text | RepoProof: Describe the change (free text)â€¦
+command repoproof.preset.rename-contract | RepoProof: Rename / API contract migration
+command repoproof.preset.api-signature | RepoProof: API signature change
+command repoproof.preset.deprecation-sweep | RepoProof: Deprecation / version-upgrade sweep
+command repoproof.preset.security-sweep | RepoProof: Security sweep (audit)
+command repoproof.preset.library-swap | RepoProof: Library swap
+command repoproof.preset.dead-code-flag-cleanup | RepoProof: Dead-code / feature-flag cleanup (audit)
+command repoproof.preset.config-cleanup | RepoProof: Config / feature-flag cleanup
+command repoproof.preset.sync-async-audit | RepoProof: Sync to async audit
+command repoproof.preset.type-strictness-audit | RepoProof: Type-strictness audit
+command repoproof.preset.license-sweep | RepoProof: License / compliance sweep (audit)
+command repoproof.preset.module-move | RepoProof: Module move / package restructure
+command repoproof.showEvidence | RepoProof: Show evidence panel
+command repoproof.createPr | RepoProof: Push branch & open PR page
+contributes=commands,configuration,menus,keybindings
+=== installed files ===
+.vsixmanifest 3187
+extension.js 25614
+gates.js 644
+LICENSE.txt 1072
+package.json 7429
+readme.md 12712
+images\icon.png 19930
+vsixmanifest=True
+install_exit==== install from Marketplace by ID === code.cmd --extensions-dir <windows-profile> --user-data-dir <windows-profile> --install-extension nagakaravadi.repoproof Installing extensions... (node:25000) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities. (Use `Code --trace-deprecation ...` to show where the warning was created) Installing extension 'nagakaravadi.repoproof'... Extension 'nagakaravadi.repoproof' v0.3.2 was successfully installed. exit=0 0
+finished=2026-12-13

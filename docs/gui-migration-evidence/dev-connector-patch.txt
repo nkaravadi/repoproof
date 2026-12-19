@@ -1,0 +1,1 @@
+Disclosed dev-only patch to extension.js in gui VSIX only: resolveApiKey recognises SUBQ_VIA_CONNECTOR=1 returning {key:null,connector:true}; childEnv passes only SUBQ_VIA_CONNECTOR=1 (no SUBQ_API_KEY) for connector auth. Release 0.4.0 VSIX untouched.

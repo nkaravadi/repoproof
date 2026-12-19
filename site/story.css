@@ -1,0 +1,31 @@
+.brand{display:flex;gap:9px;align-items:center;color:var(--ink)!important}.brand img{width:30px;height:30px;border-radius:8px}
+.story-hero{padding:38px 0 18px}.story-hero .lede{margin:16px 0 0;font-size:18px}.center{justify-content:center}.hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:34px;align-items:center}.hero-top{display:flex;gap:14px;align-items:center}.hero-top .logo{width:58px;height:58px;border-radius:15px}.story-hero .cta{margin:20px 0 18px;gap:8px}.story-hero .cta a{padding:9px 14px;font-size:15px;white-space:nowrap}.hero-shot{margin:0}.hero-shot img{box-shadow:0 22px 60px #000a}.hero-shot figcaption{font-size:12.5px}.proof-strip{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}.proof-strip b{font-size:34px;display:block;line-height:1;letter-spacing:-.02em}.proof-strip span{color:var(--mut);font-size:12px;display:block;margin-top:5px}.proof-arrow{font-size:24px;color:var(--grn);font-weight:900}.proof-note{color:var(--mut);font-size:12.5px;margin:8px 2px 0}
+.logo{width:104px;height:104px;border-radius:24px;box-shadow:0 18px 55px #0008}
+.story-hero h1{font-size:clamp(48px,6.5vw,74px);margin:.1em 0 0}.tagline{font-size:clamp(22px,3.6vw,34px);font-weight:800;letter-spacing:-.02em;margin:.25em 0}
+section{padding:34px 0 10px;scroll-margin-top:76px}section h2{margin-top:10px;max-width:850px}
+.story{font-size:18px;line-height:1.7;color:#c7d2e4;max-width:820px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.two{grid-template-columns:repeat(2,1fr)}
+.details{border-top:1px solid var(--line);margin-top:42px}.close{text-align:center;padding:72px 0 58px}.close h2{font-size:52px;margin:12px auto 0}
+.tablewrap{overflow-x:auto}.slot.receipted{border-style:solid;border-color:var(--line);background:var(--panel)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-shot{max-width:640px}}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){nav .wrap{gap:10px 14px;padding:10px 16px}nav b{margin-right:6px}.wrap{padding-left:16px;padding-right:16px}
+.story-hero{padding-top:22px}.logo{width:82px;height:82px}.hero-top .logo{width:48px;height:48px}.story-hero h1{font-size:46px}.story-hero .tagline{font-size:23px}.story-hero .lede{font-size:16.5px}.story-hero .cta{gap:8px;margin:16px 0 14px}.story-hero .cta a{padding:8px 13px;font-size:14px}.proof-strip{gap:12px;padding:12px 14px}.proof-strip b{font-size:28px}.steps,.two{grid-template-columns:1fr}.story{font-size:17px}
+section{scroll-margin-top:118px}.strip{grid-template-columns:repeat(2,1fr)}.stat b{font-size:24px}.close h2{font-size:42px}}
+
+.scope-strip{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px;color:var(--mut)}.scope-strip li{border-left:3px solid var(--line);padding:2px 0 2px 10px;line-height:1.45}.scope-strip b{color:var(--ink,#e8eef7)}
+
+.subline{font-size:clamp(16px,2.2vw,20px);font-weight:750;color:var(--grn);margin:.35em 0 0;line-height:1.4}
+.scope-note{color:var(--mut);font-size:13.5px;line-height:1.55;margin:10px 0 0;max-width:560px}
+.story-hero .tagline{line-height:1.18}
+.close .scope-note{margin:10px auto 0}
+.collage{display:grid;grid-template-columns:1.25fr .75fr 1fr;gap:16px;margin:22px 0 10px;align-items:start}
+.job-group h3{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.jobs{display:grid;gap:10px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.job h4{margin:7px 0 3px;font-size:16px}
+.job p{color:var(--mut);font-size:13.5px;line-height:1.5;margin:0}
+.badge{display:inline-block;font-size:11px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--grn);border:1px solid var(--grn);border-radius:999px;padding:2px 9px}
+@media(max-width:820px){.collage{grid-template-columns:1fr}.jobs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:620px){.jobs{grid-template-columns:1fr 1fr}.job{padding:11px 12px}.job h4{font-size:14.5px}.badge{font-size:10px}}

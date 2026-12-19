@@ -1,0 +1,343 @@
+{
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "category": "RepoProof",
+        "command": "repoproof.migrateSelection",
+        "title": "RepoProof: Migrate this\u2026"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.migrate",
+        "title": "RepoProof: Migrate with proof (pick preset)"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preflight",
+        "title": "RepoProof: Check included-file size"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.free-text",
+        "title": "RepoProof: Describe the change (free text)\u2026"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.rename-contract",
+        "title": "RepoProof: Rename / API contract migration"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.api-signature",
+        "title": "RepoProof: API signature change"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.deprecation-sweep",
+        "title": "RepoProof: Deprecation / version-upgrade sweep"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.security-sweep",
+        "title": "RepoProof: Security sweep (audit)"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.library-swap",
+        "title": "RepoProof: Library swap"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.dead-code-flag-cleanup",
+        "title": "RepoProof: Dead-code / feature-flag cleanup (audit)"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.config-cleanup",
+        "title": "RepoProof: Config / feature-flag cleanup"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.sync-async-audit",
+        "title": "RepoProof: Sync to async audit"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.type-strictness-audit",
+        "title": "RepoProof: Type-strictness audit"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.license-sweep",
+        "title": "RepoProof: License / compliance sweep (audit)"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.preset.module-move",
+        "title": "RepoProof: Module move / package restructure"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.showEvidence",
+        "title": "RepoProof: Show evidence panel"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.createPr",
+        "title": "RepoProof: Push branch & open PR page"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.setApiKey",
+        "title": "RepoProof: Set SubQ API Key"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.clearApiKey",
+        "title": "RepoProof: Clear SubQ API Key"
+      },
+      {
+        "category": "RepoProof",
+        "command": "repoproof.checkConfiguration",
+        "title": "RepoProof: Check Configuration"
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "repoproof.credentialSource": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "secretStorage",
+            "environment"
+          ],
+          "enumDescriptions": [
+            "SecretStorage first, then SUBQ_API_KEY environment",
+            "VS Code SecretStorage / OS keychain only",
+            "SUBQ_API_KEY environment only (CI/headless)"
+          ],
+          "markdownDescription": "Where RepoProof gets your [SubQ](https://subq.ai) API key (built with Savant + Snap for [Contextmaxxing](https://subq.ai/contextmax); independent project, no endorsement implied). **The key itself is never stored in settings.json.** [No API key? Go to subq.ai to get yours.](https://subq.ai) [Set SubQ API Key](command:repoproof.setApiKey) \u00b7 [Clear SubQ API Key](command:repoproof.clearApiKey) \u00b7 [Check Configuration](command:repoproof.checkConfiguration). First live action prompts with a password-masked box if no key is set.",
+          "type": "string",
+          "order": 0
+        },
+        "repoproof.cliPath": {
+          "default": "",
+          "description": "Optional path to your own repoproof.py or repoproof executable. Empty = the engine bundled with this extension (workspace scripts are never auto-executed).",
+          "type": "string"
+        },
+        "repoproof.createPr": {
+          "default": false,
+          "description": "Deprecated and ignored: analysis is plan-only, and apply, commit, and push/PR each require your separate explicit approval in the review flow. Nothing is ever pushed automatically.",
+          "type": "boolean"
+        },
+        "repoproof.pythonPath": {
+          "default": "",
+          "description": "Python 3 interpreter used to run repoproof.py. Empty = auto-detect (Windows: py -3, then python, then python3; POSIX: python3, then python).",
+          "type": "string"
+        },
+        "repoproof.testCommand": {
+          "default": "",
+          "description": "Default test command run after you approve and apply selected edits, e.g. \"python -m pytest -q\". You can edit it per run.",
+          "type": "string"
+        },
+        "repoproof.codeLens": {
+          "default": true,
+          "type": "boolean",
+          "description": "Show 'RepoProof: migrate this\u2026' above Python definitions. RepoProof is Python-first; the files included by default leave out JavaScript/TypeScript."
+        },
+        "repoproof.critiqueRounds": {
+          "default": 5,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Maximum check-and-recovery rounds during analysis (0-10, default 5; stops early when clean or when a round makes no progress). Each round re-reads the files you include and adds model cost."
+        },
+        "repoproof.docsHistoryPolicy": {
+          "default": "ask",
+          "enum": [
+            "ask",
+            "preserve"
+          ],
+          "enumDescriptions": [
+            "Block old-version/compatibility text outside a clear history file as uncertain",
+            "Allow a reasoned exclusion for old-version/compatibility text"
+          ],
+          "description": "What to do when current docs or code contain old-version/compatibility text. Clear changelog/news/history files may be left alone either way.",
+          "type": "string"
+        },
+        "repoproof.staticCommand": {
+          "default": "",
+          "description": "Optional static-analysis command run after tests.",
+          "type": "string"
+        },
+        "repoproof.include": {
+          "default": [],
+          "description": "Explicit globs for the files you include (e.g. services/billing/**/*.py). Use with repoproof.exclude to narrow a monorepo under the size ceiling; evidence records what was included and why files were left out.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "repoproof.exclude": {
+          "default": [],
+          "description": "File patterns to leave out.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "repoproof.maxCorpusTokens": {
+          "default": 3500000,
+          "markdownDescription": "Largest set of files read in one pass, in estimated tokens. Default and hard cap 3,500,000 of [SubQ Savant](https://subq.ai)'s 4,000,000-token context. Larger jobs are split, with the plan shown first, or stopped. Files are not cut off.",
+          "type": "number"
+        },
+        "repoproof.allowUnvalidated": {
+          "default": false,
+          "description": "Explicitly allow PR creation without a test command.",
+          "type": "boolean"
+        },
+        "repoproof.executionMode": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "single",
+            "closure",
+            "partitioned-closure",
+            "full-partitioned",
+            "refuse"
+          ],
+          "description": "How to handle large jobs: auto reads everything together when it fits, otherwise reads the affected code and checks the rest, splits the work into parts, or stops. You can force a stricter choice here.",
+          "type": "string"
+        }
+      },
+      "title": "RepoProof"
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "repoproof.migrateSelection"
+        },
+        {
+          "command": "repoproof.migrate"
+        },
+        {
+          "command": "repoproof.preset.free-text"
+        },
+        {
+          "command": "repoproof.preset.rename-contract"
+        },
+        {
+          "command": "repoproof.preset.api-signature"
+        },
+        {
+          "command": "repoproof.preset.deprecation-sweep"
+        },
+        {
+          "command": "repoproof.preset.security-sweep"
+        },
+        {
+          "command": "repoproof.preset.library-swap"
+        },
+        {
+          "command": "repoproof.preset.dead-code-flag-cleanup"
+        },
+        {
+          "command": "repoproof.preset.config-cleanup"
+        },
+        {
+          "command": "repoproof.preset.sync-async-audit"
+        },
+        {
+          "command": "repoproof.preset.type-strictness-audit"
+        },
+        {
+          "command": "repoproof.preset.license-sweep"
+        },
+        {
+          "command": "repoproof.preset.module-move"
+        },
+        {
+          "command": "repoproof.showEvidence"
+        },
+        {
+          "command": "repoproof.createPr"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "repoproof.migrateSelection",
+          "group": "navigation",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "repoproof.migrate",
+          "group": "navigation",
+          "when": "editorTextFocus"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "repoproof.migrate",
+          "group": "navigation",
+          "when": "explorerResourceIsFolder"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "repoproof.migrateSelection",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "description": "The refactor tool that reads the whole repo before touching a line. Every occurrence decided. Every edit checked. Nothing changes until you approve. Scope: the files you include. BYOK SubQ Savant.",
+  "displayName": "RepoProof \u2014 Migrate with proof",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "homepage": "https://getrepoproof.dev/",
+  "bugs": {
+    "url": "https://github.com/nkaravadi/repoproof/issues"
+  },
+  "keywords": [
+    "python",
+    "refactor",
+    "refactoring",
+    "migration",
+    "rename",
+    "codemod",
+    "deprecation",
+    "code-review",
+    "evidence",
+    "savant",
+    "subq",
+    "byok"
+  ],
+  "license": "MIT",
+  "main": "./extension.js",
+  "name": "repoproof",
+  "publisher": "nagakaravadi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nkaravadi/repoproof"
+  },
+  "scripts": {
+    "package": "vsce package",
+    "vscode:prepublish": "node --check extension.js"
+  },
+  "version": "0.5.6",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#050515",
+    "theme": "dark"
+  }
+}

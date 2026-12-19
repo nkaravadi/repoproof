@@ -1,0 +1,22 @@
+execution mode A (single-pass): declared corpus fits the corpus ceiling
+declared corpus: 382 files, 134,044 lines, ~1,429,591 estimated tokens, sha256 0a95df27b3a9
+baseline: {'naive_call_grep_lines': 115, 'word_lines': 187, 'per_symbol': {'get_tokens_unprocessed': {'naive_call_grep_lines': 115, 'word_lines': 187}}}
+reused 181 sites from proof3/evidence-attempt2-tests-failed.json
+critique round 1/3: adversarial declared-corpus re-read...
+critique fail: 12 issues, 0 rejected, 0 patch failures
+feeding critique and deterministic failures back into re-enumeration...
+corpus: 382 files, 5440247 chars, ~1361778 prompt tokens (chars/4)
+savant done usage={'prompt_tokens': 1735806, 'completion_tokens': 24795, 'total_tokens': 1760601, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 20244}} sites=177 excluded=0
+critique round 2/3: adversarial declared-corpus re-read...
+critique fail: 17 issues, 0 rejected, 0 patch failures
+feeding critique and deterministic failures back into re-enumeration...
+corpus: 382 files, 5440247 chars, ~1361881 prompt tokens (chars/4)
+savant done usage={'prompt_tokens': 1735939, 'completion_tokens': 62686, 'total_tokens': 1798625, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 57829}} sites=183 excluded=3
+critique round 3/3: adversarial declared-corpus re-read...
+critique fail: 4 issues, 0 rejected, 0 patch failures
+verified 183/183 (0 rejected, 0 patch failures)
+evidence: proof3/repoproof-evidence.json
+PR description: proof3/pr-description.md
+mode: local-only
+gates: blocked
+local-only: edits may be applied and committed on a local branch; no push or PR opened.

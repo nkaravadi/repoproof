@@ -1,0 +1,1580 @@
+{
+ "repo": "Django 5.1.4 (BSD-3-Clause), PyPI sdist",
+ "migration": "deconstruct() -> serialize_for_migration(), no alias",
+ "corpus": {
+  "files": 880,
+  "package_files": 879,
+  "package_lines": 155128,
+  "prompt_chars": 6335279,
+  "savant_prompt_tokens": 1629353,
+  "savant_completion_tokens": 21437,
+  "model": "subq-savant-1.4 (one streaming pass)"
+ },
+ "baseline": {
+  "naive_call_grep_lines_pkg": 56,
+  "naive_call_grep_lines_fixture": 6,
+  "naive_call_grep_lines_total": 62
+ },
+ "completeness": {
+  "true_sites_total": 155,
+  "true_sites_package_natural": 135,
+  "true_sites_fixture_planted": 20,
+  "hidden_from_call_grep": 92,
+  "by_kind": {
+   "definition": 68,
+   "super_call": 39,
+   "call": 24,
+   "doc": 7,
+   "string_dispatch": 5,
+   "attribute_assignment": 4,
+   "bound_alias": 2,
+   "override": 1,
+   "constructed_string": 1,
+   "config_string": 1,
+   "partial": 1,
+   "mock_spec": 1,
+   "signature": 1
+  },
+  "package_by_kind": {
+   "definition": 68,
+   "super_call": 38,
+   "call": 19,
+   "doc": 5,
+   "string_dispatch": 2,
+   "attribute_assignment": 2,
+   "bound_alias": 1
+  },
+  "applied": 155,
+  "failed": 0,
+  "diff_files_package": 26,
+  "symbol_map": "The migration renames the serialization hook `deconstruct` to `serialize_for_migration` across fields, constraints, indexes, managers, Q objects, migration operations, serializers, schema code, and the downstream fixture. The `deconstructible` decorator and `django/utils/deconstruct.py` module keep their names; only the injected method and its dispatches change.",
+  "risks": [
+   "Dynamic dispatch through hasattr/getattr, constructed strings, mock specs, and attribute injection can silently break if any string reference is missed.",
+   "Subclass overrides across fields, indexes, constraints, managers, Q, and migration operations must be renamed consistently; changing only the base class is insufficient.",
+   "No compatibility alias is planned, so third-party code still calling deconstruct will fail until migrated."
+  ]
+ },
+ "snap_triage_files": 27,
+ "tests": {
+  "django_modules": [
+   "field_deconstruction",
+   "migrations",
+   "constraints",
+   "model_indexes",
+   "expressions",
+   "file_storage",
+   "utils_tests.test_deconstruct",
+   "model_fields"
+  ],
+  "django_exit": 0,
+  "django_tail": [
+   "----------------------------------------------------------------------",
+   "Ran 1844 tests",
+   "",
+   "OK (skipped=18, expected failures=1)",
+   "Destroying test database for alias 'default'...",
+   "Destroying test database for alias 'other'..."
+  ],
+  "shadow_exit": 0,
+  "shadow_tail": [
+   "----------------------------------------------------------------------",
+   "Ran 1 test",
+   "",
+   "OK"
+  ]
+ },
+ "ablation_grep_only": "Renaming only '.deconstruct(' call sites leaves definitions behind: CharField().serialize_for_migration() raises AttributeError. Overrides and string dispatch would silently keep the old name.",
+ "excluded": [
+  [
+   "django/contrib/auth/validators.py",
+   4,
+   "deconstruct",
+   "module name stays"
+  ],
+  [
+   "django/contrib/gis/geos/geometry.py",
+   19,
+   "deconstruct",
+   "module name stays"
+  ],
+  [
+   "django/contrib/postgres/validators.py",
+   8,
+   "deconstruct",
+   "module name stays"
+  ],
+  [
+   "django/core/files/storage/filesystem.py",
+   11,
+   "deconstruct",
+   "module name stays"
+  ],
+  [
+   "django/core/files/storage/memory.py",
+   16,
+   "deconstruct",
+   "module name stays"
+  ],
+  [
+   "django/core/validators.py",
+   8,
+   "deconstruct",
+   "module name stays"
+  ],
+  [
+   "django/db/migrations/serializer.py",
+   395,
+   "deconstruct",
+   "English prose verb, not the method name"
+  ],
+  [
+   "django/db/models/expressions.py",
+   17,
+   "deconstruct",
+   "module name stays"
+  ],
+  [
+   "django/db/models/fields/related.py",
+   694,
+   "deconstruct",
+   "English prose in error message"
+  ],
+  [
+   "django/db/models/fields/related.py",
+   1767,
+   "deconstruct",
+   "English prose in error message"
+  ],
+  [
+   "fixture/shadow_downstream.py",
+   20,
+   "deconstruct",
+   "module name stays"
+  ],
+  [
+   "fixture/shadow_downstream.py",
+   14,
+   "deconstruct",
+   "user-decided: keep this place as it is"
+  ],
+  [
+   "fixture/shadow_downstream.py",
+   14,
+   "deconstruct",
+   "recorded keep decision: the line states the rename mapping itself; the old name is its subject"
+  ]
+ ],
+ "sites": [
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 112,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 113,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 280,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/gis/db/models/fields.py",
+   "line": 281,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/constraints.py",
+   "line": 142,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/constraints.py",
+   "line": 143,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 134,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/fields/array.py",
+   "line": 135,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/fields/ranges.py",
+   "line": 160,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/fields/ranges.py",
+   "line": 161,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 67,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 68,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 98,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 99,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 125,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 126,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 154,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 155,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 181,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 182,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 205,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 206,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 225,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/indexes.py",
+   "line": 226,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/operations.py",
+   "line": 182,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/contrib/postgres/operations.py",
+   "line": 336,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/backends/base/schema.py",
+   "line": 1658,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/backends/base/schema.py",
+   "line": 1659,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/autodetector.py",
+   "line": 94,
+   "kind": "doc",
+   "old_text": "'deconstruct'",
+   "new_text": "'serialize_for_migration'"
+  },
+  {
+   "file": "django/db/migrations/autodetector.py",
+   "line": 97,
+   "kind": "string_dispatch",
+   "old_text": "\"deconstruct\"",
+   "new_text": "\"serialize_for_migration\""
+  },
+  {
+   "file": "django/db/migrations/autodetector.py",
+   "line": 98,
+   "kind": "call",
+   "old_text": "obj.deconstruct",
+   "new_text": "obj.serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/autodetector.py",
+   "line": 1240,
+   "kind": "doc",
+   "old_text": "ForeignKey.deconstruct",
+   "new_text": "ForeignKey.serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/autodetector.py",
+   "line": 1345,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/autodetector.py",
+   "line": 1348,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/autodetector.py",
+   "line": 1377,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/base.py",
+   "line": 55,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/fields.py",
+   "line": 84,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/fields.py",
+   "line": 161,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/fields.py",
+   "line": 214,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/fields.py",
+   "line": 294,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 69,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 387,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 437,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 559,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 608,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 654,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 739,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 824,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 862,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 917,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 980,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 1027,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 1174,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/models.py",
+   "line": 1229,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/special.py",
+   "line": 21,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/special.py",
+   "line": 84,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/operations/special.py",
+   "line": 164,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/serializer.py",
+   "line": 122,
+   "kind": "call",
+   "old_text": "self.value.deconstruct",
+   "new_text": "self.value.serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/serializer.py",
+   "line": 239,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/serializer.py",
+   "line": 245,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/serializer.py",
+   "line": 396,
+   "kind": "string_dispatch",
+   "old_text": "\"deconstruct\"",
+   "new_text": "\"serialize_for_migration\""
+  },
+  {
+   "file": "django/db/migrations/state.py",
+   "line": 912,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/state.py",
+   "line": 980,
+   "kind": "call",
+   "old_text": "f1.deconstruct",
+   "new_text": "f1.serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/state.py",
+   "line": 980,
+   "kind": "call",
+   "old_text": "f2.deconstruct",
+   "new_text": "f2.serialize_for_migration"
+  },
+  {
+   "file": "django/db/migrations/writer.py",
+   "line": 75,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/constraints.py",
+   "line": 118,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/constraints.py",
+   "line": 132,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/constraints.py",
+   "line": 281,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/constraints.py",
+   "line": 282,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/constraints.py",
+   "line": 589,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/constraints.py",
+   "line": 590,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/deletion.py",
+   "line": 65,
+   "kind": "attribute_assignment",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 567,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 588,
+   "kind": "doc",
+   "old_text": "deconstruct()",
+   "new_text": "serialize_for_migration()"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 663,
+   "kind": "doc",
+   "old_text": "deconstruct()",
+   "new_text": "serialize_for_migration()"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 666,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1306,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1307,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1459,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1460,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1793,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1794,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1922,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1923,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1976,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 1977,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2197,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2198,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2252,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2253,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2323,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2324,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2415,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2416,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2505,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2506,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2562,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2563,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2643,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2644,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2685,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2686,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2735,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2736,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2804,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/__init__.py",
+   "line": 2805,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/files.py",
+   "line": 253,
+   "kind": "doc",
+   "old_text": "deconstruct()",
+   "new_text": "serialize_for_migration()"
+  },
+  {
+   "file": "django/db/models/fields/files.py",
+   "line": 304,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/files.py",
+   "line": 305,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/files.py",
+   "line": 457,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/files.py",
+   "line": 458,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/generated.py",
+   "line": 181,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/generated.py",
+   "line": 182,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/json.py",
+   "line": 76,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/json.py",
+   "line": 77,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 382,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 383,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 670,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 671,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1047,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1048,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1234,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1235,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1738,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/fields/related.py",
+   "line": 1739,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/indexes.py",
+   "line": 137,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/indexes.py",
+   "line": 155,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/indexes.py",
+   "line": 211,
+   "kind": "call",
+   "old_text": "other.deconstruct",
+   "new_text": "other.serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/indexes.py",
+   "line": 211,
+   "kind": "call",
+   "old_text": "self.deconstruct",
+   "new_text": "self.serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/manager.py",
+   "line": 42,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/query_utils.py",
+   "line": 145,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/db/models/query_utils.py",
+   "line": 159,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/utils/deconstruct.py",
+   "line": 21,
+   "kind": "definition",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "django/utils/deconstruct.py",
+   "line": 55,
+   "kind": "bound_alias",
+   "old_text": "= deconstruct",
+   "new_text": "= serialize_for_migration"
+  },
+  {
+   "file": "django/utils/deconstruct.py",
+   "line": 55,
+   "kind": "attribute_assignment",
+   "old_text": "klass.deconstruct",
+   "new_text": "klass.serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 4,
+   "kind": "doc",
+   "old_text": "deconstruct()",
+   "new_text": "serialize_for_migration()"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 5,
+   "kind": "doc",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 29,
+   "kind": "override",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 30,
+   "kind": "super_call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 36,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 42,
+   "kind": "bound_alias",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 49,
+   "kind": "string_dispatch",
+   "old_text": "\"deconstruct\"",
+   "new_text": "\"serialize_for_migration\""
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 55,
+   "kind": "constructed_string",
+   "old_text": "\"decon\" + \"struct\"",
+   "new_text": "\"serialize_for_\" + \"migration\""
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 59,
+   "kind": "config_string",
+   "old_text": "\"deconstruct\"",
+   "new_text": "\"serialize_for_migration\""
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 70,
+   "kind": "partial",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 77,
+   "kind": "string_dispatch",
+   "old_text": "\"deconstruct\"",
+   "new_text": "\"serialize_for_migration\""
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 78,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 84,
+   "kind": "mock_spec",
+   "old_text": "\"deconstruct\"",
+   "new_text": "\"serialize_for_migration\""
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 86,
+   "kind": "attribute_assignment",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 87,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 96,
+   "kind": "attribute_assignment",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 100,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 108,
+   "kind": "signature",
+   "old_text": "method=\"deconstruct\"",
+   "new_text": "method=\"serialize_for_migration\""
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 124,
+   "kind": "string_dispatch",
+   "old_text": "\"deconstruct\"",
+   "new_text": "\"serialize_for_migration\""
+  },
+  {
+   "file": "fixture/shadow_downstream.py",
+   "line": 129,
+   "kind": "call",
+   "old_text": "deconstruct",
+   "new_text": "serialize_for_migration"
+  }
+ ],
+ "snap_triage": {
+  "django/contrib/gis/db/models/fields.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.05930010601878166,
+    "call_sites": 0.005883004050701857,
+    "dynamic_dispatch": 0.0013117571361362934,
+    "mixed": 0.9324355721473694,
+    "doc_only": 0.0010695707751438022
+   },
+   "confidence": 0.9155444651842117
+  },
+  "django/contrib/postgres/constraints.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.01984432339668274,
+    "call_sites": 0.0024408982135355473,
+    "dynamic_dispatch": 0.0006423707818612456,
+    "mixed": 0.976509690284729,
+    "doc_only": 0.000562704517506063
+   },
+   "confidence": 0.9706371128559113
+  },
+  "django/contrib/postgres/fields/array.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.010126514360308647,
+    "call_sites": 0.0013995349872857332,
+    "dynamic_dispatch": 0.00038373321876861155,
+    "mixed": 0.9877276420593262,
+    "doc_only": 0.00036256902967579663
+   },
+   "confidence": 0.9846595525741577
+  },
+  "django/contrib/postgres/fields/ranges.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.006677655037492514,
+    "call_sites": 0.001104535418562591,
+    "dynamic_dispatch": 0.0003421382571104914,
+    "mixed": 0.9915605187416077,
+    "doc_only": 0.0003151770506519824
+   },
+   "confidence": 0.9894506484270096
+  },
+  "django/contrib/postgres/indexes.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.0967075452208519,
+    "call_sites": 0.009297161363065243,
+    "dynamic_dispatch": 0.002858914900571108,
+    "mixed": 0.8885744214057922,
+    "doc_only": 0.0025619363877922297
+   },
+   "confidence": 0.8607180267572403
+  },
+  "django/contrib/postgres/operations.py": {
+   "type": "choice",
+   "choice": "definition_or_override",
+   "probabilities": {
+    "definition_or_override": 0.9831099510192871,
+    "call_sites": 0.0005635842098854482,
+    "dynamic_dispatch": 0.00022372328385245055,
+    "mixed": 0.01596597395837307,
+    "doc_only": 0.0001367748191114515
+   },
+   "confidence": 0.9788874387741089
+  },
+  "django/db/backends/base/schema.py": {
+   "type": "choice",
+   "choice": "call_sites",
+   "probabilities": {
+    "definition_or_override": 0.0003235834010411054,
+    "call_sites": 0.996417760848999,
+    "dynamic_dispatch": 6.984840001678094e-05,
+    "mixed": 0.003144848393276334,
+    "doc_only": 4.391026959638111e-05
+   },
+   "confidence": 0.9955222010612488
+  },
+  "django/db/migrations/autodetector.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.0007654084474779665,
+    "call_sites": 0.023041829466819763,
+    "dynamic_dispatch": 0.0007435425650328398,
+    "mixed": 0.9750078916549683,
+    "doc_only": 0.0004412992566358298
+   },
+   "confidence": 0.9687598645687103
+  },
+  "django/db/migrations/operations/base.py": {
+   "type": "choice",
+   "choice": "definition_or_override",
+   "probabilities": {
+    "definition_or_override": 0.9945506453514099,
+    "call_sites": 0.00021954994008410722,
+    "dynamic_dispatch": 0.000117631207103841,
+    "mixed": 0.00505042914301157,
+    "doc_only": 6.179558113217354e-05
+   },
+   "confidence": 0.9931883066892624
+  },
+  "django/db/migrations/operations/fields.py": {
+   "type": "choice",
+   "choice": "definition_or_override",
+   "probabilities": {
+    "definition_or_override": 0.9975042939186096,
+    "call_sites": 0.00016156416677404195,
+    "dynamic_dispatch": 7.553045725217089e-05,
+    "mixed": 0.002215089974924922,
+    "doc_only": 4.352946052676998e-05
+   },
+   "confidence": 0.996880367398262
+  },
+  "django/db/migrations/operations/models.py": {
+   "type": "choice",
+   "choice": "definition_or_override",
+   "probabilities": {
+    "definition_or_override": 0.9982935786247253,
+    "call_sites": 0.00016117056657094508,
+    "dynamic_dispatch": 8.038405940169469e-05,
+    "mixed": 0.0014192265225574374,
+    "doc_only": 4.5698143367189914e-05
+   },
+   "confidence": 0.9978669732809067
+  },
+  "django/db/migrations/operations/special.py": {
+   "type": "choice",
+   "choice": "definition_or_override",
+   "probabilities": {
+    "definition_or_override": 0.9970302581787109,
+    "call_sites": 0.00015304605767596513,
+    "dynamic_dispatch": 9.020026482176036e-05,
+    "mixed": 0.002673265989869833,
+    "doc_only": 5.316053648130037e-05
+   },
+   "confidence": 0.9962878227233887
+  },
+  "django/db/migrations/serializer.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.0022089395206421614,
+    "call_sites": 0.0366731621325016,
+    "dynamic_dispatch": 0.0038388820830732584,
+    "mixed": 0.9551041126251221,
+    "doc_only": 0.0021749036386609077
+   },
+   "confidence": 0.9438801407814026
+  },
+  "django/db/migrations/state.py": {
+   "type": "choice",
+   "choice": "call_sites",
+   "probabilities": {
+    "definition_or_override": 9.084505290957168e-05,
+    "call_sites": 0.997134804725647,
+    "dynamic_dispatch": 5.437834988697432e-05,
+    "mixed": 0.0026872295420616865,
+    "doc_only": 3.2790321711217985e-05
+   },
+   "confidence": 0.9964185059070587
+  },
+  "django/db/migrations/writer.py": {
+   "type": "choice",
+   "choice": "call_sites",
+   "probabilities": {
+    "definition_or_override": 9.994126594392583e-05,
+    "call_sites": 0.9970147609710693,
+    "dynamic_dispatch": 6.109957030275837e-05,
+    "mixed": 0.0027875183150172234,
+    "doc_only": 3.677443601191044e-05
+   },
+   "confidence": 0.9962684512138367
+  },
+  "django/db/models/constraints.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.004996698349714279,
+    "call_sites": 0.004025402013212442,
+    "dynamic_dispatch": 0.0010541420197114348,
+    "mixed": 0.989204466342926,
+    "doc_only": 0.0007193146739155054
+   },
+   "confidence": 0.9865055829286575
+  },
+  "django/db/models/deletion.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.009398429654538631,
+    "call_sites": 0.004174435045570135,
+    "dynamic_dispatch": 0.01337318867444992,
+    "mixed": 0.971653163433075,
+    "doc_only": 0.001400813926011324
+   },
+   "confidence": 0.9645664542913437
+  },
+  "django/db/models/fields/__init__.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.006460096221417189,
+    "call_sites": 0.004382009617984295,
+    "dynamic_dispatch": 0.0012615848099812865,
+    "mixed": 0.9873457551002502,
+    "doc_only": 0.0005505845183506608
+   },
+   "confidence": 0.9841821938753128
+  },
+  "django/db/models/fields/files.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.01102355495095253,
+    "call_sites": 0.0018642626237124205,
+    "dynamic_dispatch": 0.001367738121189177,
+    "mixed": 0.9851787686347961,
+    "doc_only": 0.0005657245637848973
+   },
+   "confidence": 0.9814734607934952
+  },
+  "django/db/models/fields/generated.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.018806034699082375,
+    "call_sites": 0.002029157243669033,
+    "dynamic_dispatch": 0.0008827716228552163,
+    "mixed": 0.9776211380958557,
+    "doc_only": 0.000660887744743377
+   },
+   "confidence": 0.9720264226198196
+  },
+  "django/db/models/fields/json.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.027711018919944763,
+    "call_sites": 0.0034544109366834164,
+    "dynamic_dispatch": 0.0011087044840678573,
+    "mixed": 0.9669264554977417,
+    "doc_only": 0.0007994446204975247
+   },
+   "confidence": 0.9586580693721771
+  },
+  "django/db/models/fields/related.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.10772514343261719,
+    "call_sites": 0.010189805179834366,
+    "dynamic_dispatch": 0.003884084289893508,
+    "mixed": 0.8747804164886475,
+    "doc_only": 0.0034205082338303328
+   },
+   "confidence": 0.8434755206108093
+  },
+  "django/db/models/indexes.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.003969700075685978,
+    "call_sites": 0.002495773369446397,
+    "dynamic_dispatch": 0.0008518121903762221,
+    "mixed": 0.9920980930328369,
+    "doc_only": 0.0005846568965353072
+   },
+   "confidence": 0.9901226162910461
+  },
+  "django/db/models/manager.py": {
+   "type": "choice",
+   "choice": "definition_or_override",
+   "probabilities": {
+    "definition_or_override": 0.9949803948402405,
+    "call_sites": 0.00018568763334769756,
+    "dynamic_dispatch": 0.00014216513955034316,
+    "mixed": 0.004620561841875315,
+    "doc_only": 7.10149179212749e-05
+   },
+   "confidence": 0.9937254935503006
+  },
+  "django/db/models/query_utils.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.0007767510251142085,
+    "call_sites": 0.0006577426684089005,
+    "dynamic_dispatch": 0.0002913755306508392,
+    "mixed": 0.9980717301368713,
+    "doc_only": 0.00020242440223228186
+   },
+   "confidence": 0.9975896626710892
+  },
+  "django/utils/deconstruct.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.0003270414599683136,
+    "call_sites": 0.00021130208915565163,
+    "dynamic_dispatch": 0.00046216463670134544,
+    "mixed": 0.9988833069801331,
+    "doc_only": 0.00011620867735473439
+   },
+   "confidence": 0.9986041337251663
+  },
+  "fixture/shadow_downstream.py": {
+   "type": "choice",
+   "choice": "mixed",
+   "probabilities": {
+    "definition_or_override": 0.00027867848984897137,
+    "call_sites": 0.00023473349574487656,
+    "dynamic_dispatch": 0.0011264855274930596,
+    "mixed": 0.9982560276985168,
+    "doc_only": 0.0001040280403685756
+   },
+   "confidence": 0.9978200346231461
+  }
+ }
+}

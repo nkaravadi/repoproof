@@ -1,0 +1,9 @@
+work/
+.venv/
+__pycache__/
+*.pyc
+*.bundle
+*.zip
+critique-seeded-eval.rerun.json
+qa/
+.DS_Store

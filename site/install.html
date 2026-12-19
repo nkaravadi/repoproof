@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install — RepoProof</title><link rel="icon" href="favicon-32.png"><link rel="stylesheet" href="site.css"></head><body>
+<header class="site-header" data-site-header>
+<div class="site-header__inner">
+<a class="site-brand" href="index.html" aria-label="RepoProof overview"><img src="icon-192.png" alt=""><span>RepoProof</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Primary">
+<a href="index.html" data-nav-link="overview">Overview</a>
+<a href="index.html#watch" data-nav-link="demo">Demo</a>
+<div class="nav-group" data-nav-group="how"><a href="architecture.html" data-nav-link="how">How It Works</a><button class="nav-caret" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show How It Works pages"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu"><a href="architecture.html">Architecture</a><a href="safety.html">Safety &amp; checks</a></div></div>
+<div class="nav-group" data-nav-group="evidence"><a href="bench.html" data-nav-link="evidence">Evidence</a><button class="nav-caret" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Show Evidence pages"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu"><a href="bench.html">Bench (overview)</a><a href="django.html">Django case study</a><a href="evidence.html">Interactive replay</a><a href="oversized.html">Above 4M</a></div></div>
+<a class="primary-nav__install btn is-current" href="install.html" data-nav-link="install" aria-current="page">Install</a>
+</nav>
+</div>
+</header>
+<div class="wrap">
+<h1>Install</h1>
+<!-- repoproof:lead -->
+<p class="mut"><b>RepoProof — The refactor tool that reads the whole repo before touching a line.</b> Every occurrence decided. Every edit checked. Nothing changes until you approve. Powered by <a href="https://subq.ai">SubQ Savant</a>.</p>
+<!-- /repoproof:lead --><p class="lede">RepoProof is on the VS Code Marketplace, published by RepoProof Tools.</p>
+<div class="cta"><a class="btn" href="https://marketplace.visualstudio.com/items?itemName=nagakaravadi.repoproof">Install for VS Code</a><a class="ghost" href="https://github.com/nkaravadi/repoproof">GitHub</a>
+<a class="ghost" href="evidence.html">No-key replay</a></div>
+<pre>code --install-extension nagakaravadi.repoproof</pre>
+<div class="grid">
+<div class="card"><h3>Requirements</h3><p>VS Code ≥1.85 · Python 3.10+ · Git. Python-first.</p></div>
+<div class="card"><h3>Your SubQ key</h3><p>VS Code key storage / OS keychain, with an environment option for CI. Never in settings, logs, or records. The size check needs no key.</p></div>
+<div class="card"><h3>Start with rename</h3><p>The best-tested preset — Django applied: 135 verified places changed, 1,844 tests ran — OK. <a href="index.html#jobs">See all the jobs</a>.</p></div></div>
+<figure><img class="shot" src="gui-context-menu-crop.png" alt="Right-click menu">
+<figcaption>The right-click menu in a small example repo.</figcaption></figure>
+<!-- repoproof:cli -->
+<h2>Command line</h2><p>In VS Code and the plan flow, nothing changes until you approve. Direct CLI migrate without --dry-run/--plan-only is the applying path: it can apply and commit on a local branch.</p><p><code>--dry-run</code> is a no-repository-write preview, the same as <code>--plan-only</code>: it requires <code>--plan &lt;path&gt;</code> and refuses <code>--create-pr</code>. <code>--dry-run</code> never applies anything. Plan and evidence files can land where you point them; no repository code is written.</p><p>116 Python tests (1 skipped), 18/18 Node. The Sphinx fresh exam stands on the current engine: 50/50 right lines, 0 wrong, 83/83 listed occurrences decided, critique clean in round 1 — 4,191,660 prompt tokens across its two passes. Checks for cut-off replies, old-version text, and recovery passes are covered by automated tests with example data.</p>
+<!-- /repoproof:cli -->
+<h2>No key? Check the evidence</h2>
+<pre>git clone https://github.com/nkaravadi/repoproof &amp;&amp; cd repoproof
+scripts/verify_critique.sh   # plain code, nothing applied</pre>
+<details><summary>Notes</summary><p class="mut"><a href="https://marketplace.visualstudio.com/items?itemName=nagakaravadi.repoproof">RepoProof on the Marketplace</a>.
+The recorded VS Code example does not show entering a key into VS Code key storage.
+Data flow: included files go to <a href="https://subq.ai">SubQ</a> under your key; checks, edits, and tests stay local.</p></details>
+
+<footer>Evidence you can check. Every number here comes from the saved records in
+<a href="numbers.json">numbers.json</a>. An independent <a href="https://subq.ai/contextmax">Contextmaxxing</a>
+project built around <a href="https://subq.ai">Subquadratic</a>; references to SubQ do not imply endorsement. <span class="footer-source">· <a href="https://github.com/nkaravadi/repoproof">Source on GitHub</a></span></footer>
+</div><script>
+(()=>{const header=document.querySelector('[data-site-header]');if(!header)return;const button=header.querySelector('.nav-toggle');const nav=header.querySelector('.primary-nav');const groups=[...header.querySelectorAll('[data-nav-group]')];const closeGroups=()=>{groups.forEach(group=>{group.classList.remove('is-open');const caret=group.querySelector('.nav-caret');if(caret)caret.setAttribute('aria-expanded','false')})};const close=()=>{nav.classList.remove('is-open');button.setAttribute('aria-expanded','false');closeGroups()};button.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));if(!open)closeGroups()});groups.forEach(group=>{const caret=group.querySelector('.nav-caret');if(caret){caret.addEventListener('click',()=>{group.removeAttribute('data-esc');const open=group.classList.toggle('is-open');caret.setAttribute('aria-expanded',String(open));groups.forEach(other=>{if(other!==group){other.classList.remove('is-open');const otherCaret=other.querySelector('.nav-caret');if(otherCaret)otherCaret.setAttribute('aria-expanded','false')}})})}group.addEventListener('mouseenter',()=>group.removeAttribute('data-esc'));group.addEventListener('focusin',()=>group.removeAttribute('data-esc'));group.addEventListener('focusout',event=>{if(!group.contains(event.relatedTarget)){group.classList.remove('is-open');if(caret)caret.setAttribute('aria-expanded','false')}})});document.addEventListener('click',event=>{if(!header.contains(event.target))closeGroups()});nav.addEventListener('click',event=>{if(event.target.closest('a'))close()});document.addEventListener('keydown',event=>{if(event.key==='Escape'){close();groups.forEach(group=>group.setAttribute('data-esc',''));const active=document.activeElement;if(active&&header.contains(active))active.blur()}});window.addEventListener('resize',()=>{if(window.innerWidth>860)close()});const links=[...nav.querySelectorAll('[data-nav-link]')];const setCurrent=key=>{links.forEach(link=>{const active=link.dataset.navLink===key;link.classList.toggle('is-current',active);if(active){link.setAttribute('aria-current',key==='demo'?'location':'page')}else{link.removeAttribute('aria-current')}})};const isOverviewPage=/index\.html$/.test(location.pathname)||location.pathname.endsWith('/site/');if(isOverviewPage){const demo=document.querySelector('#watch');if(location.hash==='#watch'){setCurrent('demo')}if(demo&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>setCurrent(entry.isIntersecting?'demo':'overview'))},{rootMargin:'-30% 0px -55% 0px'});observer.observe(demo)}}})();
+</script></body></html>

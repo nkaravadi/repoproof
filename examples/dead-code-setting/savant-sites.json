@@ -1,0 +1,270 @@
+{
+ "example": "dead-code-setting",
+ "files": 879,
+ "usage": {
+  "prompt_tokens": 1614508,
+  "completion_tokens": 13837,
+  "total_tokens": 1628345,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 12098
+  }
+ },
+ "sites_enumerated": 23,
+ "sites_verified": 23,
+ "sites_rejected": [],
+ "excluded_enumerated": 10,
+ "excluded_verified": 10,
+ "excluded_rejected": [],
+ "summary": "The FORMS_URLFIELD_ASSUME_HTTPS setting and its message appear only in conf/__init__.py, conf/global_settings.py, and forms/fields.py; the forms URLField branch is the sole consumer. Remove the setting, constant, warning blocks, and now-dead imports, and replace the URLField scheme assignment with `self.assume_scheme = assume_scheme or \"https\"`. Unrelated RemovedInDjango60Warning uses are untouched.",
+ "sites": [
+  {
+   "file": "conf/__init__.py",
+   "line": 19,
+   "quote": "from django.utils.deprecation import RemovedInDjango60Warning",
+   "kind": "import",
+   "verdict": "remove",
+   "action": "Remove import after deleting both FORMS_URLFIELD_ASSUME_HTTPS warning blocks."
+  },
+  {
+   "file": "conf/__init__.py",
+   "line": 27,
+   "quote": "FORMS_URLFIELD_ASSUME_HTTPS_DEPRECATED_MSG = (",
+   "kind": "definition",
+   "verdict": "remove",
+   "action": "Delete constant and its message (lines 27-29)."
+  },
+  {
+   "file": "conf/__init__.py",
+   "line": 28,
+   "quote": "\"The FORMS_URLFIELD_ASSUME_HTTPS transitional setting is deprecated.\"",
+   "kind": "message",
+   "verdict": "remove",
+   "action": "Delete with FORMS_URLFIELD_ASSUME_HTTPS_DEPRECATED_MSG."
+  },
+  {
+   "file": "conf/__init__.py",
+   "line": 189,
+   "quote": "if self.is_overridden(\"FORMS_URLFIELD_ASSUME_HTTPS\"):",
+   "kind": "reference",
+   "verdict": "remove",
+   "action": "Delete block 189-193; setting is no longer supported."
+  },
+  {
+   "file": "conf/__init__.py",
+   "line": 191,
+   "quote": "FORMS_URLFIELD_ASSUME_HTTPS_DEPRECATED_MSG,",
+   "kind": "reference",
+   "verdict": "remove",
+   "action": "Delete with the deprecation warning block."
+  },
+  {
+   "file": "conf/__init__.py",
+   "line": 192,
+   "quote": "RemovedInDjango60Warning,",
+   "kind": "warning-class",
+   "verdict": "remove",
+   "action": "Delete with the deprecation warning block."
+  },
+  {
+   "file": "conf/__init__.py",
+   "line": 239,
+   "quote": "if name == \"FORMS_URLFIELD_ASSUME_HTTPS\":",
+   "kind": "reference",
+   "verdict": "remove",
+   "action": "Delete block 239-243; setting is no longer supported."
+  },
+  {
+   "file": "conf/__init__.py",
+   "line": 241,
+   "quote": "FORMS_URLFIELD_ASSUME_HTTPS_DEPRECATED_MSG,",
+   "kind": "reference",
+   "verdict": "remove",
+   "action": "Delete with the UserSettingsHolder warning block."
+  },
+  {
+   "file": "conf/__init__.py",
+   "line": 242,
+   "quote": "RemovedInDjango60Warning,",
+   "kind": "warning-class",
+   "verdict": "remove",
+   "action": "Delete with the UserSettingsHolder warning block."
+  },
+  {
+   "file": "conf/global_settings.py",
+   "line": 222,
+   "quote": "FORMS_URLFIELD_ASSUME_HTTPS = False",
+   "kind": "setting",
+   "verdict": "remove",
+   "action": "Delete setting and the three-line comment above it (219-221)."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 13,
+   "quote": "import warnings",
+   "kind": "import",
+   "verdict": "remove",
+   "action": "Remove; URLField warning was the only use of warnings."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 18,
+   "quote": "from django.conf import settings",
+   "kind": "import",
+   "verdict": "remove",
+   "action": "Remove; URLField branch was the only settings use."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 47,
+   "quote": "from django.utils.deprecation import RemovedInDjango60Warning",
+   "kind": "import",
+   "verdict": "remove",
+   "action": "Remove; URLField branch was the only use of this warning."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 773,
+   "quote": "if assume_scheme is None:",
+   "kind": "branch",
+   "verdict": "remove",
+   "action": "Delete if/else block 773-786; https is handled at line 789."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 774,
+   "quote": "if settings.FORMS_URLFIELD_ASSUME_HTTPS:",
+   "kind": "reference",
+   "verdict": "remove",
+   "action": "Remove setting read; do not replace with another setting."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 775,
+   "quote": "assume_scheme = \"https\"",
+   "kind": "branch",
+   "verdict": "remove",
+   "action": "Remove; line 789 defaults to https when assume_scheme is falsy."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 777,
+   "quote": "warnings.warn(",
+   "kind": "branch",
+   "verdict": "remove",
+   "action": "Delete warning call and its message/args (777-785)."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 780,
+   "quote": "FORMS_URLFIELD_ASSUME_HTTPS",
+   "kind": "string-reference",
+   "verdict": "remove",
+   "action": "Remove warning text reference."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 783,
+   "quote": "RemovedInDjango60Warning,",
+   "kind": "warning-class",
+   "verdict": "remove",
+   "action": "Remove with the URLField deprecation warning."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 786,
+   "quote": "assume_scheme = \"http\"",
+   "kind": "branch",
+   "verdict": "remove",
+   "action": "Remove; never fall back to http."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 787,
+   "quote": "# RemovedInDjango60Warning: When the deprecation ends, replace with:",
+   "kind": "comment",
+   "verdict": "remove",
+   "action": "Delete comment after applying the line 788 replacement."
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 788,
+   "quote": "# self.assume_scheme = assume_scheme or \"https\"",
+   "kind": "comment",
+   "verdict": "apply",
+   "action": "Apply as: self.assume_scheme = assume_scheme or \"https\""
+  },
+  {
+   "file": "forms/fields.py",
+   "line": 789,
+   "quote": "self.assume_scheme = assume_scheme",
+   "kind": "replacement",
+   "verdict": "replace",
+   "action": "Replace with: self.assume_scheme = assume_scheme or \"https\""
+  }
+ ],
+ "excluded": [
+  {
+   "file": "contrib/admin/models.py",
+   "line": 40,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated LogEntryManager.log_action() deprecation; leave unchanged."
+  },
+  {
+   "file": "contrib/admin/options.py",
+   "line": 985,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated ModelAdmin.log_deletion() deprecation; leave unchanged."
+  },
+  {
+   "file": "contrib/contenttypes/fields.py",
+   "line": 166,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated GenericForeignKey.get_prefetch_queryset() deprecation."
+  },
+  {
+   "file": "contrib/gis/geoip2.py",
+   "line": 219,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated GeoIP2.coords() deprecation."
+  },
+  {
+   "file": "db/models/fields/mixins.py",
+   "line": 30,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated FieldCacheMixin.get_cache_name() deprecation."
+  },
+  {
+   "file": "db/models/fields/related.py",
+   "line": 781,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated ForeignObject.get_joining_columns() deprecation."
+  },
+  {
+   "file": "db/models/query.py",
+   "line": 2244,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated Prefetch.get_current_queryset() deprecation."
+  },
+  {
+   "file": "forms/renderers.py",
+   "line": 82,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Separate transitional form renderer deprecation; not FORMS_URLFIELD_ASSUME_HTTPS."
+  },
+  {
+   "file": "utils/html.py",
+   "line": 137,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated format_html() no-args deprecation."
+  },
+  {
+   "file": "urls/converters.py",
+   "line": 65,
+   "quote": "RemovedInDjango60Warning,",
+   "reason": "Unrelated deprecation for overriding registered URL converters."
+  }
+ ]
+}
